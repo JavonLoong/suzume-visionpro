@@ -34,6 +34,7 @@ Shader "Suzume/DoorFrame"
             CGPROGRAM
             #pragma vertex vert
             #pragma fragment frag
+            #pragma multi_compile_instancing
             #include "UnityCG.cginc"
 
             struct appdata
@@ -41,6 +42,7 @@ Shader "Suzume/DoorFrame"
                 float4 vertex : POSITION;
                 float3 normal : NORMAL;
                 float2 uv : TEXCOORD0;
+                UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
             struct v2f
@@ -50,6 +52,7 @@ Shader "Suzume/DoorFrame"
                 float3 worldNormal : TEXCOORD1;
                 float3 worldPos : TEXCOORD2;
                 float3 localPos : TEXCOORD3;
+                UNITY_VERTEX_OUTPUT_STEREO
             };
 
             fixed4 _Color;
@@ -94,6 +97,9 @@ Shader "Suzume/DoorFrame"
             v2f vert (appdata v)
             {
                 v2f o;
+                UNITY_SETUP_INSTANCE_ID(v);
+                UNITY_INITIALIZE_OUTPUT(v2f, o);
+                UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o);
                 o.pos = UnityObjectToClipPos(v.vertex);
                 o.uv = TRANSFORM_TEX(v.uv, _MainTex);
                 o.worldNormal = UnityObjectToWorldNormal(v.normal);
@@ -104,6 +110,7 @@ Shader "Suzume/DoorFrame"
 
             fixed4 frag (v2f i, fixed facing : VFACE) : SV_Target
             {
+                UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(i);
                 if (_UseClipPlane > 0.5)
                 {
                     float dist = dot(i.worldPos, _ClipPlane.xyz) + _ClipPlane.w;

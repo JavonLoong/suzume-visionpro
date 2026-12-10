@@ -20,8 +20,8 @@ public sealed class DoorLeafCameraBridge : MonoBehaviour
     public static DoorLeafCameraBridge Instance {get;private set;}
     public Observation Latest {get;private set;}
     public bool Busy {get;private set;}
-    public bool NeedsCandidate=>DoorTestRecorder.Instance?.Recording==true||DoorVisualVerification.Instance==null||
-        (!DoorVisualVerification.Instance.Verified(Time.unscaledTime)&&!DoorVisualVerification.Instance.Evidence.IndependentAngle(Time.unscaledTime,out _,out _));
+    public bool NeedsCandidate=>DoorTestRecorder.Instance?.Recording==true||(PhysicalDoorOcclusion.Instance?.ForceServoOnly!=true&&(DoorVisualVerification.Instance==null||
+        (!DoorVisualVerification.Instance.Verified(Time.unscaledTime)&&!DoorVisualVerification.Instance.Evidence.IndependentAngle(Time.unscaledTime,out _,out _))));
     public bool WantsFrames=>NeedsCandidate&&!failed&&!paused&&focused&&!Busy&&Time.unscaledTime>=nextFrame&&
         DoorCornerMarker.Instance?.CanRunGuided!=true&&
         (DoorCornerMarker.Instance?.PlacementTrackingValid==true||DoorTestRecorder.Instance?.Recording==true);
@@ -29,7 +29,7 @@ public sealed class DoorLeafCameraBridge : MonoBehaviour
         Latest.placementRevision==(DoorCornerMarker.Instance?.PlacementRevision??-1)&&!paused&&focused;
     DoorLeafCandidateDetector detector;byte[] rgba;bool failed,paused,focused=true;float nextFrame;int generation;
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
-    static void Boot(){if(!Application.isEditor&&Application.platform==RuntimePlatform.Android&&(Application.identifier=="com.suzume.portal.bletrial"||Application.identifier=="com.suzume.portal.dec1210"||Application.identifier=="com.suzume.portal.dec1212"))new GameObject("DoorLeafCameraBridge").AddComponent<DoorLeafCameraBridge>();}
+    static void Boot(){if(!Application.isEditor&&Application.platform==RuntimePlatform.Android&&(Application.identifier=="com.suzume.portal.bletrial"||Application.identifier=="com.suzume.portal.dec1210"||Application.identifier=="com.suzume.portal.dec1212"||Application.identifier=="com.suzume.portal.fix1212"))new GameObject("DoorLeafCameraBridge").AddComponent<DoorLeafCameraBridge>();}
     void Awake(){Instance=this;}
     public static bool FrameUsable(DoorCameraFrame frame,bool capturedColor,float now)
     {

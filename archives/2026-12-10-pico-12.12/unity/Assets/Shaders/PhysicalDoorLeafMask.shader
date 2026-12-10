@@ -1,6 +1,6 @@
 // A real door must remain passthrough, never an opaque black virtual replacement.
-// Normal operation writes real leaf depth only, so virtual fragments in front survive.
-// Lost feedback uses a separate fail-closed state that clears the whole aperture stencil.
+// Runtime PhysicalDoorOcclusion sets _StencilPass = 2 (Replace with Ref 0) on the 3D physical door leaf prism (_DepthTest = 4 when open, 8 when closed/fail-closed)
+// so passthrough shows the physical door cleanly without VR bleed-through behind it; shader property default remains 0 for standalone depth-only tests.
 Shader "Suzume/PhysicalDoorLeafMask"
 {
     Properties
@@ -30,7 +30,7 @@ Shader "Suzume/PhysicalDoorLeafMask"
                 v2f o;UNITY_SETUP_INSTANCE_ID(v);UNITY_INITIALIZE_OUTPUT(v2f,o);UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o);
                 o.position=UnityObjectToClipPos(v.vertex);return o;
             }
-            fixed4 frag(v2f i):SV_Target{return 0;}
+            fixed4 frag(v2f i):SV_Target{UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(i);return 0;}
             ENDCG
         }
     }

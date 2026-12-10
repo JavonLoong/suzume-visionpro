@@ -16,12 +16,21 @@ public sealed class DoorBleProtocol
     public string Status { get; private set; } = "disconnected";
     public event Action<string> Transmit;
     readonly StringBuilder buffer=new StringBuilder();
+    readonly bool monotonicSequence,allowCarriageReturn;
     int nextSequence=1;
     double deadline;
 
+    public DoorBleProtocol() : this(false,false) {}
+    public DoorBleProtocol(bool monotonicSequence,bool allowCarriageReturn)
+    {
+        this.monotonicSequence=monotonicSequence;
+        this.allowCarriageReturn=allowCarriageReturn;
+    }
+
     public void Disconnect()
     {
-        buffer.Clear();PendingSequence=0;PendingCommand='\0';nextSequence=1;
+        buffer.Clear();PendingSequence=0;PendingCommand='\0';
+        if(!monotonicSequence)nextSequence=1;
         Calibrated=false;Position=Target=-1;State=Phase.Disconnected;Status="disconnected";
     }
     public void Connected(double now)
@@ -30,7 +39,11 @@ public sealed class DoorBleProtocol
     }
     void Send(char command,double now)
     {
-        if(nextSequence>65535) { Fail("sequence_exhausted");return; }
+        if(nextSequence>65535)
+        {
+            if(monotonicSequence) nextSequence=1;
+            else { Fail("sequence_exhausted");return; }
+        }
         PendingSequence=nextSequence++;PendingCommand=command;deadline=now+2.5;
         // Query phase is installed by Connected; action phase by Request before invoking transport.
         Transmit?.Invoke(command+","+PendingSequence.ToString(CultureInfo.InvariantCulture)+"\n");
@@ -60,6 +73,7 @@ public sealed class DoorBleProtocol
         if(State==Phase.Disconnected||State==Phase.Fault||bytes==null)return;
         foreach(char c in bytes)
         {
+            if(c=='\r'&&allowCarriageReturn) continue;
             if(c=='\n') { var line=buffer.ToString();buffer.Clear();Parse(line,now);if(State==Phase.Fault)return; }
             else if(c<32||c>126||buffer.Length>=128) { Fail("BAD");return; }
             else buffer.Append(c);

@@ -18,6 +18,7 @@ Shader "Suzume/StoryBridgeCaption"
    CGPROGRAM
    #pragma vertex vert
    #pragma fragment frag
+   #pragma multi_compile_instancing
    #include "UnityCG.cginc"
    sampler2D _MainTex;float _Opacity,_UseClipPlane;float4 _ClipPlane;
    struct appdata{float4 vertex:POSITION;float2 uv:TEXCOORD0;UNITY_VERTEX_INPUT_INSTANCE_ID};

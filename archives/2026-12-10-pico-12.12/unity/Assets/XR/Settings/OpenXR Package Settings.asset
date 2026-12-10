@@ -138,9 +138,9 @@ MonoBehaviour:
   - {fileID: 6401880887163847522}
   - {fileID: -1960915765724061222}
   - {fileID: -7848677536987431616}
-  m_renderMode: 0
-  m_depthSubmissionMode: 0
-  m_optimizeBufferDiscards: 0
+  m_renderMode: 1
+  m_depthSubmissionMode: 2
+  m_optimizeBufferDiscards: 1
   m_symmetricProjection: 0
 --- !u!114 &-8094029133212304689
 MonoBehaviour:
@@ -753,7 +753,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f13a1b00c8524d6495757293c2324596, type: 3}
   m_Name: DisplayRefreshRateFeature Android
   m_EditorClassIdentifier: 
-  m_enabled: 0
+  m_enabled: 1
   nameUi: OpenXR Display Refresh Rate
   version: 3.4.0
   featureIdInternal: com.pico.openxr.feature.refreshrate
@@ -793,7 +793,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7137a47eb739c7a4485f1395871a6d68, type: 3}
   m_Name: FoveationFeature Android
   m_EditorClassIdentifier: 
-  m_enabled: 0
+  m_enabled: 1
   nameUi: OpenXR Foveation
   version: 3.4.0
   featureIdInternal: com.pico.openxr.feature.foveation

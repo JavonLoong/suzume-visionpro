@@ -4,12 +4,14 @@ Shader "Suzume/MarkLabel"
     {
         _MainTex ("Texture", 2D) = "white" {}
         _Color ("Color", Color) = (1,1,1,1)
+        [Enum(Off,0,On,1)] _ZWrite ("ZWrite", Float) = 0
+        [Enum(UnityEngine.Rendering.CompareFunction)] _ZTest ("ZTest", Float) = 8
     }
     SubShader
     {
         Tags { "Queue" = "Overlay" "RenderType" = "Transparent" }
-        ZWrite Off
-        ZTest Always
+        ZWrite [_ZWrite]
+        ZTest [_ZTest]
         Blend SrcAlpha OneMinusSrcAlpha
         Cull Off
 

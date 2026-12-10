@@ -18,11 +18,11 @@ MonoBehaviour:
   isHandTracking: 0
   isEyeTrackingCalibration: 0
   highFrequencyHand: 0
-  displayFrequency: 0
+  displayFrequency: 90
   contentProtectFlags: 0
-  foveationEnable: 0
+  foveationEnable: 1
   foveatedRenderingMode: 0
-  foveatedRenderingLevel: 0
+  foveatedRenderingLevel: 2
   isSubsampledEnabled: 0
   handTrackingSupportType: 0
   systemSplashScreen: {fileID: 0}

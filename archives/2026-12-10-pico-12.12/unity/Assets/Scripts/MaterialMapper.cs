@@ -37,6 +37,49 @@ public static class MaterialMapper
     }
 
     static readonly Dictionary<string, Texture2D> TexCache = new Dictionary<string, Texture2D>();
+    static readonly int PortalOriginId = Shader.PropertyToID("_PortalOrigin");
+    static Material _sharedOcclusionMat;
+    static Shader _sharedOcclusionShader;
+
+    sealed class OriginCacheEntry
+    {
+        public GameObject root;
+        public Vector3 origin;
+        public bool initialized;
+        public readonly List<Material> materials = new List<Material>();
+    }
+
+    static readonly Dictionary<int, OriginCacheEntry> OriginCache = new Dictionary<int, OriginCacheEntry>();
+    static readonly List<int> DeadOriginKeys = new List<int>();
+
+    static Material GetSharedOcclusionMaterial(Shader occShader)
+    {
+        if (occShader == null) return null;
+        if (_sharedOcclusionMat == null || _sharedOcclusionShader != occShader)
+        {
+            _sharedOcclusionShader = occShader;
+            _sharedOcclusionMat = new Material(occShader)
+            {
+                name = "DoorOcclusion_Shared",
+                hideFlags = HideFlags.DontSave
+            };
+        }
+        return _sharedOcclusionMat;
+    }
+
+    static void PruneOriginCache()
+    {
+        DeadOriginKeys.Clear();
+        foreach (var kv in OriginCache)
+        {
+            if (kv.Value.root == null) DeadOriginKeys.Add(kv.Key);
+        }
+        for (int i = 0; i < DeadOriginKeys.Count; i++)
+        {
+            OriginCache.Remove(DeadOriginKeys[i]);
+        }
+        DeadOriginKeys.Clear();
+    }
 
     public static Texture2D LoadTexture(string nameWithoutExt, bool pointFilter = false, bool clamp = false)
     {
@@ -209,7 +252,8 @@ public static class MaterialMapper
         bool useClipPlane,
         float lightMultiplier,
         float atmosphereIntensity = 1.35f,
-        float windStrength = 1.0f)
+        float windStrength = 1.0f,
+        Vector3 portalOrigin = default)
     {
         if (root == null) return;
 
@@ -219,6 +263,9 @@ public static class MaterialMapper
         if (sh == null) sh = Shader.Find("Standard");
 
         int stencilComp = useStencil ? 3 : 8; // 3=Equal, 8=Always
+        Vector4 originVec = new Vector4(portalOrigin.x, portalOrigin.y, portalOrigin.z, 0f);
+        PruneOriginCache();
+        var originEntry = new OriginCacheEntry { root = root, origin = portalOrigin, initialized = true };
 
         foreach (var r in root.GetComponentsInChildren<Renderer>(true))
         {
@@ -280,6 +327,7 @@ public static class MaterialMapper
             mat.SetFloat("_LightMultiplier", lightMultiplier);
             mat.SetFloat("_AtmosphereIntensity", atmosphereIntensity);
             mat.SetFloat("_WindStrength", windStrength);
+            if (mat.HasProperty(PortalOriginId)) mat.SetVector(PortalOriginId, originVec);
 
             if (objName.Contains("DistantSky"))
                 mat.renderQueue = (int)UnityEngine.Rendering.RenderQueue.Geometry + 5;
@@ -289,7 +337,11 @@ public static class MaterialMapper
                 mat.renderQueue = (int)UnityEngine.Rendering.RenderQueue.Geometry + 10;
 
             r.sharedMaterial = mat;
+            originEntry.materials.Add(mat);
         }
+
+        OriginCache[root.GetInstanceID()] = originEntry;
+        Shader.SetGlobalVector(PortalOriginId, originVec);
     }
 
     /// <summary>
@@ -307,6 +359,67 @@ public static class MaterialMapper
         if (root == null) return;
         var cached=root.GetComponent<PortalMaterialParameters>()??root.AddComponent<PortalMaterialParameters>();
         cached.Apply(useStencil,clipPlane,useClipPlane,lightMultiplier,atmosphereIntensity,windStrength);
+    }
+
+    public static void UpdatePortalTargetParams(
+        GameObject root,
+        bool useStencil,
+        Vector4 clipPlane,
+        bool useClipPlane,
+        float lightMultiplier,
+        float atmosphereIntensity,
+        float windStrength,
+        Vector3 portalOrigin)
+    {
+        UpdatePortalTargetParams(root, useStencil, clipPlane, useClipPlane, lightMultiplier, atmosphereIntensity, windStrength);
+        UpdatePortalOrigin(root, portalOrigin);
+    }
+
+    public static void UpdatePortalOrigin(GameObject root, Vector3 portalOrigin)
+    {
+        if (root == null) return;
+        int id = root.GetInstanceID();
+        if (OriginCache.TryGetValue(id, out var entry) && entry.root == root && entry.initialized && entry.origin == portalOrigin)
+            return;
+
+        if (entry == null || entry.root != root)
+        {
+            PruneOriginCache();
+            entry = new OriginCacheEntry { root = root };
+            OriginCache[id] = entry;
+        }
+
+        bool needsCollect = entry.materials.Count == 0;
+        if (!needsCollect)
+        {
+            for (int i = 0; i < entry.materials.Count; i++)
+            {
+                if (entry.materials[i] == null) { needsCollect = true; break; }
+            }
+        }
+        if (needsCollect)
+        {
+            entry.materials.Clear();
+            var unique = new HashSet<Material>();
+            foreach (var r in root.GetComponentsInChildren<Renderer>(true))
+            {
+                if (!(r is MeshRenderer || r is SkinnedMeshRenderer)) continue;
+                foreach (var m in r.sharedMaterials)
+                {
+                    if (m != null && unique.Add(m)) entry.materials.Add(m);
+                }
+            }
+        }
+
+        Vector4 originVec = new Vector4(portalOrigin.x, portalOrigin.y, portalOrigin.z, 0f);
+        for (int i = 0; i < entry.materials.Count; i++)
+        {
+            var m = entry.materials[i];
+            if (m != null && m.HasProperty(PortalOriginId)) m.SetVector(PortalOriginId, originVec);
+        }
+        entry.origin = portalOrigin;
+        entry.initialized = true;
+        Shader.SetGlobalVector(PortalOriginId, originVec);
     }
 
     public static void ApplyDoorMaterials(GameObject doorRoot, PortalConfig.FrameMode mode)
@@ -341,13 +454,11 @@ public static class MaterialMapper
             mr.enabled = true;
             if (mode == PortalConfig.FrameMode.Occlusion)
             {
-                if(mr.sharedMaterial!=null&&mr.sharedMaterial.shader==occShader)continue;
-                var occMat = new Material(occShader)
+                var occMat = GetSharedOcclusionMaterial(occShader);
+                if (occMat != null && mr.sharedMaterial != occMat)
                 {
-                    name = "DoorOcclusion_" + mr.gameObject.name,
-                    hideFlags = HideFlags.DontSave
-                };
-                mr.sharedMaterial = occMat;
+                    mr.sharedMaterial = occMat;
+                }
                 continue;
             }
 

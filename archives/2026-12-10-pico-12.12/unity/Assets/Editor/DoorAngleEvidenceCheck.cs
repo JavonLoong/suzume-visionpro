@@ -8,7 +8,14 @@ using UnityEditor.SceneManagement;
 // Synthetic protocol/timing tests only; deliberately not physical angle accuracy evidence.
 public static class DoorAngleEvidenceCheck
 {
-    public static string Out=>Environment.GetEnvironmentVariable("SUZUME_CHECK_OUTPUT")??"D:/Codex输出/铃芽之旅/检查记录/视觉角度独立基准_20261204";
+    public static string Out
+    {
+        get
+        {
+            string env=Environment.GetEnvironmentVariable("SUZUME_CHECK_OUTPUT");
+            return string.IsNullOrEmpty(env)?"Builds/door-angle-evidence-check/":env;
+        }
+    }
     static readonly List<string> results=new List<string>();
     const BindingFlags Hidden=BindingFlags.Instance|BindingFlags.NonPublic;
     static void Check(bool ok,string name){if(!ok)throw new Exception(name);results.Add("PASS "+name);}
@@ -27,40 +34,124 @@ public static class DoorAngleEvidenceCheck
         var e=New();Check(!e.CurrentAngle(10,out _,out _),"no fabricated zero before evidence");
         e.ObservePosition(10,1500);e.ObservePosition(10.2f,1300);
         Check(e.PositionAt(10.1f,out var pos)&&Math.Abs(pos-1400)<.01f,"interpolate only bracketing actual position replies");
-        Check(!e.PositionAt(10.21f,out _)&&!e.PositionAt(9.99f,out _),"no old-value padding or extrapolation");
+        Check(e.PositionAt(10.25f,out var extPos)&&Math.Abs(extPos-1250)<.5f,"bounded short extrapolation within 0.20s succeeds");
+        Check(!e.PositionAt(10.45f,out _)&&!e.PositionAt(9.75f,out _),"no extrapolation beyond 0.20s bound");
         Check(!e.ObservePosition(10.2f,1301)&&!e.ObservePosition(9.5f,1500),"duplicate and out-of-order replies rejected");
         Check(!e.ObservePosition(float.NaN,1500)&&!e.ObservePosition(11,400),"invalid timestamp and position rejected");
         var gap=New();gap.ObservePosition(10,1500);gap.ObservePosition(11,1400);
-        Check(!gap.PositionAt(10.5f,out _),"long feedback gaps are not bridged");
+        Check(!gap.PositionAt(10.5f,out _),"long feedback gaps (>0.8s) are not bridged");
+
         var visualOnly=New();Image(visualOnly,10,35);
         Check(!visualOnly.IndependentAngle(10.01f,out _,out _),"one visual frame cannot drive the physical leaf");
         Image(visualOnly,10.1f,35);
         Check(visualOnly.IndependentAngle(10.11f,out var visualAngle,out var visualTime)&&Math.Abs(visualAngle-35)<.001&&Math.Abs(visualTime-10.1f)<.001,"two fresh visual frames provide an independent door angle");
+        Check(visualOnly.IndependentAngle(11.55f,out _,out _)&&!visualOnly.IndependentAngle(11.65f,out _,out _),"independent visual angle honors 1.5s freshness window");
         int visualGeneration=visualOnly.Generation;visualOnly.InvalidateVision("tracking_lost");
         Check(visualOnly.Generation==visualGeneration+1&&!visualOnly.IndependentAngle(10.12f,out _,out _),"tracking loss invalidates prior visual frames and in-flight work");
         Image(visualOnly,10.2f,50);Check(!visualOnly.IndependentAngle(10.21f,out _,out _),"visual angle is reacquired after tracking loss");
         Image(visualOnly,10.3f,50);Check(visualOnly.IndependentAngle(10.31f,out visualAngle,out _)&&Math.Abs(visualAngle-50)<.001,"reacquired door angle uses only new frames");
         Check(!visualOnly.SubmitVision(10.4f,50,true,"matched",10.35f),"future image timestamps are rejected");
-        var wait=New();wait.ObservePosition(10,1500);Image(wait,10.1f,40);
-        Check(wait.State=="angle_history"&&!wait.HasReference,"image waits for following position sample");
-        wait.ObservePosition(10.2f,1500);wait.Process(10.21f);Check(wait.State=="aligning","pending image resolves only with real bracketing reply");
-        Image(wait,10.2f,40);Check(wait.HasReference&&!wait.Verified(10.21f),"two images align reference but are not independent verification");
-        var expire=New();expire.ObservePosition(10,1500);Image(expire,10.1f,40);expire.Process(10.8f);
-        Check(expire.State=="image_stale"&&!expire.HasReference,"waiting images expire without invented data");
+
+        var wait=New();wait.ObservePosition(10,1500);Image(wait,10.35f,40);
+        Check(wait.State=="angle_history"&&!wait.HasReference,"image beyond 0.20s bound waits for following position sample");
+        wait.ObservePosition(10.5f,1500);wait.Process(10.51f);Check(wait.State=="aligning","pending image resolves only with real bracketing reply");
+        Image(wait,10.5f,40);Check(wait.HasReference&&!wait.Verified(10.51f),"two images align reference but are not independent verification");
+
+        var expire=New();expire.ObservePosition(10,1500);Image(expire,10.35f,40);
+        expire.Process(11.5f);Check(expire.State=="angle_history","waiting image stays alive inside 1.8s vision window");
+        expire.Process(12.2f);Check(expire.State=="image_stale"&&!expire.HasReference,"waiting images expire after 1.8s without invented data");
+
         e=Aligned();Check(e.HasReference&&!e.Verified(10.2f),"alignment observations do not also verify themselves");
         Image(e,10.2f,40);Check(!e.Verified(10.21f),"first independent check not yet verified");
         Check(!e.SubmitVision(10.2f,40,true,"matched",10.22f)&&!e.Verified(10.22f),"duplicate image not counted twice");
         Image(e,10.3f,40);Check(e.Verified(10.31f),"two subsequent independent observations verify");
+        Check(e.Verified(12.05f)&&!e.Verified(12.15f),"verification honors relaxed 1.8s freshness window");
         Check(e.CurrentAngle(10.7f,out var a,out var time)&&Math.Abs(a-40)<.001&&Math.Abs(time-10.6f)<.001,"current value retains actual sample time");
-        Check(!e.CurrentAngle(10.9f,out _,out _)&&!e.CurrentAngle(10.5f,out _,out _),"stale and future feedback not current measurements");
-        Image(e,10.4f,60);Check(e.State=="disagree"&&!e.Verified(10.41f),"conflicting image invalidates visual agreement");
+        Check(e.CurrentAngle(11.75f,out _,out _),"servo angle stays fresh inside relaxed 1.2s window");
+        Check(!e.CurrentAngle(11.85f,out _,out _)&&!e.CurrentAngle(10.5f,out _,out _),"stale (>1.2s) and future feedback not current measurements");
+
+        Image(e,10.4f,60);Check(e.State=="disagree"&&!e.Verified(10.41f)&&e.ConsecutiveDisputeCount==1,"conflicting image invalidates visual agreement and counts large dispute");
         Check(e.AngleAt(10.4f,out a)&&Math.Abs(a-40)<.001,"contradiction does not silently shift reference");
-        Check(!e.CurrentAngle(10.7f,out _,out _),"disputed reference cannot output an available angle");
+        Check(!e.CurrentAngle(10.7f,out _,out _),"disputed reference cannot output via CurrentAngle");
+        Check(e.TryAlignedAngleIgnoringDispute(10.7f,out var unionServo,out _)&&Math.Abs(unionServo-40)<.001,"dispute union helper still provides servo angle");
         e.SubmitVision(10.5f,40,false,"leaf_not_found",10.51f);Check(e.State=="leaf_not_found"&&!e.Verified(10.51f),"missing leaf is not reported verified");
         Check(!e.CurrentAngle(10.7f,out _,out _),"occlusion does not erase earlier disagreement");
+
         e=Aligned();Image(e,10.2f,40);Image(e,10.3f,40);e.SubmitVision(10.5f,40,false,"leaf_not_found",10.51f);
         Check(e.CurrentAngle(10.7f,out _,out _),"measured position remains separately available during visual loss");
         e.SubmitVision(10.6f,float.NaN,true,"matched",10.61f);Check(e.State=="invalid_visual_angle","nonfinite visual angle rejected");
+
+        // Calibrated angle channel + quasi-stationary bias tracking (moving sweep must not contaminate bias).
+        var cal=New();
+        Check(!cal.ObserveCalibratedAngle(float.NaN,40f)&&!cal.ObserveCalibratedAngle(1f,200f),"invalid calibrated angle rejected");
+        for(int i=0;i<=20;i++)
+        {
+            float t=10f+i*.05f;
+            float sweep=i*1.0f; // 20 deg/s moving sweep
+            Check(cal.ObserveCalibratedAngle(t,sweep),"moving calibrated angle recorded");
+            cal.ObservePosition(t,1500-Mathf.RoundToInt(sweep*2000f/270f));
+            if(i>=10&&i%2==0)Image(cal,t,sweep+3.5f);
+        }
+        Check(Math.Abs(cal.BiasDegrees)<1e-4f,"fast sweep does not contaminate quasi-stationary bias");
+
+        var stat=New();
+        for(int i=0;i<=15;i++)
+        {
+            float t=20f+i*.1f;
+            stat.ObserveCalibratedAngle(t,40f);
+            stat.ObservePosition(t,1500);
+            Image(stat,t,44f);
+        }
+        Check(stat.BiasDegrees>2.5f&&stat.BiasDegrees<=4.1f,"quasi-stationary calibrated door learns positive bias toward +4 deg");
+        Check(stat.TryCalibratedServoAngle(22.6f,out var fusedCal,out var fusedTime)&&Math.Abs(fusedTime-21.5f)<.001f&&Math.Abs(fusedCal-(40f+stat.BiasDegrees))<.01f,"calibrated servo angle applies learned bias within 1.2s window");
+        Check(!stat.TryCalibratedServoAngle(22.8f,out _,out _),"calibrated servo angle expires after 1.2s");
+
+        // Moderate dispute (10 deg) vs sustained large dispute (>=3x >15 deg spanning >=0.45s) -> VisionOverride + decay on agreement, occlusion staleness, Process staleness, and InvalidateVision.
+        var ov=Aligned();
+        Image(ov,10.2f,50f);
+        Check(ov.ReferenceDisputed&&ov.ConsecutiveDisputeCount==0&&ov.State=="disagree"&&!ov.VisionOverride(10.25f,out _,out _),"moderate 10 deg dispute stays union without incrementing override counter");
+        Image(ov,10.3f,72f);
+        Check(ov.ConsecutiveDisputeCount==1&&ov.State=="disagree"&&!ov.VisionOverride(10.35f,out _,out _),"1st large dispute does not enter VisionOverride");
+        Image(ov,10.4f,72f);
+        Check(ov.ConsecutiveDisputeCount==2&&ov.State=="disagree"&&!ov.VisionOverride(10.45f,out _,out _),"2nd large dispute stays conservative");
+        Image(ov,10.5f,72f);
+        Check(ov.ConsecutiveDisputeCount==3&&ov.State=="disagree"&&!ov.VisionOverride(10.55f,out _,out _),"3 rapid large disputes (<0.45s span) stay disagree without triggering VisionOverride");
+        ov.ObservePosition(10.8f,1500);
+        Image(ov,10.8f,72f);
+        Check(ov.ConsecutiveDisputeCount==4&&ov.State=="vision_override"&&ov.VisionOverride(10.85f,out var ovAngle,out _)&&Math.Abs(ovAngle-72f)<.01f,"sustained large dispute (>=0.45s span) enters VisionOverride");
+        ov.ObservePosition(10.9f,1500);
+        Image(ov,10.9f,40f);
+        Check(ov.ConsecutiveDisputeCount==0&&!ov.ReferenceDisputed&&!ov.VisionOverride(10.95f,out _,out _),"agreeing vision decays VisionOverride immediately");
+
+        foreach(float t in new[]{11.0f,11.25f,11.5f})
+        {
+            ov.ObservePosition(t,1500);
+            Image(ov,t,75f);
+        }
+        Check(ov.ConsecutiveDisputeCount==3&&ov.State=="vision_override"&&ov.VisionOverride(11.55f,out var reOvAngle,out _)&&Math.Abs(reOvAngle-75f)<.01f,"re-enters VisionOverride over >=0.45s span");
+        ov.SubmitVision(12.5f,75f,false,"leaf_not_found",12.51f);
+        Check(ov.State=="leaf_not_found"&&ov.ConsecutiveDisputeCount==3&&ov.ReferenceDisputed&&!ov.VisionOverride(12.51f,out _,out _),"short leaf_not_found (<1.8s) keeps dispute count while disabling override");
+        ov.SubmitVision(13.4f,75f,false,"leaf_not_found",13.41f);
+        Check(ov.State=="leaf_not_found"&&ov.ConsecutiveDisputeCount==0&&!ov.ReferenceDisputed&&!ov.VisionOverride(13.41f,out _,out _),"continuous leaf_not_found past 1.8s decays dispute count and ReferenceDisputed");
+        ov.ObservePosition(13.5f,1500);
+        Image(ov,13.5f,75f);
+        Check(ov.ConsecutiveDisputeCount==1&&ov.State=="disagree"&&!ov.VisionOverride(13.55f,out _,out _),"single recovery frame after decayed occlusion cannot instantly override");
+
+        foreach(float t in new[]{13.75f,14.0f})
+        {
+            ov.ObservePosition(t,1500);
+            Image(ov,t,75f);
+        }
+        Check(ov.ConsecutiveDisputeCount==3&&ov.State=="vision_override"&&ov.VisionOverride(14.05f,out _,out _),"re-enters VisionOverride after 3 disputes spanning >=0.45s");
+        ov.Process(15.9f); // 15.9 - 14.0 = 1.9s > 1.8s VisionProcessFreshSeconds
+        Check(ov.State=="image_stale"&&ov.ConsecutiveDisputeCount==0&&!ov.ReferenceDisputed&&!ov.VisionOverride(15.9f,out _,out _),"stale vision (>1.8s) decays VisionOverride and resets dispute count");
+
+        ov.ObservePosition(16.0f,1500);
+        Image(ov,16.0f,75f);
+        Check(ov.ConsecutiveDisputeCount==1&&ov.ReferenceDisputed,"large dispute sets dispute count and ReferenceDisputed before invalidation");
+        ov.InvalidateVision("tracking_lost");
+        Check(ov.State=="tracking_lost"&&ov.ConsecutiveDisputeCount==0&&!ov.ReferenceDisputed&&!ov.VisionOverride(16.05f,out _,out _),"InvalidateVision clears ConsecutiveDisputeCount and ReferenceDisputed");
+
         foreach(int mode in new[]{1,2,3,4})
         {
             var m=Aligned(mode);int delta=(mode==1||mode==3)?-100:100;m.ObservePosition(10.7f,1500+delta);
@@ -69,6 +160,7 @@ public static class DoorAngleEvidenceCheck
         }
         foreach(int mode in new[]{0,5,6,7,8})
         {var m=New(mode);Check(!m.ObservePosition(10,1500),"constant/unsupported position mode rejected "+mode);Image(m,10,40);Check(!m.HasReference&&!m.CurrentAngle(10.1f,out _,out _),"unsupported mode cannot fabricate angle "+mode);}
+
         e=Aligned();int generation=e.Generation;
         Check(!e.SetContext("board",1,7,true,true,0,0)&&e.HasReference&&e.Generation==generation,"same measurement context preserves visual reference");
         Check(e.SetContext("OTHER",1,7,true,true,0,0)&&!e.HasReference,"new board discards visual reference");
@@ -80,6 +172,8 @@ public static class DoorAngleEvidenceCheck
     }
     public static void RuntimeChecks()
     {
+        const string zeroKey="SuzumePortal.MainDoor.Zero.V1.BOARD.1";
+        bool hadZero=PlayerPrefs.HasKey(zeroKey);int savedZero=PlayerPrefs.GetInt(zeroKey,-1);
         EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
         var go=new GameObject("ReadOnlyAngleRuntime");var link=go.AddComponent<PicoDoorBleLink>();
         typeof(PicoDoorBleLink).GetMethod("Awake",Hidden).Invoke(link,null);
@@ -91,14 +185,25 @@ public static class DoorAngleEvidenceCheck
         if(PhysicalDoorOcclusion.Instance!=physical)typeof(PhysicalDoorOcclusion).GetMethod("Awake",Hidden).Invoke(physical,null);
         var vision=new GameObject("ReadOnlyVision").AddComponent<DoorVisualVerification>();
         typeof(DoorVisualVerification).GetMethod("Awake",Hidden).Invoke(vision,null);
-        vision.Evidence.SetContext("BOARD",1,7,true,true,0,0);vision.Evidence.ObservePosition(10,1500);vision.Evidence.ObservePosition(10.1f,1500);Image(vision.Evidence,10,40);Image(vision.Evidence,10.1f,40);
-        var before=JsonUtility.ToJson(physical.Settings);int commands=sent.Count;
-        Check(physical.CaptureSimpleBaseline(false),"current-zero UI still succeeds");
-        Check(link.Servo.HasSessionZero&&link.Servo.ZeroPosition==1500,"control zero still records current position");
-        Check(JsonUtility.ToJson(physical.Settings)==before,"current-zero UI never teaches physical closed pose");
-        Check(vision.Evidence.AngleAt(10.1f,out var a)&&Math.Abs(a-40)<.001,"control re-zero leaves visual angle unchanged");
-        Check(sent.Count==commands,"visual alignment and UI zero issue no movement commands");
-        UnityEngine.Object.DestroyImmediate(vision.gameObject);UnityEngine.Object.DestroyImmediate(physical.gameObject);UnityEngine.Object.DestroyImmediate(go);
+        try
+        {
+            vision.Evidence.SetContext("BOARD",1,7,true,true,0,0);vision.Evidence.ObservePosition(10,1500);vision.Evidence.ObservePosition(10.1f,1500);Image(vision.Evidence,10,40);Image(vision.Evidence,10.1f,40);
+            var before=JsonUtility.ToJson(physical.Settings);int commands=sent.Count;
+            Check(physical.CaptureSimpleBaseline(false),"current-zero UI still succeeds");
+            Check(link.Servo.HasSessionZero&&link.Servo.ZeroPosition==1500,"control zero still records current position");
+            Check(JsonUtility.ToJson(physical.Settings)==before,"current-zero UI never teaches physical closed pose");
+            Check(vision.Evidence.AngleAt(10.1f,out var a)&&Math.Abs(a-40)<.001,"control re-zero leaves visual angle unchanged");
+            Check(sent.Count==commands,"visual alignment and UI zero issue no movement commands");
+        }
+        finally
+        {
+            typeof(DoorVisualVerification).GetMethod("OnDestroy",Hidden)?.Invoke(vision,null);
+            typeof(PhysicalDoorOcclusion).GetMethod("OnDestroy",Hidden)?.Invoke(physical,null);
+            typeof(PicoDoorBleLink).GetMethod("OnDestroy",Hidden)?.Invoke(link,null);
+            UnityEngine.Object.DestroyImmediate(vision.gameObject);UnityEngine.Object.DestroyImmediate(physical.gameObject);UnityEngine.Object.DestroyImmediate(go);
+            if(hadZero)PlayerPrefs.SetInt(zeroKey,savedZero);else PlayerPrefs.DeleteKey(zeroKey);
+            PlayerPrefs.Save();
+        }
     }
     public static void Run()
     {

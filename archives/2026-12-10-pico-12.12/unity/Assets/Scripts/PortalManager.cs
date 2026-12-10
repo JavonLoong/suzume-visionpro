@@ -64,7 +64,8 @@ public class PortalManager : MonoBehaviour
         if(result==null||result.Length<4)throw new System.ArgumentException("Four corner slots required",nameof(result));
         if(DoorQuadPlacement.HasFourFiniteCorners(adjustedOpening))
         {for(int i=0;i<4;i++)result[i]=transform.TransformPoint(adjustedOpening[i]);return;}
-        DoorQuadPlacement.FillRectangle(portalPosition,transform.rotation,portalWidth>0?portalWidth:PortalConfig.BaseDoorWidth*portalHeight/PortalConfig.BaseDoorHeight,portalHeight,result);
+        Quaternion rot=(useFullRotation&&Quaternion.Dot(portalRotation,portalRotation)>.5f)?portalRotation:transform.rotation;
+        DoorQuadPlacement.FillRectangle(portalPosition,rot,portalWidth>0?portalWidth:PortalConfig.BaseDoorWidth*portalHeight/PortalConfig.BaseDoorHeight,portalHeight,result);
     }
     public void SetWorldCorners(Vector3[] points)
     {
@@ -168,7 +169,7 @@ public class PortalManager : MonoBehaviour
         if (Application.isPlaying) mountainLandscape = PlayerPrefs.GetInt("SuzumePortal.Landscape", 0) == 1;
         QualitySettings.globalTextureMipmapLimit = 0;
         QualitySettings.anisotropicFiltering = AnisotropicFiltering.ForceEnable;
-        if (Application.platform==RuntimePlatform.Android) QualitySettings.antiAliasing = 4;
+        if (Application.platform == RuntimePlatform.Android) QualitySettings.antiAliasing = 2;
         else if (QualitySettings.antiAliasing < 4) QualitySettings.antiAliasing = 8;
 
         if (Application.isPlaying)
@@ -210,15 +211,21 @@ public class PortalManager : MonoBehaviour
         animateDoorSmoothly = true;
     }
 
+    bool ShouldBuildOutsideReferenceFloor()
+    {
+        return !(Application.platform == RuntimePlatform.Android && physicalOpeningOnly);
+    }
+
     public void EnsureBuilt()
     {
-        if(Application.isPlaying&&_maskGo!=null&&_dreamGo!=null&&_outsideFloorGo!=null)return;
+        bool needOutsideFloor = ShouldBuildOutsideReferenceFloor();
+        if(Application.isPlaying&&_maskGo!=null&&_dreamGo!=null&&(!needOutsideFloor||_outsideFloorGo!=null))return;
         var existingMask = transform.Find(MaskName);
         var existingDream = transform.Find(DreamName);
-        var existingFloor = transform.Find(OutsideFloorName);
-        bool floorNeedsUpgrade = existingFloor == null
+        var existingFloor = needOutsideFloor ? transform.Find(OutsideFloorName) : null;
+        bool floorNeedsUpgrade = needOutsideFloor && (existingFloor == null
             || existingFloor.Find("OutsideGridLines") != null
-            || existingFloor.Find("CourtyardLushGrassBlades") == null;
+            || existingFloor.Find("CourtyardLushGrassBlades") == null);
         bool dreamNeedsUpgrade = existingDream == null
             || existingDream.Find(DreamWorldAtmosphere.RootName + "/" + DreamWorldAtmosphere.GrassName) == null;
 
@@ -354,23 +361,26 @@ public class PortalManager : MonoBehaviour
         }
 
         // 6) 门外庭院真实感草坪与三维草丛（替代原本简陋的方格网地面，且严格限制在门外 Z>=0 庭院侧）
-        _outsideFloorGo = BuildOutsideReferenceFloor();
-        MarkDontSave(_outsideFloorGo);
+        if (ShouldBuildOutsideReferenceFloor())
+        {
+            _outsideFloorGo = BuildOutsideReferenceFloor();
+            MarkDontSave(_outsideFloorGo);
+        }
 
         // 7) 应用门后世界与角色的 Stencil + 门洞裁剪平面 + 烘焙贴图与奇观氛围材质
         Vector4 clipPlane = ComputeWorldClipPlane();
         bool useStencil = !fullMeadowView && (Application.isPlaying || !PortalConfig.DisableStencilInEditMode);
         bool useClip = !fullMeadowView;
 
-        MaterialMapper.ApplyPortalTarget(_dreamGo, portalTargetMaterial, useStencil, clipPlane, useClip, lightMultiplier, atmosphereIntensity, windStrength);
+        MaterialMapper.ApplyPortalTarget(_dreamGo, portalTargetMaterial, useStencil, clipPlane, useClip, lightMultiplier, atmosphereIntensity, windStrength, portalPosition);
         PortalWorldResources.Track(_dreamGo);
         if (_characterGo != null)
         {
-            MaterialMapper.ApplyPortalTarget(_characterGo, portalTargetMaterial, useStencil, clipPlane, useClip, lightMultiplier, atmosphereIntensity, windStrength);
+            MaterialMapper.ApplyPortalTarget(_characterGo, portalTargetMaterial, useStencil, clipPlane, useClip, lightMultiplier, atmosphereIntensity, windStrength, portalPosition);
         }
         if (_outsideFloorGo != null)
         {
-            MaterialMapper.ApplyPortalTarget(_outsideFloorGo, portalTargetMaterial, false, Vector4.zero, false, lightMultiplier * 0.92f, atmosphereIntensity * 0.85f, windStrength);
+            MaterialMapper.ApplyPortalTarget(_outsideFloorGo, portalTargetMaterial, false, Vector4.zero, false, lightMultiplier * 0.92f, atmosphereIntensity * 0.85f, windStrength, portalPosition);
         }
 
         UpdatePortalState();
@@ -517,7 +527,7 @@ public class PortalManager : MonoBehaviour
             _outsideFloorGo.SetActive(showFloor);
             if (showFloor)
             {
-                MaterialMapper.UpdatePortalTargetParams(_outsideFloorGo, false, Vector4.zero, false, lightMultiplier * 0.92f, atmosphereIntensity * 0.85f, windStrength);
+                MaterialMapper.UpdatePortalTargetParams(_outsideFloorGo, false, Vector4.zero, false, lightMultiplier * 0.92f, atmosphereIntensity * 0.85f, windStrength, transform.position);
                 int floorStencilComp = useStencil ? 6 : 8; // 6 = NotEqual (禁止门外庭院草坪在门洞 Stencil==1 内部渲染或写入深度)
                 foreach (var mr in _outsideFloorGo.GetComponentsInChildren<MeshRenderer>(true))
                 {
@@ -531,10 +541,10 @@ public class PortalManager : MonoBehaviour
             }
         }
 
-        MaterialMapper.UpdatePortalTargetParams(_dreamGo, useStencil, otherworldClipPlane, useClip, lightMultiplier, atmosphereIntensity, windStrength);
+        MaterialMapper.UpdatePortalTargetParams(_dreamGo, useStencil, otherworldClipPlane, useClip, lightMultiplier, atmosphereIntensity, windStrength, transform.position);
         if (_characterGo != null)
         {
-            MaterialMapper.UpdatePortalTargetParams(_characterGo, useStencil, otherworldClipPlane, useClip, lightMultiplier, atmosphereIntensity, windStrength);
+            MaterialMapper.UpdatePortalTargetParams(_characterGo, useStencil, otherworldClipPlane, useClip, lightMultiplier, atmosphereIntensity, windStrength, transform.position);
         }
     }
 
@@ -582,7 +592,7 @@ public class PortalManager : MonoBehaviour
             if (Application.isPlaying) Destroy(old); else DestroyImmediate(old);
         }
         BuildDreamWorld();
-        MaterialMapper.ApplyPortalTarget(_dreamGo, portalTargetMaterial, !fullMeadowView, ComputeWorldClipPlane(), !fullMeadowView, lightMultiplier, atmosphereIntensity, windStrength);
+        MaterialMapper.ApplyPortalTarget(_dreamGo, portalTargetMaterial, !fullMeadowView, ComputeWorldClipPlane(), !fullMeadowView, lightMultiplier, atmosphereIntensity, windStrength, transform.position);
         PortalWorldResources.Track(_dreamGo);
         UpdatePortalState();
         if (Application.isPlaying) { PlayerPrefs.SetInt("SuzumePortal.Landscape", mountain ? 1 : 0); PlayerPrefs.Save(); }

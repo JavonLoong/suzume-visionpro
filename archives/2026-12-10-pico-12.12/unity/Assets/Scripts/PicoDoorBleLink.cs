@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 #if UNITY_ANDROID
@@ -42,7 +43,9 @@ public sealed class PicoDoorBleLink : MonoBehaviour
         if(reason.StartsWith("disconnected"))return "蓝牙连接中断，正在重连";
         return string.IsNullOrEmpty(reason)?"正在连接主控":"主控通信中断，正在重连（"+reason+"）";
     }
-    string queuedWrite;
+    const int MaxWriteQueue=8;
+    readonly Queue<string> writeQueue=new Queue<string>();
+    int activeSessionId;
     public bool CanAct => !IsServo && protocol.CanAct && !writeInFlight && foreground && !paused;
     public bool CanServoStart=>IsServo&&Servo.CanStart&&Servo.TelemetryFresh(Time.unscaledTime)&&foreground&&!paused;
     public bool MainDoorReady=>foreground&&!paused&&(IsServo?Servo.TelemetryFresh(Time.unscaledTime):CanAct);
@@ -57,7 +60,7 @@ public sealed class PicoDoorBleLink : MonoBehaviour
         {
             if(!MainDoorReady)return "主控未就绪，请检查连接";
             if(IsServo&&!Servo.HasPositionFeedback)return "请点“恢复角度”，恢复后再开门";
-            if(IsServo&&!Servo.HasSessionZero)return "请关门后点“设零位”，再开门";
+            if(IsServo&&!Servo.HasSessionZero)return Servo.ZeroUncalibratedNearLimit?"门当前接近开位，请关门后点“当前位置设零”":"请关门后点“设零位”，再开门";
             if(IsServo&&Servo.Busy)return "正在执行动作；可点保底开门重新开始，或回零";
             return "";
         }
@@ -74,6 +77,8 @@ public sealed class PicoDoorBleLink : MonoBehaviour
             if(Servo.Status=="limited")return "已到当前行程上限，未达到 100°";
             if(Servo.Status=="stopped")return "已发送停止，可重新操作";
             if(Servo.LastMotionUnverified)return Servo.Busy?"连续转动保底 · 到时自动停止\n此模式不回真实角度":"保底动作已停止 · 角度未验证\n返回零位只能按累计时间反转";
+            if(Servo.Status=="nomotion")return "未检测到转动，已发送停止";
+            if(Servo.Status=="stalled")return "检测到受阻停转，已发送停止（偏差约 "+Servo.Difference.ToString("0.0")+"°）";
             if(Servo.Status=="missed")return Math.Abs(Servo.FeedbackAngle)<.5f?"未检测到转动，已发送停止":"已发送停止，与目标还差约 "+Servo.Difference.ToString("0.0")+"°";
             if(Servo.Status=="opened")return "已收到开门到位反馈";
             if(Servo.Status=="closed")return "已收到返回本次零位的反馈";
@@ -81,7 +86,7 @@ public sealed class PicoDoorBleLink : MonoBehaviour
         }
     }
     public string DoorDebugState
-    {get{return " mode="+Servo.Mode+" position="+Servo.Position+" sessionZero="+Servo.ZeroPosition+" hasZero="+HasDoorZero+" angleFeedback="+Servo.HasPositionFeedback+" unverified="+Servo.LastMotionUnverified+" timedOffsetSeconds="+Servo.TimedOffsetSeconds+" busy="+Servo.Busy+" ready="+MainDoorReady+" canStart="+Servo.CanStart+" status="+Servo.Status+" limited="+Servo.RangeLimited+" available="+AvailableOpenDegrees+" closeQueued="+closeQueued+" forceQueued="+forceQueued;}}
+    {get{return " mode="+Servo.Mode+" position="+Servo.Position+" sessionZero="+Servo.ZeroPosition+" hasZero="+HasDoorZero+" provisional="+Servo.ZeroProvisional+" nearLimit="+Servo.ZeroUncalibratedNearLimit+" angleFeedback="+Servo.HasPositionFeedback+" unverified="+Servo.LastMotionUnverified+" timedOffsetSeconds="+Servo.TimedOffsetSeconds+" busy="+Servo.Busy+" ready="+MainDoorReady+" canStart="+Servo.CanStart+" status="+Servo.Status+" limited="+Servo.RangeLimited+" available="+AvailableOpenDegrees+" stale="+Servo.StaleReplyCount+" session="+activeSessionId+" closeQueued="+closeQueued+" forceQueued="+forceQueued;}}
     public bool RequestMainDoor(char command)
     {
         if(command!='O'&&command!='C')return false;
@@ -92,6 +97,7 @@ public sealed class PicoDoorBleLink : MonoBehaviour
         if(!Servo.HasPositionFeedback){DoorActionMessage=OpenDoorProblem;return false;}
         if(Servo.Busy){if(command=='C'){StopServo();forceQueued=false;closeQueued=true;closeQueueDeadline=Time.unscaledTime+4;DoorActionMessage="正在停止当前动作，随后回零";return true;}DoorActionMessage="舵机正在执行动作，请先停止或等待";return false;}
         closeQueued=forceQueued=false;
+        if(command=='O'&&Servo.HasSessionZero&&Servo.ZeroProvisional)SaveDoorZero();
         bool ok=Servo.StartDoor(command=='O',Servo.ZeroPosition,Time.unscaledTime,DoorMotionSettings.Angle,DoorMotionSettings.Clockwise);
         DoorActionMessage=ok?(command=='O'?"正在开门：逆时针 "+Mathf.Min(100,AvailableOpenDegrees).ToString("0.#")+"° / 10 秒":"正在返回本次零位"):OpenDoorProblem;
         Debug.Log("[DoorMain] command="+command+" accepted="+ok+DoorDebugState);
@@ -132,9 +138,13 @@ public sealed class PicoDoorBleLink : MonoBehaviour
     }
     public void SaveDoorZero()
     {
-        if(!IsServo||!Servo.HasSessionZero||string.IsNullOrEmpty(DeviceAddress))return;
-        PlayerPrefs.SetInt(ZeroPreferenceKey(DeviceAddress,Servo.Mode),Servo.ZeroPosition);
+        if(!IsServo||!Servo.HasSessionZero)return;
+        string board=DeviceAddress;
+        if(string.IsNullOrEmpty(board))board=PhysicalDoorOcclusion.Instance?.Settings.address??"";
+        if(string.IsNullOrEmpty(board))return;
+        PlayerPrefs.SetInt(ZeroPreferenceKey(board,Servo.Mode),Servo.ZeroPosition);
         PlayerPrefs.Save();
+        Servo.ConfirmSessionZero();
     }
     static string ZeroPreferenceKey(string board,int mode)=>"SuzumePortal.MainDoor.Zero.V1."+board.ToUpperInvariant()+"."+mode;
     void RestoreSavedDoorZero(float now)
@@ -149,16 +159,17 @@ public sealed class PicoDoorBleLink : MonoBehaviour
     public string GuidePage => IsServo&&Servo.Ready ? (Servo.Busy?"ble_servo_moving":!HasDoorZero?"ble_servo_uncal":Servo.Status=="range"?"ble_servo_range":"ble_servo_ready") : "ble_"+DisplayStatus(Status);
     bool panelDisconnected;
     public void DisconnectFromPanel(){panelDisconnected=true;Close();Status="disconnected";}
-    public void ReconnectFromPanel() { if(paused||!foreground)return;panelDisconnected=false;Close();retryAt=0;permissionRequested=false;Status="connecting"; }
+    public void ReconnectFromPanel() { if(paused||!foreground)return;panelDisconnected=false;Close();LastConnectionError="";retryAt=Time.unscaledTime+0.35f;permissionRequested=false;Status="connecting"; }
     public bool RequestFromPanel(char command)
     {
         if(!CanAct||(command!='O'&&command!='C'))return false;
         protocol.Request(command,Time.unscaledTime);Status=protocol.Status;return true;
     }
-    readonly DoorBleProtocol protocol=new DoorBleProtocol();
+    readonly DoorBleProtocol protocol=new DoorBleProtocol(true,true);
     readonly DoorBleButtonGate buttons=new DoorBleButtonGate();
-    bool foreground=true,paused,started,writeInFlight,permissionRequested;
-    float retryAt,writeDeadline;
+    bool foreground=true,paused,started,writeInFlight,permissionRequested,focusLostPending;
+    float retryAt,writeDeadline,focusLostSince;
+    const float FocusCloseDelaySeconds=2.0f;
     string address="",lastLogged="";
     string PreferredAddress()
     {
@@ -181,7 +192,7 @@ public sealed class PicoDoorBleLink : MonoBehaviour
     static void Boot()
     {
         // Independent trial package; formal and old applications keep their existing controls.
-        if(!Application.isEditor && Application.platform==RuntimePlatform.Android && (Application.identifier=="com.suzume.portal.bletrial"||Application.identifier=="com.suzume.portal.dec1210"||Application.identifier=="com.suzume.portal.dec1212"))
+        if(!Application.isEditor && Application.platform==RuntimePlatform.Android && (Application.identifier=="com.suzume.portal.bletrial"||Application.identifier=="com.suzume.portal.dec1210"||Application.identifier=="com.suzume.portal.dec1212"||Application.identifier=="com.suzume.portal.fix1212"))
             new GameObject("PhysicalDoorBle").AddComponent<PicoDoorBleLink>();
     }
     void Awake()
@@ -214,22 +225,44 @@ public sealed class PicoDoorBleLink : MonoBehaviour
     void Update()
     {
 #if UNITY_ANDROID && !UNITY_EDITOR
-        if(client==null||!foreground||paused||panelDisconnected)return;
-        if(!PermissionsReady()){Status="permission";return;}
-        if(!started&&Time.unscaledTime>=retryAt){var preferred=PreferredAddress();attemptedDirect=!string.IsNullOrEmpty(preferred);started=true;Status="connecting";client.Call("start",preferred);}
+        if(focusLostPending&&!foreground)
+        {
+            if(Time.unscaledTime-focusLostSince>=FocusCloseDelaySeconds)
+            {
+                focusLostPending=false;Close();Status="paused";return;
+            }
+        }
+        if(client==null||paused||panelDisconnected)return;
+        if(!foreground&&!started)return;
+        if(foreground&&!PermissionsReady()){Status="permission";return;}
+        if(foreground&&!started&&Time.unscaledTime>=retryAt){var preferred=PreferredAddress();attemptedDirect=!string.IsNullOrEmpty(preferred);started=true;Status="connecting";activeSessionId=client.Call<int>("start",preferred);}
         for(int i=0;i<32;i++)
         {
             string ev=client.Call<string>("poll");if(string.IsNullOrEmpty(ev))break;
-            int split=ev.IndexOf('|');if(split<0)continue;string kind=ev.Substring(0,split),value=ev.Substring(split+1);
+            int first=ev.IndexOf('|');if(first<=0)continue;
+            if(!int.TryParse(ev.Substring(0,first),out int evSession)||evSession!=activeSessionId)continue;
+            int second=ev.IndexOf('|',first+1);if(second<0)continue;
+            string kind=ev.Substring(first+1,second-first-1),value=ev.Substring(second+1);
             if(kind=="ready"){IsServo=value=="servo";if(IsServo)Servo.Connected(Time.unscaledTime);else protocol.Connected(Time.unscaledTime);Status=IsServo?Servo.Status:protocol.Status;}
-            else if(kind=="written"){writeInFlight=false;if(queuedWrite!=null){var next=queuedWrite;queuedWrite=null;Transmit(next);}}
+            else if(kind=="written"){writeInFlight=false;if(writeQueue.Count>0){Transmit(writeQueue.Dequeue());}}
             else if(kind=="data")
             {
+                float now=Time.unscaledTime;
                 Debug.Log("[DoorBLE] RX "+value.TrimEnd('\n'));
                 var fields=value.Trim().Split('|');
-                if(fields.Length!=3||!int.TryParse(fields[2],out _)||Time.unscaledTime>=nextDiagnosticSample)
-                {RecordControl("RX "+value.Trim());nextDiagnosticSample=Time.unscaledTime+1;}
-                if(IsServo){Servo.Feed(value,Time.unscaledTime);RestoreSavedDoorZero(Time.unscaledTime);}else protocol.Feed(value,Time.unscaledTime);Status=IsServo?Servo.Status:protocol.Status;
+                if(fields.Length!=3||!int.TryParse(fields[2],out _)||now>=nextDiagnosticSample)
+                {RecordControl("RX "+value.Trim());nextDiagnosticSample=now+1;}
+                if(IsServo)
+                {
+                    Servo.Feed(value,now);
+                    if(Servo.Ready)
+                    {
+                        RestoreSavedDoorZero(now);
+                        if(!Servo.HasSessionZero)Servo.TryAutoAdoptZeroIfSafe(now,60f,DoorMotionSettings.Clockwise);
+                    }
+                }
+                else protocol.Feed(value,now);
+                Status=IsServo?Servo.Status:protocol.Status;
             }
             else if(kind=="device")DeviceAddress=value;
             else if(kind=="state")Status=value;
@@ -258,14 +291,22 @@ public sealed class PicoDoorBleLink : MonoBehaviour
     public void ProcessMainButtons(bool eligible,bool primary,bool secondary)
     {
         char command=buttons.Step(eligible&&MainDoorReady&&!PortalSettingsPanel.OwnsInput&&DoorCornerMarker.Instance?.IsTuning!=true,primary,secondary);
-        if(command=='O')RequestForceOpen();else if(command=='C')RequestMainDoor('C');
+        if(command=='O')RequestMainDoor('O');else if(command=='C')RequestMainDoor('C');
     }
     void Transmit(string command)
     {
 #if UNITY_ANDROID && !UNITY_EDITOR
-        if(writeInFlight){queuedWrite=command;return;}
+        if(client==null||activeSessionId<=0)return;
+        if(writeInFlight)
+        {
+            if(command.EndsWith("|S\n")){writeQueue.Clear();writeQueue.Enqueue(command);return;}
+            if(writeQueue.Count<MaxWriteQueue){writeQueue.Enqueue(command);return;}
+            writeQueue.Clear();
+            if(IsServo)Servo.TransportError();else protocol.TransportError("write_overflow");
+            return;
+        }
         writeInFlight=true;writeDeadline=Time.unscaledTime+3f;
-        if(client==null||!client.Call<bool>("send",command)){if(IsServo)Servo.TransportError();else protocol.TransportError("write_rejected");writeInFlight=false;}
+        if(!client.Call<bool>("send",activeSessionId,command)){if(IsServo)Servo.TransportError();else protocol.TransportError("write_rejected");writeInFlight=false;}
         else {Debug.Log("[DoorBLE] TX "+command.TrimEnd('\n'));if(!command.EndsWith("|Q\n"))RecordControl("TX "+command.Trim());}
 #endif
     }
@@ -280,10 +321,10 @@ public sealed class PicoDoorBleLink : MonoBehaviour
 #if UNITY_ANDROID && !UNITY_EDITOR
         client?.Call("close");
 #endif
-        closeQueued=forceQueued=false;protocol.Disconnect();Servo.Disconnect();IsServo=false;DeviceAddress="";queuedWrite=null;buttons.Reset();started=false;writeInFlight=false;
+        closeQueued=forceQueued=false;protocol.Disconnect();Servo.Disconnect();IsServo=false;DeviceAddress="";activeSessionId=0;writeQueue.Clear();buttons.Reset();started=false;writeInFlight=false;
     }
-    void OnApplicationPause(bool value){paused=value;if(value){Close();Status="paused";}}
-    void OnApplicationFocus(bool value){foreground=value;if(!value){Close();Status="paused";}}
+    void OnApplicationPause(bool value){paused=value;if(value){focusLostPending=false;Close();Status="paused";}}
+    void OnApplicationFocus(bool value){foreground=value;if(!value){buttons.Reset();if(!focusLostPending){focusLostPending=true;focusLostSince=Time.unscaledTime;}}else focusLostPending=false;}
     void OnDestroy(){Close();protocol.Transmit-=Transmit;Servo.Transmit-=Transmit;if(Instance==this)Instance=null;
 #if UNITY_ANDROID && !UNITY_EDITOR
         client?.Dispose();client=null;
@@ -293,7 +334,7 @@ public sealed class PicoDoorBleLink : MonoBehaviour
     {
         switch(status)
         {
-            case "running":case "stopping":case "ended":case "missed":case "nomotion":case "range":return "ready";
+            case "running":case "stopping":case "ended":case "missed":case "nomotion":case "stalled":case "range":return "ready";
             case "ready":case "opened":case "closed":case "opening":case "closing":case "scanning":case "connecting":
             case "permission":case "query":case "UNCAL":case "READ":case "POSITION":case "UART":case "bluetooth_off":case "scan_timeout":return status;
             case "opening_request":case "closing_request":return "sending";

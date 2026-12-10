@@ -1,6 +1,9 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.XR;
+#if PICO_OPENXR_SDK
+using Unity.XR.OpenXR.Features.PICOSupport;
+#endif
 
 /// <summary>
 /// 头显启动：把主相机放到门外，并交给 OpenXR 头部位姿。
@@ -9,6 +12,7 @@ using UnityEngine.InputSystem.XR;
 public static class HeadsetBootstrap
 {
     public static Transform Origin { get; private set; }
+    public static bool RefreshRateApplied { get; private set; }
 
     const float StandDistance = 2.4f;
     const float FallbackEyeHeight = 1.6f;
@@ -23,6 +27,8 @@ public static class HeadsetBootstrap
         if (cam == null)
             return;
 
+        QualitySettings.vSyncCount = 0;
+
         var origin = new GameObject("HeadsetOrigin");
         Origin = origin.transform;
         origin.transform.SetPositionAndRotation(
@@ -35,6 +41,14 @@ public static class HeadsetBootstrap
         cam.clearFlags = CameraClearFlags.SolidColor;
         cam.backgroundColor = Color.clear;
         cam.nearClipPlane = 0.05f;
+        cam.farClipPlane = 300f;
+        cam.allowHDR = false;
+
+        foreach (var light in Object.FindObjectsOfType<Light>(true))
+            light.shadows = LightShadows.None;
+
+        RefreshRateApplied = false;
+        TryRequest90HzRefreshRate(out _);
 
         var driver = cam.gameObject.GetComponent<TrackedPoseDriver>();
         if (driver == null)
@@ -43,6 +57,62 @@ public static class HeadsetBootstrap
         driver.enabled = false;
         ConfigureDriver(driver);
         origin.AddComponent<PortalWorldTracking>().Initialize(cam,driver);
+    }
+
+    public static bool TryRequest90HzRefreshRate(out float appliedHz)
+    {
+        appliedHz = 0f;
+#if UNITY_ANDROID && !UNITY_EDITOR && PICO_OPENXR_SDK
+        try
+        {
+            if (!DisplayRefreshRateFeature.isExtensionEnable)
+                return false;
+
+            float targetHz = 90f;
+            float[] available = DisplayRefreshRateFeature.GetDisplayFrequenciesAvailable();
+            if (available != null && available.Length > 0)
+            {
+                bool has90 = false;
+                float bestBelowOr90 = 0f;
+                float bestAny = 0f;
+                for (int i = 0; i < available.Length; i++)
+                {
+                    float hz = available[i];
+                    if (hz <= 0f)
+                        continue;
+                    if (Mathf.Abs(hz - 90f) < 0.5f)
+                    {
+                        has90 = true;
+                        targetHz = hz;
+                        break;
+                    }
+                    if (hz <= 90.5f && hz > bestBelowOr90)
+                        bestBelowOr90 = hz;
+                    if (hz > bestAny)
+                        bestAny = hz;
+                }
+                if (!has90)
+                    targetHz = bestBelowOr90 > 0f ? bestBelowOr90 : (bestAny > 0f ? bestAny : 90f);
+            }
+
+            if (DisplayRefreshRateFeature.SetDisplayRefreshRate(targetHz))
+            {
+                float current = targetHz;
+                if (DisplayRefreshRateFeature.GetDisplayRefreshRate(ref current) && current > 0f)
+                    appliedHz = current;
+                else
+                    appliedHz = targetHz;
+                Debug.Log("[HeadsetBootstrap] display refresh rate=" + appliedHz.ToString("F1") + "Hz (requested " + targetHz.ToString("F1") + "Hz)");
+                RefreshRateApplied = true;
+                return true;
+            }
+        }
+        catch (System.Exception e)
+        {
+            Debug.LogWarning("[HeadsetBootstrap] refresh rate setup failed: " + e.Message);
+        }
+#endif
+        return false;
     }
 
     public static void ConfigureDriver(TrackedPoseDriver driver)

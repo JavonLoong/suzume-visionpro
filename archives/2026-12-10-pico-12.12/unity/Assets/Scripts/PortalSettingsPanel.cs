@@ -37,7 +37,7 @@ public sealed class PortalSettingsPanel : MonoBehaviour
     bool initialized,focused=true,paused,rightHand=true,armed,wasTrigger;
     string pressed="",message="";float nextRefresh,nextRecord,searchUntil,shortcutNoticeUntil;
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
-    static void Boot(){if(!Application.isEditor&&Application.platform==RuntimePlatform.Android&&(Application.identifier=="com.suzume.portal.bletrial"||Application.identifier=="com.suzume.portal.dec1210"||Application.identifier=="com.suzume.portal.dec1212"))new GameObject("PortalSettingsPanel").AddComponent<PortalSettingsPanel>();}
+    static void Boot(){if(!Application.isEditor&&Application.platform==RuntimePlatform.Android&&(Application.identifier=="com.suzume.portal.bletrial"||Application.identifier=="com.suzume.portal.dec1210"||Application.identifier=="com.suzume.portal.dec1212"||Application.identifier=="com.suzume.portal.fix1212"))new GameObject("PortalSettingsPanel").AddComponent<PortalSettingsPanel>();}
     void Awake(){Instance=this;}
     static void Remove(UnityEngine.Object o){if(Application.isPlaying)Destroy(o);else DestroyImmediate(o);}
     Vector3 Pixel(float x,float y,float z=-.005f)=>new Vector3((x/PW-.5f)*Width,(.5f-y/PH)*Height,z);
@@ -227,7 +227,7 @@ public sealed class PortalSettingsPanel : MonoBehaviour
             case "close":SetOpen(false);break;
             case "tabFrame":case "showFrame":Page=1;break;
             case "tabMotor":Page=0;break;
-            case "reconnect":message="";b.StopAllDoorMotion();b.ReconnectFromPanel();break;
+            case "reconnect":message="";b.ReconnectFromPanel();break;
             case "motorTest":message="";if(b.Motor.Testing)b.Motor.Cancel();else ok=b.Motor.StartTest();break;
             case "motorZero":ok=PhysicalDoorOcclusion.Instance.CaptureSimpleBaseline(false);message=ok?"已设为零位":"无位置回传，请重新连接";break;
             case "openDoor":message="";ok=b.RequestMainDoor('O');message=ok?"":b.OpenDoorProblem;break;
@@ -376,7 +376,7 @@ public sealed class PortalSettingsPanel : MonoBehaviour
         bool timed=b!=null&&b.IsServo&&(!b.Servo.HasPositionFeedback||b.Servo.LastMotionUnverified);
         float available=b!=null&&b.IsServo&&b.HasDoorZero?Mathf.Min(100,b.AvailableOpenDegrees):100;
         angleValue.text=timed?"待恢复":"100°";speedValue.text=timed?"—":"10°/秒";
-        baseline.text=timed?"点“恢复角度”继续":available<99.9f?"检测到的可转范围小于100°，请检查关门零位":"零位已保存";
+        baseline.text=timed?"点“恢复角度”继续":b!=null&&b.IsServo&&b.Servo.Ready&&!b.HasDoorZero?(b.Servo.ZeroUncalibratedNearLimit?"门当前接近开位，请关门后点“当前位置设零”":"尚未设零位，请关门后点“当前位置设零”"):b!=null&&b.IsServo&&b.HasDoorZero&&b.Servo.ZeroProvisional?(available<99.9f?"临时零位（可转约 "+available.ToString("0.#")+"°），开门后自动保存":"已自动识别零位（开门时保存）"):available<99.9f?"检测到的可转范围小于100°，请检查关门零位":"零位已保存";
         motion.text=Feedback;
         bool leaf=DoorAutoLocator.Instance?.useLeafReference??true;
         vision.text=m?.PanelState=="preview"?(leaf?"核对门板四边，点确定固定参考面":"核对门洞内沿，点击确定固定位置"):m?.IsBrowsing==true?(DoorVisualVerification.Instance?.Summary??"位置已固定 · 等待画面核验"):Searching?DoorVisionDiagnostics.Explain(diagnostics.Latest.gate,leaf):(leaf?"看向三倍门板，点击一键识别":"看向门洞，点击一键识别");

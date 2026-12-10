@@ -26,8 +26,11 @@ public sealed class PhysicalDoorOcclusion : MonoBehaviour
     public float AngleSampleTime {get;private set;}=-1;
     public string AngleSource {get;private set;}="unavailable";
     public bool FailClosed {get;private set;}=true;
-    public bool RequireVisualVerification=true;
+    public bool RequireVisualVerification=false;
+    public bool ForceServoOnly {get;set;}
     const string Key="SuzumePortal.PhysicalLeafSync.V1";
+    const float ServoFreshSeconds=1.2f;
+    const float ClosedAngleThreshold=2f;
     PortalManager portal;Mesh mesh;MeshRenderer renderer;Material material;
     readonly Vector3[] renderCorners=new Vector3[4];
     readonly PhysicalDoorLeafMeshBuffer leafMesh=new PhysicalDoorLeafMeshBuffer();
@@ -36,27 +39,46 @@ public sealed class PhysicalDoorOcclusion : MonoBehaviour
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     static void Boot()
     {
-        if(!Application.isEditor&&Application.platform==RuntimePlatform.Android&&(Application.identifier=="com.suzume.portal.bletrial"||Application.identifier=="com.suzume.portal.dec1210"||Application.identifier=="com.suzume.portal.dec1212"))
+        if(!Application.isEditor&&Application.platform==RuntimePlatform.Android&&(Application.identifier=="com.suzume.portal.bletrial"||Application.identifier=="com.suzume.portal.dec1210"||Application.identifier=="com.suzume.portal.dec1212"||Application.identifier=="com.suzume.portal.fix1212"))
             new GameObject("PhysicalDoorOcclusion").AddComponent<PhysicalDoorOcclusion>();
     }
     void Awake()
     {
         Instance=this;
         try{if(PlayerPrefs.HasKey(Key))Settings=JsonUtility.FromJson<Calibration>(PlayerPrefs.GetString(Key))??new Calibration();}catch(Exception){Settings=new Calibration();}
-        Settings.hasClosed=Settings.hasOpen=false; // Geometry survives; motor zero is session-only.
         Settings.thicknessMm=Safe(Settings.thicknessMm,.5f,10,2);Settings.marginMm=Safe(Settings.marginMm,0,3,.5f);
         Settings.hingeOffsetMm=Safe(Settings.hingeOffsetMm,-10,10,0);Settings.depthOffsetMm=Safe(Settings.depthOffsetMm,-10,10,0);
-        mesh=new Mesh{name="Physical door leaf occlusion"};mesh.MarkDynamic();
-        gameObject.AddComponent<MeshFilter>().sharedMesh=mesh;renderer=gameObject.AddComponent<MeshRenderer>();
-        var source=Resources.Load<Material>("DoorMark/PhysicalDoorLeafMask");
-        if(source!=null){material=new Material(source);renderer.sharedMaterial=material;}
-        renderer.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;renderer.receiveShadows=false;renderer.enabled=false;
+        EnsureRenderResources();
+        if(renderer!=null)renderer.enabled=false;
+    }
+    void EnsureRenderResources()
+    {
+        if(mesh==null){mesh=new Mesh{name="Physical door leaf occlusion"};mesh.MarkDynamic();}
+        var filter=GetComponent<MeshFilter>()??gameObject.AddComponent<MeshFilter>();
+        filter.sharedMesh=mesh;
+        if(renderer==null)renderer=GetComponent<MeshRenderer>()??gameObject.AddComponent<MeshRenderer>();
+        if(material==null)
+        {
+            var source=Resources.Load<Material>("DoorMark/PhysicalDoorLeafMask");
+            if(source!=null)material=new Material(source);
+            else
+            {
+                var shader=Shader.Find("Suzume/PhysicalDoorLeafMask");
+                if(shader!=null)material=new Material(shader);
+            }
+            if(material!=null)renderer.sharedMaterial=material;
+        }
+        renderer.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;renderer.receiveShadows=false;
     }
     public void Initialize(PortalManager manager){portal=manager;}
     static float Safe(float v,float min,float max,float fallback)=>float.IsNaN(v)||float.IsInfinity(v)?fallback:Mathf.Clamp(v,min,max);
+    static bool Finite(float v)=>!float.IsNaN(v)&&!float.IsInfinity(v);
+    public bool ToggleHingeSide(){Settings.left=!Settings.left;Save();return Settings.left;}
+    public bool ToggleOpensToward(){Settings.toward=!Settings.toward;Save();return Settings.toward;}
+    public bool ToggleForceServoOnly(){ForceServoOnly=!ForceServoOnly;return ForceServoOnly;}
     public bool CanCapture
     {
-        get{var b=PicoDoorBleLink.Instance;return b!=null&&b.IsServo&&!b.Servo.Busy&&b.Servo.HasPositionFeedback&&b.Servo.TelemetryFresh(Time.unscaledTime,1.2f);}
+        get{var b=PicoDoorBleLink.Instance;return b!=null&&b.IsServo&&!b.Servo.Busy&&b.Servo.HasPositionFeedback&&b.Servo.TelemetryFresh(Time.unscaledTime,ServoFreshSeconds);}
     }
     public bool Capture(bool open)
     {
@@ -81,6 +103,35 @@ public sealed class PhysicalDoorOcclusion : MonoBehaviour
         DoorMotionSettings.SetDirection(clockwise);b.SaveDoorZero();return true;
     }
     public void Save(){PlayerPrefs.SetString(Key,JsonUtility.ToJson(Settings));PlayerPrefs.Save();}
+    void ApplyMaskState(bool closed)
+    {
+        if(material==null)return;
+        if(!maskStateSet||lastMaskClosed!=closed)
+        {
+            // Always replace aperture stencil (Ref 0) wherever the real leaf prism covers the opening:
+            // closed uses Always (8) to mask the entire aperture; open uses LEqual (4) for the 3D leaf prism.
+            material.SetFloat("_StencilPass",2f);
+            material.SetFloat("_DepthTest",closed?8f:4f);
+            maskStateSet=true;lastMaskClosed=closed;
+        }
+    }
+    public void ApplyManualAngleForTest(Vector3[] opening,float angleDegrees,bool left,bool toward,float thicknessMeters,float marginMeters,float hingeOffsetMeters,float depthOffsetMeters)
+    {
+        EnsureRenderResources();
+        if(material==null||renderer==null){if(renderer!=null)renderer.enabled=false;return;}
+        bool validAngle=Finite(angleDegrees);
+        float clamped=validAngle?Mathf.Clamp(angleDegrees,0f,120f):0f;
+        FailClosed=!validAngle||clamped<=ClosedAngleThreshold;
+        DoorAngle=FailClosed?0f:clamped;
+        AngleAvailable=validAngle;
+        AngleSampleTime=Time.unscaledTime;
+        AngleSource="manual_test";
+        State=FailClosed?"door_closed":"manual_test";
+        ApplyMaskState(FailClosed);
+        renderer.enabled=leafMesh.Update(mesh,opening,FailClosed?0f:DoorAngle,left,toward,
+            FailClosed?0f:thicknessMeters,marginMeters,FailClosed?0f:hingeOffsetMeters,
+            FailClosed?0f:depthOffsetMeters,false,0f);
+    }
     void LateUpdate(){Evaluate(Time.unscaledTime);}
     public void Evaluate(float now)
     {
@@ -91,48 +142,100 @@ public sealed class PhysicalDoorOcclusion : MonoBehaviour
         if(portal!=null&&(!portal.physicalOpeningOnly||portal.fullMeadowView))
         {portal.physicalOpeningOnly=true;portal.fullMeadowView=false;portal.UpdatePortalState();}
         FailClosed=true;DoorAngle=0;AngleAvailable=false;AngleSampleTime=-1;AngleSource="unavailable";
+        bool includeVisual=false;float visualUnionAngle=0;
         var verification=DoorVisualVerification.Instance;
-        if(RequireVisualVerification)
+        var evidence=verification?.Evidence;
+        bool servoTelemetryFresh=b!=null&&b.IsServo&&b.Servo.HasPositionFeedback&&b.Servo.TelemetryFresh(now,ServoFreshSeconds);
+        bool hasCalibratedServo=false;float calibratedDeg=0;
+        if(servoTelemetryFresh&&b.Servo.HasSessionZero)
         {
-            State=VisualState(verification?.State??"waiting");
-            if(verification!=null&&verification.Verified(now)&&b!=null&&b.IsServo&&b.Servo.PositionFresh(now)&&verification.Evidence.CurrentAngle(now,out var measured,out var sampleTime))
+            float rawCal=b.Servo.CalibratedOpenDegrees;
+            if(Finite(rawCal))
             {
-                DoorAngle=measured;AngleAvailable=true;AngleSampleTime=sampleTime;AngleSource="vision_aligned_position";
-                // This is a rendering-domain check. It never prevents a motor command.
-                if(measured>=0&&measured<=120){FailClosed=false;State="synced";}else State="outside_visual_range";
-            }
-            else if(verification!=null&&verification.Evidence.IndependentAngle(now,out var visualAngle,out var visualTime))
-            {
-                DoorAngle=visualAngle;AngleAvailable=true;AngleSampleTime=visualTime;AngleSource="independent_vision";
-                FailClosed=false;State="vision_only";
+                hasCalibratedServo=true;calibratedDeg=rawCal;
+                evidence?.ObserveCalibratedAngle(b.Servo.PositionTime,calibratedDeg);
             }
         }
-        else if(!Settings.hasClosed)State="need_closed";
-        else if(!Settings.Valid)State="need_open";
-        else if(b==null||!b.IsServo||!b.Servo.PositionFresh(now))State="stale";
-        else if(!Settings.TryAngle(b.DeviceAddress,b.Servo.Mode,b.Servo.Position,out float angle))State="mismatch";
-        else {FailClosed=false;DoorAngle=Mathf.Clamp(angle,0,120);AngleAvailable=true;AngleSampleTime=b.Servo.PositionTime;AngleSource="manual_position_reference";State="synced";}
-        if(!FailClosed&&RequireVisualVerification)
+        bool hasServoDeg=false;float servoDeg=0,servoTime=-1;
+        if(servoTelemetryFresh)
         {
-            if(DoorCornerMarker.Instance?.PlacementTrackingValid!=true){FailClosed=true;State="placement_untracked";}
-            else if(DoorAngle<=3){FailClosed=true;State="door_closed";}
-            else if(AngleSource=="vision_aligned_position")State="dual_verified";
+            if(Settings.TryAngle(b.DeviceAddress,b.Servo.Mode,b.Servo.Position,out float manualDeg))
+            {
+                hasServoDeg=true;servoDeg=manualDeg;servoTime=b.Servo.PositionTime;
+            }
+            else if(hasCalibratedServo)
+            {
+                float candidateDeg=calibratedDeg,candidateTime=b.Servo.PositionTime;
+                if(!ForceServoOnly&&evidence!=null&&evidence.TryCalibratedServoAngle(now,out float fusedDeg,out float fusedTime)&&fusedTime==b.Servo.PositionTime)
+                {candidateDeg=fusedDeg;candidateTime=fusedTime;}
+                if(Finite(candidateDeg)&&candidateDeg>=-10f&&candidateDeg<=130f)
+                {hasServoDeg=true;servoDeg=candidateDeg;servoTime=candidateTime;}
+            }
         }
+        // Multi-source fusion priority cascade:
+        // 1. Dual Verified -> 2. Vision Override -> 3. Moderate Dispute Union -> 4. Servo Feedback Live -> 5. Independent Vision.
+        if(!ForceServoOnly&&verification!=null&&verification.Verified(now)&&servoTelemetryFresh&&evidence.CurrentAngle(now,out var measured,out var sampleTime))
+        {
+            DoorAngle=Mathf.Clamp(measured,0f,120f);AngleAvailable=true;AngleSampleTime=sampleTime;AngleSource="vision_aligned_position";
+            FailClosed=DoorAngle<=ClosedAngleThreshold;
+            State=FailClosed?"door_closed":"dual_verified";
+            includeVisual=!FailClosed&&Mathf.Abs(verification.Residual)>=1.5f;
+            visualUnionAngle=Mathf.Clamp(DoorAngle+verification.Residual,0f,120f);
+        }
+        else if(!ForceServoOnly&&evidence!=null&&evidence.VisionOverride(now,out var overrideAngle,out var overrideTime))
+        {
+            DoorAngle=Mathf.Clamp(overrideAngle,0f,120f);AngleAvailable=true;AngleSampleTime=overrideTime;AngleSource="vision_override";
+            FailClosed=DoorAngle<=ClosedAngleThreshold;
+            State="vision_override";
+        }
+        else if(!ForceServoOnly&&evidence!=null&&evidence.ReferenceDisputed&&evidence.VisionFresh(now,1.5f)&&TryDisputeServoAngle(now,evidence,hasServoDeg,servoDeg,servoTime,out var disputeServoDeg,out var disputeServoTime))
+        {
+            float clampedServo=Mathf.Clamp(disputeServoDeg,0f,120f);
+            float clampedVisual=Mathf.Clamp(evidence.VisionAngle,0f,120f);
+            DoorAngle=clampedServo;AngleAvailable=true;AngleSampleTime=disputeServoTime;AngleSource="vision_disputed_union";
+            FailClosed=clampedServo<=ClosedAngleThreshold&&clampedVisual<=ClosedAngleThreshold;
+            includeVisual=!FailClosed;visualUnionAngle=clampedVisual;
+            State="vision_disputed_union";
+        }
+        else if(!RequireVisualVerification&&hasServoDeg)
+        {
+            DoorAngle=Mathf.Clamp(servoDeg,0f,120f);AngleAvailable=true;AngleSampleTime=servoTime;AngleSource="servo_feedback";
+            FailClosed=DoorAngle<=ClosedAngleThreshold;
+            State=FailClosed?"door_closed":"synced";
+        }
+        else if(!ForceServoOnly&&evidence!=null&&evidence.IndependentAngle(now,out var visualAngle,out var visualTime))
+        {
+            DoorAngle=Mathf.Clamp(visualAngle,0f,120f);AngleAvailable=true;AngleSampleTime=visualTime;AngleSource="independent_vision";
+            FailClosed=DoorAngle<=ClosedAngleThreshold;
+            State=FailClosed?"door_closed":"vision_only";
+        }
+        else
+        {
+            if(RequireVisualVerification)State=VisualState(verification?.State??"waiting");
+            else if(b==null||!b.IsServo)State=verification!=null&&!ForceServoOnly?VisualState(verification.State):"waiting";
+            else if(!servoTelemetryFresh)State="stale";
+            else if(!Settings.hasClosed&&!b.Servo.HasSessionZero)State="need_closed";
+            else if(!Settings.Valid&&!b.Servo.HasSessionZero)State="need_open";
+            else State="mismatch";
+        }
+        if(!FailClosed&&(DoorCornerMarker.Instance!=null?!DoorCornerMarker.Instance.PlacementTrackingValid:RequireVisualVerification))
+        {FailClosed=true;includeVisual=false;State="placement_untracked";}
         if(notice&&now<noticeUntil)State="same_position";else notice=false;
-        if(portal!=null&&portal.PlacementPreview){renderer.enabled=false;return;}
+        if(portal!=null&&portal.PlacementPreview){if(renderer!=null)renderer.enabled=false;return;}
         if(portal!=null&&material==null){portal.calibrationHidden=true;portal.UpdatePortalState();}
-        if(portal==null||material==null||portal.calibrationHidden){renderer.enabled=false;return;}
-        // Keep opening stencil during normal depth occlusion. Erase it only if tracking is unavailable.
-        if(!maskStateSet||lastMaskClosed!=FailClosed)
-        {
-            material.SetFloat("_StencilPass",FailClosed?2:0);material.SetFloat("_DepthTest",FailClosed?8:4);
-            maskStateSet=true;lastMaskClosed=FailClosed;
-        }
+        if(portal==null||material==null||renderer==null||portal.calibrationHidden){if(renderer!=null)renderer.enabled=false;return;}
+        ApplyMaskState(FailClosed);
         portal.CopyWorldCorners(renderCorners);
-        bool includeVisual=!FailClosed&&RequireVisualVerification&&verification!=null&&AngleSource=="vision_aligned_position";
-        renderer.enabled=leafMesh.Update(mesh,renderCorners,FailClosed?0:DoorAngle,Settings.left,Settings.toward,
-            FailClosed?0:Settings.thicknessMm*.001f,Settings.marginMm*.001f,FailClosed?0:Settings.hingeOffsetMm*.001f,
-            FailClosed?0:Settings.depthOffsetMm*.001f,includeVisual,includeVisual?Mathf.Clamp(DoorAngle+verification.Residual,0,120):0);
+        if(FailClosed)includeVisual=false;
+        renderer.enabled=leafMesh.Update(mesh,renderCorners,FailClosed?0f:DoorAngle,Settings.left,Settings.toward,
+            FailClosed?0f:Settings.thicknessMm*.001f,Settings.marginMm*.001f,FailClosed?0f:Settings.hingeOffsetMm*.001f,
+            FailClosed?0f:Settings.depthOffsetMm*.001f,includeVisual,includeVisual?visualUnionAngle:0f);
+    }
+    static bool TryDisputeServoAngle(float now,DoorAngleEvidence evidence,bool hasServoDeg,float servoDeg,float servoTime,out float angle,out float sampleTime)
+    {
+        if(hasServoDeg){angle=servoDeg;sampleTime=servoTime;return true;}
+        if(evidence!=null&&evidence.TryAlignedAngleIgnoringDispute(now,out angle,out sampleTime))return true;
+        angle=0;sampleTime=-1;return false;
     }
     string VisualState(string state)
     {if(lastVisualState!=state){lastVisualState=state;visualStateText="visual_"+state;}return visualStateText;}
