@@ -144,15 +144,29 @@ def inventory():
 
 
 def gh(arguments, timeout=1800):
-    result = subprocess.run(["gh", *arguments], text=True, encoding="utf-8", stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=timeout, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
-    if result.returncode:
-        raise RuntimeError(result.stderr[-3000:])
-    return result.stdout
+    attempts = 4 if arguments[0] == "api" else 1
+    for attempt in range(attempts):
+        result = subprocess.run(["gh", *arguments], text=True, encoding="utf-8", stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=timeout, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        if result.returncode == 0:
+            return result.stdout
+        if attempt + 1 < attempts:
+            emit({"phase": "retry_read", "attempt": attempt + 1})
+            time.sleep(2 * (attempt + 1))
+    raise RuntimeError(result.stderr[-3000:])
 
 
 def remote_assets():
-    release = json.loads(gh(["api", f"repos/{REMOTE}/releases/tags/{TAG}"]))
-    pages = json.loads(gh(["api", "--paginate", "--slurp", f"repos/{REMOTE}/releases/{release['id']}/assets?per_page=100"]))
+    release_id = getattr(remote_assets, "release_id", None)
+    page_number = 1
+    while release_id is None:
+        releases = json.loads(gh(["api", f"repos/{REMOTE}/releases?per_page=1&page={page_number}"]))
+        if not releases:
+            raise RuntimeError("Release not found: " + TAG)
+        if releases[0]["tag_name"] == TAG:
+            release_id = releases[0]["id"]
+            remote_assets.release_id = release_id
+        page_number += 1
+    pages = json.loads(gh(["api", "--paginate", "--slurp", f"repos/{REMOTE}/releases/{release_id}/assets?per_page=100"]))
     assets = [asset for page in pages for asset in page]
     return {asset["name"]: asset for asset in assets}
 

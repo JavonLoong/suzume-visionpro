@@ -4,12 +4,18 @@
 
 [本次 Release](https://github.com/JavonLoong/suzume-visionpro/releases/tag/pico-12.12-archive-2026-12-10) · [归档源码与恢复说明](archives/2026-12-10-pico-12.12/README.md) · [核验记录](archives/2026-12-10-pico-12.12/docs/归档核验.md)
 
-| 下载 | 内容 |
-| --- | --- |
-| [SuzumePortal-12.12-build1216.apk](https://github.com/JavonLoong/suzume-visionpro/releases/download/pico-12.12-archive-2026-12-10/SuzumePortal-12.12-build1216.apk) | 停止时已有安装包，应用名 12.12；不是修订 1217 的新构建 |
-| `suzume-archive-001.zip` 至 `suzume-archive-005.zip` | 当前 12.12 工程及对应交付的全部 3,993 个原始文件，按内容去重保存 |
+| 下载 | 大小 | 内容 |
+| --- | ---: | --- |
+| [SuzumePortal-12.12-build1216.apk](https://github.com/JavonLoong/suzume-visionpro/releases/download/pico-12.12-archive-2026-12-10/SuzumePortal-12.12-build1216.apk) | 203.1 MiB | 停止时已有安装包；不是修订 1217 的新构建 |
+| [suzume-archive-001.zip](https://github.com/JavonLoong/suzume-visionpro/releases/download/pico-12.12-archive-2026-12-10/suzume-archive-001.zip) | 260.5 MiB | 归档文件对象（独立 ZIP） |
+| [suzume-archive-002.zip](https://github.com/JavonLoong/suzume-visionpro/releases/download/pico-12.12-archive-2026-12-10/suzume-archive-002.zip) | 222.6 MiB | 归档文件对象（独立 ZIP） |
+| [suzume-archive-003.zip](https://github.com/JavonLoong/suzume-visionpro/releases/download/pico-12.12-archive-2026-12-10/suzume-archive-003.zip) | 376.1 MiB | 归档文件对象（独立 ZIP） |
+| [suzume-archive-004.zip](https://github.com/JavonLoong/suzume-visionpro/releases/download/pico-12.12-archive-2026-12-10/suzume-archive-004.zip) | 168.1 MiB | 归档文件对象（独立 ZIP） |
+| [suzume-archive-005.zip](https://github.com/JavonLoong/suzume-visionpro/releases/download/pico-12.12-archive-2026-12-10/suzume-archive-005.zip) | 216.5 MiB | 归档文件对象（独立 ZIP） |
+| [restore-kit.zip](https://github.com/JavonLoong/suzume-visionpro/releases/download/pico-12.12-archive-2026-12-10/restore-kit.zip) | 0.25 MiB | 恢复脚本、完整文件清单、校验目录及交接文档 |
+| [SHA256SUMS.txt](https://github.com/JavonLoong/suzume-visionpro/releases/download/pico-12.12-archive-2026-12-10/SHA256SUMS.txt) | — | 所列文件的 SHA-256 |
 
-完整恢复：下载五个 ZIP，进入 `archives/2026-12-10-pico-12.12/`，使用 Python 3.9 或以上运行 `python tools/restore_archive.py --assets D:/下载的资料包 --destination D:/恢复的铃芽之旅`。五个 ZIP 彼此独立，不需要拼接；工具按清单恢复原始文件名，直接解压不会得到原工程目录。
+完整恢复：下载五个 ZIP 和 `restore-kit.zip`，解压恢复工具包，进入它的根目录，使用 Python 3.9 或以上运行 `python tools/restore_archive.py --assets D:/下载的资料包 --destination D:/恢复的铃芽之旅`。五个 ZIP 彼此独立，不需要拼接；工具按清单恢复原始文件名，直接解压不会得到原工程目录。
 
 本次保存的源码含修订 1217，已有最新 APK 为构建 1216。最终离线检查在 `FreeDoorControlCheck` 失败；场景稳定性、真实门角度和遮挡仍待头显验收。本次只追加当前 12.12 工程和对应交付，历史版本及其下载入口继续保留。
 
