@@ -1,6 +1,6 @@
-// A real door must remain passthrough, never an opaque black virtual replacement.
-// Normal operation writes real leaf depth only, so virtual fragments in front survive.
-// Lost feedback uses a separate fail-closed state that clears the whole aperture stencil.
+// 2-bit stencil contract: bit 0 (1) is PortalMask aperture, bit 1 (2) is physical door leaf occluder.
+// Runtime PhysicalDoorOcclusion sets _StencilPass = 2 (Replace) to write Ref 2 with WriteMask 3 on the 3D physical door leaf prism (_DepthTest = 4 open, 8 closed/fail-closed),
+// clearing bit 0 (blocking PortalTarget Ref 1 Comp Equal) and setting bit 1 (blocking PrintedLandscape Ref 0 ReadMask 2 Comp Equal); _StencilPass = 0 (Keep) preserves standalone depth-only tests.
 Shader "Suzume/PhysicalDoorLeafMask"
 {
     Properties
@@ -15,7 +15,7 @@ Shader "Suzume/PhysicalDoorLeafMask"
         ZWrite On
         ZTest [_DepthTest]
         Cull Off
-        Stencil { Ref 0 Comp Always Pass [_StencilPass] }
+        Stencil { Ref 2 WriteMask 3 Comp Always Pass [_StencilPass] }
         Pass
         {
             CGPROGRAM
@@ -30,7 +30,7 @@ Shader "Suzume/PhysicalDoorLeafMask"
                 v2f o;UNITY_SETUP_INSTANCE_ID(v);UNITY_INITIALIZE_OUTPUT(v2f,o);UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o);
                 o.position=UnityObjectToClipPos(v.vertex);return o;
             }
-            fixed4 frag(v2f i):SV_Target{return 0;}
+            fixed4 frag(v2f i):SV_Target{UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(i);return 0;}
             ENDCG
         }
     }

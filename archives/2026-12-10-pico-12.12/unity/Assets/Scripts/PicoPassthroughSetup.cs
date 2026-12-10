@@ -30,7 +30,8 @@ public class PicoPassthroughSetup : MonoBehaviour
     }
     public static bool RequestEnable()
     {
-        ConfigureCamera(Camera.main);
+        var cam = Camera.main;
+        ConfigureCamera(cam);
         if (IsReady) return true;
 #if UNITY_ANDROID && !UNITY_EDITOR && PICO_OPENXR_SDK
         try
@@ -41,7 +42,7 @@ public class PicoPassthroughSetup : MonoBehaviour
             bool wasReady=IsReady;
             IsReady = PassthroughFeature.EnsureVideoSeeThrough();
             if(!IsReady) throw new InvalidOperationException("native initialization/full-screen layer creation failed; retrying");
-            if(!wasReady) Debug.Log("[Passthrough] native underlay initialized; camera HDR="+Camera.main.allowHDR+", alpha="+Camera.main.backgroundColor.a+", graphics="+SystemInfo.graphicsDeviceType+"; visible feed still needs wearer verification");
+            if(!wasReady && cam != null) Debug.Log("[Passthrough] native underlay initialized; camera HDR="+cam.allowHDR+", alpha="+cam.backgroundColor.a+", graphics="+SystemInfo.graphicsDeviceType+"; visible feed still needs wearer verification");
             if(!wasReady) Debug.Log("[Passthrough] eye texture format="+UnityEngine.XR.XRSettings.eyeTextureDesc.graphicsFormat+", size="+UnityEngine.XR.XRSettings.eyeTextureWidth+"x"+UnityEngine.XR.XRSettings.eyeTextureHeight);
             _lastError = null;
             return IsReady;

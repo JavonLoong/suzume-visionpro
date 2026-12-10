@@ -1,26 +1,69 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.InputSystem.XR;
 using UnityEngine.XR;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.LowLevel;
+#if PICO_OPENXR_SDK
+using Unity.XR.OpenXR.Features.PICOSupport;
+#endif
 
 // One stable tracking origin for the head, hand rays and anchor coordinates.
 // Records actual runtime poses so a static desktop screenshot is never mistaken for a tracking test.
 [DefaultExecutionOrder(3000)]
 public sealed class PortalWorldTracking : MonoBehaviour
 {
+    const int MaxRefreshRateAttempts = 10;
+    const float RefreshRateRetryInterval = 1.0f;
+    static readonly object writeLock = new object();
+    static volatile bool writing;
+
     Camera view; TrackedPoseDriver driver; PortalManager portal;
     readonly List<XRInputSubsystem> systems=new List<XRInputSubsystem>();
     XRInputSubsystem subscribed;
-    bool originChosen;float nextOrigin,nextRecord;
+    bool originChosen;int refreshRateAttempts;float nextOrigin,nextRefreshAttempt,nextRecord;
+    string statusFilePath;
     int renderSamples,beforeRenderInputs,frameSamples;float frameTotal,maxFrame,maxPoseError,maxModelStep;
+    readonly List<float> frameTimes=new List<float>(256);
     Vector3 lastModelPosition;bool modelObserved;
     public static string OriginMode {get;private set;}="waiting";
     public static bool HeadPoseValid {get;private set;}
-    public void Initialize(Camera camera,TrackedPoseDriver poseDriver){view=camera;driver=poseDriver;ChooseOrigin();}
+    public void Initialize(Camera camera,TrackedPoseDriver poseDriver)
+    {
+        view=camera;
+        driver=poseDriver;
+        statusFilePath=Path.Combine(Application.persistentDataPath,"world-tracking-status.txt");
+        ChooseOrigin();
+        refreshRateAttempts=0;
+        nextRefreshAttempt=0f;
+        if(!HeadsetBootstrap.RefreshRateApplied)TryEnsureRefreshRate();
+    }
+    void TryEnsureRefreshRate()
+    {
+        if(HeadsetBootstrap.RefreshRateApplied||refreshRateAttempts>=MaxRefreshRateAttempts)return;
+        nextRefreshAttempt=Time.unscaledTime+RefreshRateRetryInterval;
+        if(Application.isEditor||Application.platform!=RuntimePlatform.Android){refreshRateAttempts=MaxRefreshRateAttempts;return;}
+        refreshRateAttempts++;
+        HeadsetBootstrap.TryRequest90HzRefreshRate(out _);
+    }
+    void ResetRefreshRateRetries(){HeadsetBootstrap.ResetRefreshRateState();refreshRateAttempts=0;nextRefreshAttempt=0f;}
+    void OnApplicationFocus(bool focus){if(focus)ResetRefreshRateRetries();}
+    void OnApplicationPause(bool pause){if(!pause)ResetRefreshRateRetries();}
+    static float QueryRefreshRateHz()
+    {
+#if UNITY_ANDROID && !UNITY_EDITOR && PICO_OPENXR_SDK
+        try
+        {
+            float hz=0f;
+            if(DisplayRefreshRateFeature.isExtensionEnable&&DisplayRefreshRateFeature.GetDisplayRefreshRate(ref hz)&&hz>0f)return hz;
+        }
+        catch(Exception){}
+#endif
+        return (float)Screen.currentResolution.refreshRateRatio.value;
+    }
     void OnEnable(){Application.onBeforeRender+=SampleBeforeRender;InputSystem.onAfterUpdate+=SampleInput;}
     void OnDisable(){Application.onBeforeRender-=SampleBeforeRender;InputSystem.onAfterUpdate-=SampleInput;}
     void SampleInput(){if(InputState.currentUpdateType==InputUpdateType.BeforeRender)beforeRenderInputs++;}
@@ -54,7 +97,7 @@ public sealed class PortalWorldTracking : MonoBehaviour
     void OnDestroy(){if(subscribed!=null)subscribed.trackingOriginUpdated-=TrackingOriginChanged;}
     void LateUpdate()
     {
-        float milliseconds=Time.unscaledDeltaTime*1000;frameSamples++;frameTotal+=milliseconds;maxFrame=Mathf.Max(maxFrame,milliseconds);
+        float milliseconds=Time.unscaledDeltaTime*1000;frameSamples++;frameTotal+=milliseconds;maxFrame=Mathf.Max(maxFrame,milliseconds);if(frameTimes.Count<1024)frameTimes.Add(milliseconds);
         if(portal==null)portal=FindObjectOfType<PortalManager>();
         if(portal!=null)
         {
@@ -65,8 +108,18 @@ public sealed class PortalWorldTracking : MonoBehaviour
         int tracked=tracking!=null&&tracking.enabled?tracking.ReadValue<int>():0;
         HeadPoseValid=(tracked&3)==3;
         if(!originChosen&&Time.unscaledTime>=nextOrigin){nextOrigin=Time.unscaledTime+1;ChooseOrigin();}
+        if(!HeadsetBootstrap.RefreshRateApplied&&refreshRateAttempts<MaxRefreshRateAttempts&&Time.unscaledTime>=nextRefreshAttempt)TryEnsureRefreshRate();
         if(view==null||driver==null||Time.unscaledTime<nextRecord)return;
         nextRecord=Time.unscaledTime+2;
+        float frameP95Ms=0f;
+        if(frameTimes.Count>0)
+        {
+            frameTimes.Sort();
+            int p95Index=Mathf.Clamp(Mathf.CeilToInt(frameTimes.Count*0.95f)-1,0,frameTimes.Count-1);
+            frameP95Ms=frameTimes[p95Index];
+            frameTimes.Clear();
+        }
+        float refreshRateHz=QueryRefreshRateHz();
         var p=driver.positionInput.action;var r=driver.rotationInput.action;var s=driver.trackingStateInput.action;
         int state=s!=null&&s.enabled?s.ReadValue<int>():0;
         var raw=p!=null&&p.enabled?p.ReadValue<Vector3>():Vector3.zero;
@@ -88,9 +141,36 @@ public sealed class PortalWorldTracking : MonoBehaviour
             +" anchorDifferenceMm="+(DoorCornerMarker.Instance?.AnchorPositionDifferenceMm??0).ToString("F3")
             +" anchorDifferenceDeg="+(DoorCornerMarker.Instance?.AnchorRotationDifferenceDegrees??0).ToString("F3")
             +" frameMeanMs="+(frameTotal/Mathf.Max(1,frameSamples)).ToString("F2")+" frameMaxMs="+maxFrame.ToString("F2")
-            +" beforeRenderInputs="+beforeRenderInputs+" renderSamples="+renderSamples+" renderPoseErrorMm="+maxPoseError.ToString("F3");
+            +" beforeRenderInputs="+beforeRenderInputs+" renderSamples="+renderSamples+" renderPoseErrorMm="+maxPoseError.ToString("F3")
+            +" refreshRateHz="+refreshRateHz.ToString("F1")+" vSyncCount="+QualitySettings.vSyncCount+" antiAliasing="+QualitySettings.antiAliasing
+            +" frameP95Ms="+frameP95Ms.ToString("F2");
         frameSamples=renderSamples=beforeRenderInputs=0;frameTotal=maxFrame=maxPoseError=maxModelStep=0;
         Debug.Log("[WorldTracking] "+line);
-        try{File.WriteAllText(Path.Combine(Application.persistentDataPath,"world-tracking-status.txt"),line);}catch(Exception){}
+        WriteStatusAsync(line);
+    }
+    void WriteStatusAsync(string payload)
+    {
+        if(writing)return;
+        if(string.IsNullOrEmpty(statusFilePath))statusFilePath=Path.Combine(Application.persistentDataPath,"world-tracking-status.txt");
+        string path=statusFilePath;
+        lock(writeLock)
+        {
+            if(writing)return;
+            writing=true;
+        }
+        try
+        {
+            Task.Run(()=>
+            {
+                try{File.WriteAllText(path,payload);}
+                catch(IOException){}
+                catch(UnauthorizedAccessException){}
+                finally{lock(writeLock){writing=false;}}
+            });
+        }
+        catch(Exception)
+        {
+            lock(writeLock){writing=false;}
+        }
     }
 }

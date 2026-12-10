@@ -228,11 +228,18 @@ public sealed class EnterpriseDoorCamera : IDisposable
     bool Fail(string reason) { Failure=reason; Dispose(); return false; }
     public void Dispose()
     {
-        lock(gate) { if(disposed) return; disposed=true; accepting=false; IsRunning=false; }
+        lock(gate) { if(disposed) return; disposed=true; accepting=false; IsRunning=false; latest=null; }
         // Stop the native producer before freeing its write buffer; do not hold gate while stopping.
         bool closed=!opened;
         if(opened) { try { closed=PXR_Enterprise.CloseCamerafor4U(); } catch(Exception e) { Debug.LogWarning("[DoorCamera] close enterprise: "+e.Message); } }
-        if(closed && buffer!=IntPtr.Zero) { Marshal.FreeHGlobal(buffer); buffer=IntPtr.Zero; }
+        if(closed && buffer!=IntPtr.Zero)
+        {
+#if UNITY_ANDROID && !UNITY_EDITOR
+            try { IntPtr zero=IntPtr.Zero; PXR_Enterprise.SetCameraFrameBufferfor4U(0, 0, ref zero, null); }
+            catch(Exception e) { Debug.LogWarning("[DoorCamera] clear enterprise callback: "+e.Message); }
+#endif
+            Marshal.FreeHGlobal(buffer); buffer=IntPtr.Zero;
+        }
         if(!closed) Debug.LogWarning("[DoorCamera] native close failed; retaining capture buffer until process exit");
     }
 }

@@ -6,7 +6,7 @@ using UnityEngine;
 
 public static class FrameNavigationCheck
 {
-    const string Output="D:/suzume-release-1212/调整与返回检查.txt";
+    static string OutputDir{get{string env=Environment.GetEnvironmentVariable("SUZUME_CHECK_OUTPUT");return string.IsNullOrWhiteSpace(env)?"Builds/frame-navigation-check":env;}}
     const BindingFlags Hidden=BindingFlags.NonPublic|BindingFlags.Instance;
     static readonly List<string> checks=new List<string>();
     static void Check(bool value,string name){if(!value)throw new Exception(name);checks.Add("PASS "+name);}
@@ -127,7 +127,8 @@ public static class FrameNavigationCheck
         typeof(DoorCornerMarker).GetField("_busy",Hidden).SetValue(marker,false);
         MotorExclusion(panel,marker,ray);
         HoldControls(panel,portal,ray);
-        File.WriteAllLines(Output,checks);Debug.Log("[FrameNavigationCheck] PASS "+checks.Count);
+        string dir=OutputDir;Directory.CreateDirectory(dir);
+        File.WriteAllLines(Path.Combine(dir,"调整与返回检查.txt"),checks);Debug.Log("[FrameNavigationCheck] PASS "+checks.Count);
     }
     static void HoldControls(PortalSettingsPanel panel,PortalManager portal,Ray ray)
     {

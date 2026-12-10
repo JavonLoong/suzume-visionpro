@@ -161,7 +161,7 @@ public class DoorAutoLocator : MonoBehaviour
             {
                 _acquireVerification=false;
                 if(fresh){DoorVisualVerification.Instance?.Observe(_frame);DoorLeafCameraBridge.Instance?.Observe(_frame,_acquireColor);}
-                else DoorVisualVerification.Instance?.CameraFailure("image_stale");
+                else if(_camera!=null&&!string.IsNullOrEmpty(_camera.Failure))DoorVisualVerification.Instance?.CameraFailure(_camera.Failure);
                 fresh=false;
             }
             if(_acquirePhoto)
@@ -177,7 +177,7 @@ public class DoorAutoLocator : MonoBehaviour
               if(fresh&&_acquireColor){DoorTestRecorder.Instance?.CameraFrame(_frame);DoorLeafCameraBridge.Instance?.Observe(_frame,true);}
               if(fresh&&marker.IsBrowsing)DoorVisualVerification.Instance?.Observe(_frame);
             if (fresh && _acquireRevision == hint.Revision && marker.CanRunGuided)
-            { _lastFrameAt = Time.unscaledTime; _processing = true; StartCoroutine(ProcessAsync(marker, _acquireRevision)); return; }
+            { _lastFrameAt = Time.unscaledTime; _processing = true; _activeProcess = ProcessAsync(marker, _acquireRevision); StartCoroutine(_activeProcess); return; }
             if(fresh)DoorVisionDiagnostics.Instance?.Observe(_frame);
         }
         if(_photo!=null)
@@ -231,7 +231,7 @@ public class DoorAutoLocator : MonoBehaviour
     {
         if(Camera.main==null||Time.unscaledTime<_next)return;
         _next=Time.unscaledTime+(DoorVisualVerification.Instance?.FrameInterval??.20f);
-        if(!EnsureCamera()){DoorVisualVerification.Instance?.CameraFailure("image_stale");return;}
+        if(!EnsureCamera()){if(_camera!=null&&!string.IsNullOrEmpty(_camera.Failure))DoorVisualVerification.Instance?.CameraFailure(_camera.Failure);return;}
         var h=Camera.main.transform;var sample=_camera.SamplePose(h,Time.unscaledTime);
         _acquireVerification=true;_acquireColor=DoorLeafCameraBridge.Instance?.WantsFrames==true;bool color=_acquireColor;
         _acquire=Task.Run(()=>_camera.TryAcquire(sample,_frame,color));
@@ -249,6 +249,7 @@ public class DoorAutoLocator : MonoBehaviour
         float time=Time.unscaledTime;
         _acquireRevision=hint.Revision;
         var sample=_camera.SamplePose(head,time);
+        _acquireColor=false;
         _acquire=Task.Run(()=>_camera.TryAcquire(sample,_frame));
     }
 
@@ -266,7 +267,7 @@ public class DoorAutoLocator : MonoBehaviour
                 if(value is IEnumerator nested){stack.Push(nested);continue;}yield return value;
             }
         }
-        finally { while(stack.Count>0)(stack.Pop() as System.IDisposable)?.Dispose();_processing = false; }
+        finally { while(stack.Count>0)(stack.Pop() as System.IDisposable)?.Dispose();_activeProcess = null;_processing = false; }
     }
 
     IEnumerator ProcessFrame(DoorCornerMarker marker, int revision)
@@ -452,5 +453,6 @@ public class DoorAutoLocator : MonoBehaviour
         for (int i = 0; i < count; i++) { PortalControllerInput.Pulse(false); yield return new WaitForSecondsRealtime(.22f); }
     }
 
-    void OnDestroy() { CancelPhoto(); _panelRefiner?.Dispose(); StopAllCoroutines(); if (Instance == this) Instance = null; _camera?.Dispose(); _cornerRefiner?.Dispose(); _leafDetector?.Dispose(); }
+    IEnumerator _activeProcess;
+    void OnDestroy() { CancelPhoto(); _panelRefiner?.Dispose(); StopAllCoroutines(); var proc = _activeProcess; _activeProcess = null; try { (proc as System.IDisposable)?.Dispose(); } finally { _processing = false; if (Instance == this) Instance = null; _camera?.Dispose(); _cornerRefiner?.Dispose(); _leafDetector?.Dispose(); } }
 }

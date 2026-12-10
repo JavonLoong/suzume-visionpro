@@ -9,7 +9,7 @@ using UnityEditor.SceneManagement;
 
 public static class DoorVisualReleaseCheck
 {
-    public static string Out=Environment.GetEnvironmentVariable("SUZUME_CHECK_OUTPUT")??"D:/Codex输出/铃芽之旅/检查记录/固定门框双验证_1.19.0_20261203";
+    public static string Out=Environment.GetEnvironmentVariable("SUZUME_CHECK_OUTPUT")??"Builds/door-visual-release-check";
     const BindingFlags Hidden=BindingFlags.Instance|BindingFlags.NonPublic;
     static readonly List<string> checks=new List<string>(),observations=new List<string>();
     static void Check(bool pass,string name){if(!pass)throw new Exception(name);checks.Add("PASS "+name);}
@@ -71,7 +71,7 @@ public static class DoorVisualReleaseCheck
         accept.Invoke(v,new object[]{r,10.2f});Check(!v.Verified(10.2f),"repeated frame cannot count twice");
         r.time=10.05f;accept.Invoke(v,new object[]{r,10.2f});Check(v.Verified(10.2f),"two distinct consistent image observations confirm");
         r.time=10.1f;r.angle=60;accept.Invoke(v,new object[]{r,10.2f});Check(v.State=="disagree"&&!v.Verified(10.2f),"angle/image disagreement blocks VR");
-        r.time=10.15f;r.angle=40;accept.Invoke(v,new object[]{r,11f});Check(v.State=="image_stale","expired image does not validate new motion");
+        r.time=10.15f;r.angle=40;accept.Invoke(v,new object[]{r,12.1f});Check(v.State=="image_stale","expired image does not validate new motion");
         Check(!v.AngleAt(10.8f,out _),"missing angle history is not extrapolated");
         UnityEngine.Object.DestroyImmediate(go);
     }

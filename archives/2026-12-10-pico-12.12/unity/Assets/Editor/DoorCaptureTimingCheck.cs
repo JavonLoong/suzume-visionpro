@@ -4,6 +4,7 @@ using UnityEngine;
 
 public static class DoorCaptureTimingCheck
 {
+    static string OutputDir{get{string env=Environment.GetEnvironmentVariable("SUZUME_CHECK_OUTPUT");return string.IsNullOrWhiteSpace(env)?"Builds/capture-timing-check":env;}}
     static void Require(bool ok,string message){if(!ok)throw new Exception(message);}
     static float MatrixError(Matrix4x4 a,Matrix4x4 b)
     {float maximum=0;for(int i=0;i<16;i++)maximum=Mathf.Max(maximum,Mathf.Abs(a[i]-b[i]));return maximum;}
@@ -41,7 +42,8 @@ public static class DoorCaptureTimingCheck
         bad=sample;bad.time=float.NaN;
         Require(!EnterpriseDoorCamera.TryCaptureFramePose(bad,captured,456749.125,out _,out _,out _),"invalid app time accepted");
         string report=$"PASS: paired Unity/native pose; displaced and rotated tracking origin; delayed worker; stale/future/nonfinite timestamps; missing/invalid reference. Old mismatched-pose fixture error={oldError:F3}mm, corrected matrix error={MatrixError(actual,expected):F8}. This is deterministic PC simulation, not headset accuracy.\n";
-        File.WriteAllText("D:/suzume-integration-20261127/precision-crop/capture-timing-check.txt",report);
+        string dir=OutputDir;Directory.CreateDirectory(dir);
+        File.WriteAllText(Path.Combine(dir,"capture-timing-check.txt"),report);
         Debug.Log("[DoorCaptureTimingCheck] "+report);
     }
 }

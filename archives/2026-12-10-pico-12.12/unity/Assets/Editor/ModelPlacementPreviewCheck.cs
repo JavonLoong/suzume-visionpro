@@ -9,7 +9,7 @@ using UnityEngine;
 
 public static class ModelPlacementPreviewCheck
 {
-    static string Output=>Environment.GetEnvironmentVariable("SUZUME_PLACEMENT_CHECK_OUTPUT")??"D:/suzume-release-1212";
+    static string Output{get{string env=Environment.GetEnvironmentVariable("SUZUME_PLACEMENT_CHECK_OUTPUT");if(string.IsNullOrEmpty(env))env=Environment.GetEnvironmentVariable("SUZUME_CHECK_OUTPUT");return string.IsNullOrEmpty(env)?"Builds/model-placement-preview-check":env;}}
     const BindingFlags Hidden=BindingFlags.Instance|BindingFlags.NonPublic;
     static readonly List<string> checks=new List<string>();
     static void Check(bool passed,string name)
@@ -105,7 +105,7 @@ public static class ModelPlacementPreviewCheck
         Check(leafBefore.Length==8&&leafAfter.Length==8&&leafBefore.Where((vertex,index)=>Vector3.Distance(vertex,leafAfter[index])>.001f).Any(),"recognized angle rotates the physical occlusion mesh");
         Check(landscape.GetComponentsInChildren<Transform>().Select((part,index)=>Vector3.Distance(part.position,fixedPositions[index])<.0001f).All(value=>value),"door angle does not move water trees or ring");
         Capture(camera,"04_锁定后景观保留");
-        occlusion.Evaluate(10.6f);Check(occlusion.FailClosed&&!occlusion.AngleAvailable,"expired vision cannot keep an old open-door mask");
+        occlusion.Evaluate(11.8f);Check(occlusion.FailClosed&&!occlusion.AngleAvailable,"expired vision cannot keep an old open-door mask");
         UnityEngine.Object.DestroyImmediate(verification.gameObject);
         Check(portal.frameMode==PortalConfig.FrameMode.Hidden&&!portal.showDoorLeaf&&portal.physicalOpeningOnly,"preview preserves original display configuration");
         Check(panel.Dispatch("adjustFrame",ray),"saved model can be adjusted again");AssertPreview(portal,occlusion);

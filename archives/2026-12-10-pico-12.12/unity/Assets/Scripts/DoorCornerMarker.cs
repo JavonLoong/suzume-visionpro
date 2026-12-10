@@ -9,6 +9,8 @@ using UnityEngine;
 public class DoorCornerMarker : MonoBehaviour
 {
     const string PlacementKey = "SuzumePortal.DoorPlacement.V3";
+    const float AnchorDeadbandMeters = 0.0015f;
+    const float AnchorDeadbandDegrees = 0.3f;
     enum Mode { Ready, Guide, Collect, Preview, Browse, Tune }
     [Serializable] class SavedPlacement { public string uuid; public float width, height; public int version; public Vector3[] corners; }
     struct PreviousPlacement
@@ -41,9 +43,15 @@ public class DoorCornerMarker : MonoBehaviour
     DoorCalibrationMath.Placement _fit;
     readonly Vector3[] _corners = new Vector3[4];
     readonly Transform[] _marks = new Transform[4];
+    readonly Renderer[] _markRenderers = new Renderer[4];
+    readonly Vector3[] _outlinePositions = new Vector3[5];
+    readonly Vector3[] _rayPositions = new Vector3[2];
+    readonly Vector3[] _viewCorners = new Vector3[4];
+    readonly List<Material> _worldMarkMaterials = new List<Material>();
     PortalControllerInput.Hand _lastRight, _lastLeft;
     PortalGuideView _guide;
     Transform _tip;
+    Renderer _tipRenderer;
     Transform _firstNearest, _secondNearest;
     LineRenderer _outline;
     LineRenderer _imageCandidate;
@@ -99,29 +107,30 @@ public class DoorCornerMarker : MonoBehaviour
         _portal.UpdatePortalState();
         _material = Resources.Load<Material>("DoorMark/MarkLabel");
         _tip = Sphere("TwoRayIntersection", new Color(.3f,1f,.6f), .025f);
+        _tipRenderer = _tip.GetComponent<Renderer>();
         _firstNearest=Sphere("NearestPointOnFirstRay",new Color(.3f,.65f,1f),.015f);
         _secondNearest=Sphere("NearestPointOnSecondRay",new Color(1f,.65f,.2f),.015f);
         _nearestBridge=new GameObject("ClosestPointBridge").AddComponent<LineRenderer>();
         _nearestBridge.transform.SetParent(transform,false);_nearestBridge.useWorldSpace=true;_nearestBridge.positionCount=2;
-        _nearestBridge.sharedMaterial=new Material(_material);_nearestBridge.startWidth=_nearestBridge.endWidth=.004f;
+        _nearestBridge.sharedMaterial=CreateWorldMarkMaterial();_nearestBridge.startWidth=_nearestBridge.endWidth=.004f;
         _nearestBridge.enabled=false;
         _laser=new GameObject("ControllerAimRay").AddComponent<LineRenderer>();
         _laser.transform.SetParent(transform,false);_laser.useWorldSpace=true;_laser.positionCount=2;
-        _laser.sharedMaterial=new Material(_material);_laser.startWidth=.0025f;_laser.endWidth=.0035f;
+        _laser.sharedMaterial=CreateWorldMarkMaterial();_laser.startWidth=.0025f;_laser.endWidth=.0035f;
         _laser.enabled=false;
         _firstLine=new GameObject("FirstRecordedRay").AddComponent<LineRenderer>();
         _firstLine.transform.SetParent(transform,false);_firstLine.useWorldSpace=true;_firstLine.positionCount=2;
-        _firstLine.sharedMaterial=new Material(_material);_firstLine.sharedMaterial.color=new Color(.3f,.65f,1f,.8f);
+        _firstLine.sharedMaterial=CreateWorldMarkMaterial(new Color(.3f,.65f,1f,.8f));
         _firstLine.startWidth=_firstLine.endWidth=.003f;_firstLine.enabled=false;
         Color[] colors = { Color.yellow, Color.cyan, Color.green, new Color(1f,.4f,.7f) };
-        for (int i = 0; i < 4; i++) { _marks[i] = Sphere("Corner" + i, colors[i], .025f); _marks[i].gameObject.SetActive(false); }
+        for (int i = 0; i < 4; i++) { _marks[i] = Sphere("Corner" + i, colors[i], .025f); _markRenderers[i] = _marks[i].GetComponent<Renderer>(); _marks[i].gameObject.SetActive(false); }
         _outline = new GameObject("DoorOutline").AddComponent<LineRenderer>();
         _outline.transform.SetParent(transform, false);
-        _outline.material = new Material(_material); _outline.material.color = new Color(.3f,1f,.6f);
+        _outline.sharedMaterial = CreateWorldMarkMaterial(new Color(.3f,1f,.6f));
         _outline.startWidth = _outline.endWidth = .006f; _outline.positionCount = 5; _outline.enabled = false;
         _imageCandidate = new GameObject("DetectedDoorCandidate").AddComponent<LineRenderer>();
         _imageCandidate.transform.SetParent(transform,false);_imageCandidate.useWorldSpace=true;
-        _imageCandidate.sharedMaterial=new Material(_material);_imageCandidate.sharedMaterial.color=new Color(1f,.65f,.12f);
+        _imageCandidate.sharedMaterial=CreateWorldMarkMaterial(new Color(1f,.65f,.12f));
         _imageCandidate.positionCount=5;_imageCandidate.enabled=false;
         _guide = new GameObject("PortalGuide").AddComponent<PortalGuideView>();
         if (Camera.main != null) _guide.Initialize(Camera.main);
@@ -149,7 +158,11 @@ public class DoorCornerMarker : MonoBehaviour
             if(IsBrowsing&&!_busy&&_anchor!=0&&Time.unscaledTime>=_nextLocate)
             {
                 _nextLocate=Time.unscaledTime+.1f;
-                if(PXR_MixedReality.LocateAnchor(_anchor,out var p,out var q)==PxrResult.SUCCESS)ObserveAnchor(PortalControllerInput.ToWorld(p),PortalControllerInput.ToWorld(q));
+                if(PXR_MixedReality.LocateAnchor(_anchor,out var p,out var q)==PxrResult.SUCCESS)
+                {
+                    var worldPos=PortalControllerInput.ToWorld(p);var worldRot=PortalControllerInput.ToWorld(q);
+                    if(IsFinitePose(worldPos,worldRot))ObserveAnchor(worldPos,worldRot);
+                }
             }
             _guide?.Show("ready",false,_selectedMountain);return;
         }
@@ -163,7 +176,7 @@ public class DoorCornerMarker : MonoBehaviour
             _guide?.Show(_busy?"busy":CurrentStatus(),true,_selectedMountain,PortalGuideView.Context.Placement);
             return;
         }
-        UpdateRay(right);
+        bool rayUpdated = false;
         if (!_busy)
         {
             if (!(IsBrowsing && PicoDoorBleLink.Active) && Rise(right.primary, _lastRight.primary, right.tracked, _lastRight.tracked))
@@ -205,24 +218,37 @@ public class DoorCornerMarker : MonoBehaviour
                         PortalControllerInput.Pulse(true);
                         Debug.Log($"[PortalRay] corner={_count+1} first ray recorded origin={_firstRay.origin:F3}");
                     }
-                    else if(_rayFresh)
+                    else
                     {
-                        Debug.Log($"[PortalRay] corner={_count+1} second ray gap={_solution.gap:F3}m angle={_solution.angle:F1} distance={_solution.secondDistance:F2}m point={_solution.point:F3}");
-                        Add(_solution.point);
+                        UpdateRay(right);
+                        rayUpdated = true;
+                        if (_rayFresh)
+                        {
+                            Debug.Log($"[PortalRay] corner={_count+1} second ray gap={_solution.gap:F3}m angle={_solution.angle:F1} distance={_solution.secondDistance:F2}m point={_solution.point:F3}");
+                            int prevCount = _count;
+                            Add(_solution.point);
+                            if (_count != prevCount) rayUpdated = false;
+                        }
+                        else Notice(_rayProblem??"ray_baseline",2f);
                     }
-                    else Notice(_rayProblem??"ray_baseline",2f);
                 }
             }
         }
         _lastRight = right; _lastLeft = left;
-        UpdateRay(right);
+        if (!rayUpdated) UpdateRay(right);
         if (IsBrowsing && !_busy && _anchor != 0 && Time.unscaledTime >= _nextLocate)
         {
             _nextLocate = Time.unscaledTime + .1f;
             if (PXR_MixedReality.LocateAnchor(_anchor, out var pos, out var rot) == PxrResult.SUCCESS)
             {
-                ObserveAnchor(PortalControllerInput.ToWorld(pos), PortalControllerInput.ToWorld(rot));
-                _status = "saved";
+                var worldPos = PortalControllerInput.ToWorld(pos);
+                var worldRot = PortalControllerInput.ToWorld(rot);
+                if (IsFinitePose(worldPos, worldRot))
+                {
+                    ObserveAnchor(worldPos, worldRot);
+                    _status = "saved";
+                }
+                else _status = "locating";
             }
             else _status = "locating";
         }
@@ -259,9 +285,11 @@ public class DoorCornerMarker : MonoBehaviour
             if(_rayHit)
             {
                 _tip.position=_solution.point;_tip.localScale=Vector3.one*Mathf.Clamp(_solution.secondDistance*.012f,.025f,1f);
-                _tip.GetComponent<Renderer>().sharedMaterial.color=feedback;
+                if(_tipRenderer==null)_tipRenderer=_tip.GetComponent<Renderer>();
+                if(_tipRenderer!=null&&_tipRenderer.sharedMaterial!=null)_tipRenderer.sharedMaterial.color=feedback;
                 _firstNearest.position=_solution.firstPoint;_secondNearest.position=_solution.secondPoint;
-                _nearestBridge.SetPositions(new[]{_solution.firstPoint,_solution.secondPoint});_nearestBridge.sharedMaterial.color=feedback;
+                _rayPositions[0]=_solution.firstPoint;_rayPositions[1]=_solution.secondPoint;
+                _nearestBridge.SetPositions(_rayPositions);_nearestBridge.sharedMaterial.color=feedback;
             }
         }
         if(_firstLine.enabled)
@@ -304,6 +332,7 @@ public class DoorCornerMarker : MonoBehaviour
             _previous = new PreviousPlacement { position = _portal.portalPosition, yaw = _portal.portalYaw, rotation=_portal.transform.rotation, corners=_portal.GetWorldCorners(), width = _portal.portalWidth,
                 height = _portal.portalHeight, frame = _portal.frameMode, leaf = _portal.showDoorLeaf, fullView = _portal.fullMeadowView };
         }
+        SetViewFollowing(false);
         _mode = Mode.Guide; _count = 0; _automatic = false; _help = true; _noticeUntil = 0;
         _firstRay = ray; _hasFirstRay = false; _rayHit = false; _hasDisplayRay = false;
         _portal.calibrationHidden = true; _portal.fullMeadowView = false; _portal.UpdatePortalState();
@@ -313,7 +342,7 @@ public class DoorCornerMarker : MonoBehaviour
     }
     void Begin()
     {
-        _anchorRevision++;_savingAnchor=false;FollowsView=false;
+        _anchorRevision++;_savingAnchor=false;SetViewFollowing(false);
         if (_imageCandidate != null) _imageCandidate.enabled=false;
         if (!IsEditing && !IsGuiding)
         {
@@ -348,7 +377,7 @@ public class DoorCornerMarker : MonoBehaviour
         _portal.calibrationHidden = true;
         Apply(_fit.center, _fit.rotation, _fit.width, _fit.height);
         _portal.SetWorldCorners(_corners);
-        _outline.SetPositions(new[] { _corners[0], _corners[1], _corners[3], _corners[2], _corners[0] });
+        SetQuadOutline(_outline, _corners);
         _outline.enabled = true;
         Debug.Log($"[DoorCorner] preview width={_fit.width:F3} height={_fit.height:F3}");
     }
@@ -361,7 +390,8 @@ public class DoorCornerMarker : MonoBehaviour
         Vector3 side=pose.rotation*Vector3.right*(width*.5f), rise=pose.rotation*Vector3.up*height;
         Vector3 bl=pose.position+side,br=pose.position-side;
         _candidateCorners=DoorQuadPlacement.Rectangle(pose.position,pose.rotation,width,height);
-        _imageCandidate.SetPositions(new[]{bl,br,br+rise,bl+rise,bl});
+        _outlinePositions[0]=bl;_outlinePositions[1]=br;_outlinePositions[2]=br+rise;_outlinePositions[3]=bl+rise;_outlinePositions[4]=bl;
+        _imageCandidate.SetPositions(_outlinePositions);
         _imageCandidate.startWidth=_imageCandidate.endWidth=Mathf.Min(.002f,width*.035f);
         _candidateUntil=Time.unscaledTime+.6f;_imageCandidate.enabled=true;
         return true;
@@ -387,7 +417,7 @@ public class DoorCornerMarker : MonoBehaviour
         PicoPassthroughSetup.RequestEnable();
         foreach (var mark in _marks) mark.gameObject.SetActive(false);
         _outline.startWidth = _outline.endWidth = Mathf.Min(.006f, width * .05f);
-        _outline.SetPositions(new[] { _corners[0], _corners[1], _corners[3], _corners[2], _corners[0] });
+        SetQuadOutline(_outline, _corners);
         _outline.enabled = true;
         PortalControllerInput.Pulse(true);
         Debug.Log($"[DoorCorner] automatic preview width={width:F4} height={height:F4} at {center:F4}");
@@ -417,17 +447,45 @@ public class DoorCornerMarker : MonoBehaviour
         _fit=new DoorCalibrationMath.Placement{center=position,rotation=rotation,width=_saved.width,height=_saved.height};
         _portal.SetWorldCorners(points);
     }
+    static bool IsFinitePose(Vector3 position,Quaternion rotation)
+    {
+        return !(float.IsNaN(position.x)||float.IsInfinity(position.x)
+              ||float.IsNaN(position.y)||float.IsInfinity(position.y)
+              ||float.IsNaN(position.z)||float.IsInfinity(position.z)
+              ||float.IsNaN(rotation.x)||float.IsInfinity(rotation.x)
+              ||float.IsNaN(rotation.y)||float.IsInfinity(rotation.y)
+              ||float.IsNaN(rotation.z)||float.IsInfinity(rotation.z)
+              ||float.IsNaN(rotation.w)||float.IsInfinity(rotation.w)
+              ||Quaternion.Dot(rotation,rotation)<.5f);
+    }
+    static bool ShouldApplyAnchorDelta(Vector3 currentPos,Quaternion currentRot,Vector3 nextPos,Quaternion nextRot)
+    {
+        if(!IsFinitePose(nextPos,nextRot))return false;
+        return Vector3.Distance(currentPos,nextPos)>=AnchorDeadbandMeters
+            ||Quaternion.Angle(currentRot,nextRot)>=AnchorDeadbandDegrees;
+    }
+    void EnterBrowse()
+    {
+        SetViewFollowing(false);
+        _mode=Mode.Browse;
+    }
     void ObserveAnchor(Vector3 position,Quaternion rotation)
     {
-        if(!IsBrowsing||_portal==null)return;
+        if(!IsBrowsing||_portal==null||!IsFinitePose(position,rotation))return;
         lastAnchorLocate=Time.unscaledTime;
+        if(!ShouldApplyAnchorDelta(_portal.portalPosition,_portal.portalRotation,position,rotation))
+        {
+            AnchorPositionDifferenceMm=0f;
+            AnchorRotationDifferenceDegrees=0f;
+            return;
+        }
         AnchorPositionDifferenceMm=Vector3.Distance(position,_portal.portalPosition)*1000;
         AnchorRotationDifferenceDegrees=Quaternion.Angle(rotation,_portal.portalRotation);
     }
     void BeginAdjustment()
     {
         if(_busy||(_mode!=Mode.Preview&&!IsBrowsing))return;
-        _anchorRevision++;_savingAnchor=false;FollowsView=false;
+        _anchorRevision++;_savingAnchor=false;SetViewFollowing(false);
         _tuneModeBefore=_mode;
         if(IsBrowsing)
         {
@@ -456,9 +514,11 @@ public class DoorCornerMarker : MonoBehaviour
         if(right.tracked&&!right.trigger)_tuneTriggerReleased=true;
         if(Rise(right.secondary,_lastRight.secondary,right.tracked,_lastRight.tracked))
         {
+            SetViewFollowing(false);
             Array.Copy(_tuneBefore,_corners,4);DoorQuadPlacement.TryFit(_corners,out _fit);
             Apply(_fit.center,_fit.rotation,_fit.width,_fit.height);_portal.SetWorldCorners(_corners);
-            _mode=_tuneModeBefore;_noticeUntil=0;
+            if(_tuneModeBefore==Mode.Browse)EnterBrowse();else _mode=_tuneModeBefore;
+            _noticeUntil=0;
             _portal.calibrationHidden=_tuneHiddenBefore;_portal.UpdatePortalState();
             if(IsBrowsing)HideMarks();else UpdateAdjustmentOutline(false);
             return;
@@ -516,26 +576,28 @@ public class DoorCornerMarker : MonoBehaviour
         if(!DoorFrameAdjustment.Finite(fraction)||Mathf.Abs(fraction)>.005f)return false;
         return TransformFixedFrame(0,_fit.width*fraction,_fit.height*fraction);
     }
+    void SetViewFollowing(bool follow)
+    {
+        if(!follow)FollowsView=false;
+    }
     public bool SetViewFollowing(bool follow,Transform head)
     {
+        if(!follow){FollowsView=false;return PanelCan("target")&&head!=null;}
         if(!PanelCan("target")||head==null)return false;
-        FollowsView=follow;
-        if(follow)
-        {
-            _followCorners=(Vector3[])_corners.Clone();_followCenter=_fit.center;
-            _followOffset=Quaternion.Inverse(head.rotation)*(_fit.center-head.position);
-            _followYaw=Quaternion.Euler(0,head.eulerAngles.y,0);
-        }
+        FollowsView=true;
+        _followCorners=(Vector3[])_corners.Clone();_followCenter=_fit.center;
+        _followOffset=Quaternion.Inverse(head.rotation)*(_fit.center-head.position);
+        _followYaw=Quaternion.Euler(0,head.eulerAngles.y,0);
         return true;
     }
     public bool UpdateViewFollowing(Transform head)
     {
+        if(IsBrowsing){FollowsView=false;return false;}
         if(!FollowsView||!PanelCan("target")||head==null)return false;
         var center=head.position+head.rotation*_followOffset;
         var rotation=Quaternion.Euler(0,head.eulerAngles.y,0)*Quaternion.Inverse(_followYaw);
-        var points=new Vector3[4];
-        for(int index=0;index<4;index++)points[index]=center+rotation*(_followCorners[index]-_followCenter);
-        return RestoreFixedFrame(points);
+        for(int index=0;index<4;index++)_viewCorners[index]=center+rotation*(_followCorners[index]-_followCenter);
+        return RestoreFixedFrame(_viewCorners);
     }
     public bool RestoreFixedFrame(Vector3[] points)
     {
@@ -594,11 +656,12 @@ public class DoorCornerMarker : MonoBehaviour
             case "undo":Undo();break;
             case "restore":RestoreSaved();break;
             case "cancel":
-                FollowsView=false;
+                SetViewFollowing(false);
                 if(IsTuning)
                 {
                     Array.Copy(_tuneBefore,_corners,4);DoorQuadPlacement.TryFit(_corners,out _fit);Apply(_fit.center,_fit.rotation,_fit.width,_fit.height);_portal.SetWorldCorners(_corners);
-                    _mode=_tuneModeBefore;_portal.calibrationHidden=_tuneHiddenBefore;_portal.UpdatePortalState();if(IsBrowsing)HideMarks();else UpdateAdjustmentOutline(false);
+                    if(_tuneModeBefore==Mode.Browse)EnterBrowse();else _mode=_tuneModeBefore;
+                    _portal.calibrationHidden=_tuneHiddenBefore;_portal.UpdatePortalState();if(IsBrowsing)HideMarks();else UpdateAdjustmentOutline(false);
                 }
                 else Cancel();break;
             case "step":_fine=!_fine;break;
@@ -616,14 +679,25 @@ public class DoorCornerMarker : MonoBehaviour
         bool ok=TryAdjust(_tuneTarget,(_adjustRight*axis.x+Vector3.up*axis.y+_adjustForward*axis.z)*(_fine?.0001f:.0005f));
         if(ok)UpdateAdjustmentOutline(true);return ok;
     }
+    void SetQuadOutline(LineRenderer line, Vector3[] corners)
+    {
+        _outlinePositions[0] = corners[0];
+        _outlinePositions[1] = corners[1];
+        _outlinePositions[2] = corners[3];
+        _outlinePositions[3] = corners[2];
+        _outlinePositions[4] = corners[0];
+        line.SetPositions(_outlinePositions);
+    }
     void UpdateAdjustmentOutline(bool marks)
     {
-        _outline.SetPositions(new[]{_corners[0],_corners[1],_corners[3],_corners[2],_corners[0]});
+        SetQuadOutline(_outline, _corners);
         _outline.startWidth=_outline.endWidth=Mathf.Clamp(_fit.width*.003f,.00008f,.0003f);_outline.enabled=true;
         for(int i=0;i<4;i++)
         {
             _marks[i].position=_corners[i];_marks[i].localScale=Vector3.one*Mathf.Clamp(_fit.width*.02f,.0005f,.003f);
-            _marks[i].GetComponent<Renderer>().sharedMaterial.color=(_tuneTarget==0||_tuneTarget==i+1)?new Color(1f,.7f,.15f):new Color(.55f,.65f,.7f);
+            if(_markRenderers[i]==null&&_marks[i]!=null)_markRenderers[i]=_marks[i].GetComponent<Renderer>();
+            if(_markRenderers[i]!=null&&_markRenderers[i].sharedMaterial!=null)
+                _markRenderers[i].sharedMaterial.color=(_tuneTarget==0||_tuneTarget==i+1)?new Color(1f,.7f,.15f):new Color(.55f,.65f,.7f);
             _marks[i].gameObject.SetActive(marks);
         }
     }
@@ -640,7 +714,9 @@ public class DoorCornerMarker : MonoBehaviour
     void Cancel()
     {
         DoorAutoLocator.Instance?.CancelGuided();
-        _mode = _previousWasBrowse ? Mode.Browse : Mode.Ready; _automatic = false;
+        SetViewFollowing(false);
+        if(_previousWasBrowse)EnterBrowse();else _mode=Mode.Ready;
+        _automatic = false;
         _portal.calibrationHidden = !IsBrowsing;_hasFirstRay=false;_rayHit=false;_hasDisplayRay=false;_count=0;
         if(IsBrowsing) _selectedMountain=_portal.mountainLandscape;
         _portal.frameMode = _previous.frame; _portal.showDoorLeaf = _previous.leaf; _portal.fullMeadowView = _previous.fullView;
@@ -652,10 +728,12 @@ public class DoorCornerMarker : MonoBehaviour
     {
         if(_anchor==0 || _saved==null) { Notice("no_saved");return; }
         if(PXR_MixedReality.LocateAnchor(_anchor,out var position,out var rotation)!=PxrResult.SUCCESS) { Notice("locating");return; }
+        var worldPos=PortalControllerInput.ToWorld(position);var worldRot=PortalControllerInput.ToWorld(rotation);
+        if(!IsFinitePose(worldPos,worldRot)) { Notice("locating");return; }
         _portal.SetLandscape(_selectedMountain);
-        _portal.fullMeadowView=false;_portal.calibrationHidden=false;_mode=Mode.Browse;
+        _portal.fullMeadowView=false;_portal.calibrationHidden=false;EnterBrowse();
         PlacementRevision++;
-        ApplySaved(PortalControllerInput.ToWorld(position),PortalControllerInput.ToWorld(rotation));
+        ApplySaved(worldPos,worldRot);
         _status="saved";_noticeUntil=0;
         Debug.Log("[DoorCorner] explicitly restored saved placement");
     }
@@ -668,12 +746,11 @@ public class DoorCornerMarker : MonoBehaviour
     async Task Confirm()
     {
         DoorAutoLocator.Instance?.CancelGuided();
-        FollowsView=false;
         int revision=++_anchorRevision;
         var fit=_fit;var points=(Vector3[])_corners.Clone();
         ulong oldAnchor=_anchor;_anchor=0;_saved=null;_persistent=false;
         PlayerPrefs.DeleteKey(PlacementKey);
-        _busy=false;_mode=Mode.Browse;_portal.calibrationHidden=false;
+        _busy=false;EnterBrowse();_portal.calibrationHidden=false;
         _portal.SetLandscape(_selectedMountain);
         _portal.showDoorLeaf=_previous.leaf;_portal.frameMode=_previous.frame;
         PlacementRevision++;lastAnchorLocate=Time.unscaledTime;
@@ -746,12 +823,21 @@ public class DoorCornerMarker : MonoBehaviour
         catch (Exception e) { Debug.LogWarning("[DoorCorner] startup: " + e.Message); }
     }
     void HideMarks() { foreach (var mark in _marks) mark.gameObject.SetActive(false); _outline.enabled = false; if (_imageCandidate != null) _imageCandidate.enabled=false; }
+    Material CreateWorldMarkMaterial(Color? color = null)
+    {
+        var material = _material != null ? new Material(_material) : new Material(Shader.Find("Suzume/MarkLabel"));
+        if (material.HasProperty("_ZWrite")) material.SetFloat("_ZWrite", 1f);
+        if (material.HasProperty("_ZTest")) material.SetFloat("_ZTest", 4f);
+        if (color.HasValue) material.color = color.Value;
+        _worldMarkMaterials.Add(material);
+        return material;
+    }
     Transform Sphere(string name, Color color, float diameter)
     {
         var go = GameObject.CreatePrimitive(PrimitiveType.Sphere); go.name = name;
         if (Application.isPlaying) Destroy(go.GetComponent<Collider>()); else DestroyImmediate(go.GetComponent<Collider>());
         go.transform.SetParent(transform,false); go.transform.localScale = Vector3.one * diameter;
-        var material = new Material(_material); material.color = color; go.GetComponent<Renderer>().sharedMaterial = material;
+        var material = CreateWorldMarkMaterial(color); go.GetComponent<Renderer>().sharedMaterial = material;
         return go.transform;
     }
     void OnApplicationPause(bool paused)
@@ -774,8 +860,18 @@ public class DoorCornerMarker : MonoBehaviour
     void OnDestroy()
     {
         _lifetime.Cancel();
-        if (_guide != null) Destroy(_guide.gameObject);
-        if (_anchor != 0) PXR_MixedReality.DestroyAnchor(_anchor);
+        for (int i = 0; i < _worldMarkMaterials.Count; i++)
+        {
+            var material = _worldMarkMaterials[i];
+            if (material == null) continue;
+            if (Application.isPlaying) Destroy(material); else DestroyImmediate(material);
+        }
+        _worldMarkMaterials.Clear();
+        if (_guide != null)
+        {
+            if (Application.isPlaying) Destroy(_guide.gameObject); else DestroyImmediate(_guide.gameObject);
+        }
+        if (_anchor != 0) { PXR_MixedReality.DestroyAnchor(_anchor); _anchor = 0; }
         if (Instance == this) Instance = null;
     }
 }

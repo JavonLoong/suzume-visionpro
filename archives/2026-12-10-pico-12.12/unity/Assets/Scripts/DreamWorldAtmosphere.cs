@@ -32,10 +32,11 @@ public static class DreamWorldAtmosphere
         container.transform.localRotation = Quaternion.identity;
         container.transform.localScale = Vector3.one;
 
+        bool isAndroid = Application.platform == RuntimePlatform.Android;
         BuildHeightFieldFromTerrain(dreamWorldRoot);
-        BuildForegroundLushGrass(container.transform, 28000);
-        BuildForegroundFlowers(container.transform, 2200);
-        BuildFloatingStarMotes(container.transform, 160);
+        BuildForegroundLushGrass(container.transform, isAndroid ? 7000 : 28000);
+        BuildForegroundFlowers(container.transform, isAndroid ? 800 : 2200);
+        BuildFloatingStarMotes(container.transform, isAndroid ? 100 : 160);
 
         return container;
     }

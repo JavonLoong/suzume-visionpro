@@ -31,7 +31,12 @@ Shader "Suzume/PortalTarget"
         _Alpha ("Alpha", Range(0,1)) = 1.0
         _ClipPlane ("Portal Clip Plane (World nx,ny,nz,d)", Vector) = (0, 0, -1, 0)
         _UseClipPlane ("Use Portal Clip Plane", Float) = 1.0
+        _PortalOrigin ("Portal World Origin", Vector) = (0, 0, 0, 0)
         [Enum(UnityEngine.Rendering.CompareFunction)] _StencilComp ("Stencil Comp", Float) = 3
+        [Enum(UnityEngine.Rendering.BlendMode)] _SrcBlend ("Src Blend", Float) = 1
+        [Enum(UnityEngine.Rendering.BlendMode)] _DstBlend ("Dst Blend", Float) = 0
+        [Enum(UnityEngine.Rendering.BlendMode)] _SrcAlphaBlend ("Src Alpha Blend", Float) = 1
+        [Enum(UnityEngine.Rendering.BlendMode)] _DstAlphaBlend ("Dst Alpha Blend", Float) = 0
     }
     SubShader
     {
@@ -39,8 +44,8 @@ Shader "Suzume/PortalTarget"
 
         Cull Off
         ZWrite On
-        // Keep an opaque portal background opaque when translucent motes overlap it.
-        Blend SrcAlpha OneMinusSrcAlpha, One OneMinusSrcAlpha
+        // Opaque defaults (1, 0, 1, 0) unlock Early-Z/HSR; translucent motes override to SrcAlpha/OneMinusSrcAlpha while keeping opaque alpha.
+        Blend [_SrcBlend] [_DstBlend], [_SrcAlphaBlend] [_DstAlphaBlend]
 
         Stencil
         {
@@ -53,6 +58,7 @@ Shader "Suzume/PortalTarget"
             CGPROGRAM
             #pragma vertex vert
             #pragma fragment frag
+            #pragma multi_compile_instancing
             #include "UnityCG.cginc"
 
             struct appdata
@@ -62,6 +68,7 @@ Shader "Suzume/PortalTarget"
                 float4 tangent : TANGENT;
                 float2 uv : TEXCOORD0;
                 fixed4 color : COLOR;
+                UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
             struct v2f
@@ -71,6 +78,7 @@ Shader "Suzume/PortalTarget"
                 float3 worldPos : TEXCOORD1;
                 float3 worldNormal : TEXCOORD2;
                 fixed4 vertColor : COLOR;
+                UNITY_VERTEX_OUTPUT_STEREO
             };
 
             fixed4 _Color;
@@ -94,6 +102,7 @@ Shader "Suzume/PortalTarget"
             float _Alpha;
             float4 _ClipPlane;
             float _UseClipPlane;
+            float4 _PortalOrigin;
 
             float hash21(float2 p)
             {
@@ -125,6 +134,15 @@ Shader "Suzume/PortalTarget"
                 float v = 0.0;
                 float a = 0.5;
                 float2 shift = float2(100.0, 100.0);
+            #if defined(SHADER_API_MOBILE) || defined(SHADER_API_VULKAN)
+                for (int idx = 0; idx < 3; idx++)
+                {
+                    v += a * noise2D(p);
+                    p = p * 2.03 + shift;
+                    a *= 0.5;
+                }
+                return v * (0.9375 / 0.875);
+            #else
                 for (int idx = 0; idx < 4; idx++)
                 {
                     v += a * noise2D(p);
@@ -132,6 +150,7 @@ Shader "Suzume/PortalTarget"
                     a *= 0.5;
                 }
                 return v;
+            #endif
             }
 
             float fbm6(float2 p)
@@ -139,6 +158,15 @@ Shader "Suzume/PortalTarget"
                 float v = 0.0;
                 float a = 0.5;
                 float2x2 rot = float2x2(0.80, -0.60, 0.60, 0.80);
+            #if defined(SHADER_API_MOBILE) || defined(SHADER_API_VULKAN)
+                for (int idx = 0; idx < 3; idx++)
+                {
+                    v += a * noise2D(p);
+                    p = mul(rot, p) * 2.04 + float2(37.2, 71.8);
+                    a *= 0.5;
+                }
+                return v * (0.984375 / 0.875);
+            #else
                 for (int idx = 0; idx < 6; idx++)
                 {
                     v += a * noise2D(p);
@@ -146,6 +174,7 @@ Shader "Suzume/PortalTarget"
                     a *= 0.5;
                 }
                 return v;
+            #endif
             }
 
             // 电影级软色调映射：保留高光饱和色彩，防止 RGB 过曝发白
@@ -189,6 +218,9 @@ Shader "Suzume/PortalTarget"
             v2f vert (appdata v)
             {
                 v2f o;
+                UNITY_SETUP_INSTANCE_ID(v);
+                UNITY_INITIALIZE_OUTPUT(v2f, o);
+                UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o);
                 float3 wPos = mul(unity_ObjectToWorld, v.vertex).xyz;
 
                 float t = _Time.y;
@@ -350,6 +382,7 @@ Shader "Suzume/PortalTarget"
 
             fixed4 frag (v2f i, fixed facing : VFACE) : SV_Target
             {
+                UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(i);
                 if (_UseClipPlane > 0.5)
                 {
                     float planeDist = dot(i.worldPos, _ClipPlane.xyz) + _ClipPlane.w;
@@ -384,7 +417,7 @@ Shader "Suzume/PortalTarget"
                 // 2. 常世天幕穹顶模式（_IsSkyDome = 1）
                 if (_IsSkyDome > 0.5)
                 {
-                    float3 skyDir = normalize(i.worldPos - float3(0, 1.2, 0));
+                    float3 skyDir = normalize(i.worldPos - (_PortalOrigin.xyz + float3(0, 1.2, 0)));
                     float3 skyCol = ComputeTwilightSky(skyDir, tex.rgb, timeSec, wonder) * max(0.25, _LightMultiplier);
                     return fixed4(skyCol, 1.0);
                 }
@@ -461,11 +494,12 @@ Shader "Suzume/PortalTarget"
                            + emission * _LightMultiplier;
 
                 // 4. 远景大气暮色雾化（在 22m~115m 处柔和过渡到地平线暮光，近处 0~22m 保持 100% 锐利清晰）
-                float distFromGate = length(i.worldPos);
+                float3 relFromGate = i.worldPos - _PortalOrigin.xyz;
+                float distFromGate = length(relFromGate);
                 float fogFactor = smoothstep(22.0, 115.0, distFromGate) * saturate(wonder * 0.52);
                 if (fogFactor > 0.001)
                 {
-                    float east = smoothstep(-0.55, 0.50, i.worldPos.x / max(1.0, distFromGate));
+                    float east = smoothstep(-0.55, 0.50, relFromGate.x / max(1.0, distFromGate));
                     float3 horizonFogCol = lerp(float3(0.44, 0.22, 0.38), float3(0.14, 0.36, 0.52), east) * _LightMultiplier;
                     lit = lerp(lit, horizonFogCol, fogFactor * 0.68);
                 }

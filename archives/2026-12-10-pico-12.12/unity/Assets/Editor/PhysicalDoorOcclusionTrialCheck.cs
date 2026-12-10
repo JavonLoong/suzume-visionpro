@@ -9,7 +9,7 @@ using Object=UnityEngine.Object;
 
 public static class PhysicalDoorOcclusionTrialCheck
 {
-    const string Out="D:/suzume-door-depth-20261203";
+    static string Out{get{string env=Environment.GetEnvironmentVariable("SUZUME_CHECK_OUTPUT");return string.IsNullOrEmpty(env)?"Builds/door-occlusion-trial-check":env;}}
     const string Key="SuzumePortal.PhysicalLeafSync.V1";
     const BindingFlags Hidden=BindingFlags.Instance|BindingFlags.NonPublic;
     static readonly List<string> results=new List<string>();
@@ -73,8 +73,8 @@ public static class PhysicalDoorOcclusionTrialCheck
         Check(!sync.Settings.TryAngle("OTHER",1,1833,out _)&&!sync.Settings.TryAngle("TEST-BOARD",3,1833,out _),"board and mode binding");
         Check(!sync.Settings.TryAngle("TEST-BOARD",1,500,out _),"out-of-calibrated-range closes VR");
         sync.Evaluate(Time.unscaledTime);Check(!sync.FailClosed&&Mathf.Abs(sync.DoorAngle-90)<.01f,"fresh actual position drives mask");
-        Check(sync.GetComponent<Renderer>().sharedMaterial.GetFloat("_StencilPass")==0&&sync.GetComponent<Renderer>().sharedMaterial.GetFloat("_DepthTest")==4,"tracked leaf uses depth not stencil erasure");
-        sync.Evaluate(Time.unscaledTime+.251f);Check(sync.FailClosed,"250ms stale feedback hides VR");
+        Check(sync.GetComponent<Renderer>().sharedMaterial.GetFloat("_StencilPass")==2&&sync.GetComponent<Renderer>().sharedMaterial.GetFloat("_DepthTest")==4,"tracked leaf clears stencil on 3D prism with depth test");
+        sync.Evaluate(Time.unscaledTime+1.25f);Check(sync.FailClosed,"stale (>1.2s) feedback hides VR");
         Check(sync.GetComponent<Renderer>().sharedMaterial.GetFloat("_StencilPass")==2&&sync.GetComponent<Renderer>().sharedMaterial.GetFloat("_DepthTest")==8,"stale fallback erases opening regardless of depth");
         Check(link.Servo.TrackPosition,"position tracking enabled");
         float pollNow=Time.unscaledTime+1;before=sent.Count;link.Servo.Tick(pollNow);

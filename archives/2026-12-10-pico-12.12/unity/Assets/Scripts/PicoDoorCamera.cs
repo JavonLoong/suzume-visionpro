@@ -49,7 +49,9 @@ public sealed class PicoDoorCamera : IDisposable
     const string Permission = "android.permission.CAMERA";
     readonly XrCameraIdPICO _id;
     readonly CancellationTokenSource _lifetime = new CancellationTokenSource();
-    bool _device, _session, _capturing;
+    readonly object _nativeLock = new object();
+    bool _device, _session, _deviceRequested, _sessionRequested;
+    volatile bool _capturing, _disposed;
     long _lastCapture;
     byte[] _rgba;
     Matrix4x4 _headToCamera = Matrix4x4.identity;
@@ -57,7 +59,7 @@ public sealed class PicoDoorCamera : IDisposable
     EnterpriseDoorCamera _enterprise;
     string _poseStatus;
 
-    public bool IsRunning => _enterprise != null ? _enterprise.IsRunning : _capturing;
+    public bool IsRunning => !_disposed && (_enterprise != null ? _enterprise.IsRunning : _capturing);
     public int Width { get; private set; }
     public int Height { get; private set; }
     public string Failure { get; private set; }
@@ -69,6 +71,8 @@ public sealed class PicoDoorCamera : IDisposable
 
     public async Task<bool> StartAsync(int preferredWidth = 2048)
     {
+        if (_disposed) return false;
+        var token = _lifetime.Token;
         try
         {
             var available = PXR_CameraImage.GetAvailableCameras(out var cameras);
@@ -77,7 +81,8 @@ public sealed class PicoDoorCamera : IDisposable
                 Debug.LogWarning("[DoorCamera] OpenXR enumeration=" + available + "; checking enterprise camera compatibility");
                 if (!EnterpriseDoorCamera.IsSupportedDevice()) return Fail("camera API unavailable on this device/system");
                 _enterprise = new EnterpriseDoorCamera();
-                if (!await _enterprise.StartAsync(_lifetime.Token)) return Fail(_enterprise.Failure);
+                if (!await _enterprise.StartAsync(token)) return _disposed ? false : Fail(_enterprise.Failure);
+                if (_disposed) { Release(); return false; }
                 Width = _enterprise.Width; Height = _enterprise.Height;
                 return true;
             }
@@ -87,27 +92,43 @@ public sealed class PicoDoorCamera : IDisposable
             var chosen = resolutions[0];
             foreach (var r in resolutions)
                 if (Math.Abs(r.width - preferredWidth) < Math.Abs(chosen.width - preferredWidth)) chosen = r;
-            var result = await PXR_CameraImage.CreateCameraDeviceAsync(_id, _lifetime.Token);
+            lock (_nativeLock) { if (_disposed) return false; _deviceRequested = true; }
+            var result = await PXR_CameraImage.CreateCameraDeviceAsync(_id, token);
+            lock (_nativeLock)
+            {
+                if (result == PxrResult.SUCCESS) _device = true;
+                if (_disposed) { ReleaseLocked(); return false; }
+            }
             if (result != PxrResult.SUCCESS) return Fail("create device " + result);
-            _device = true;
+            lock (_nativeLock) { if (_disposed) { ReleaseLocked(); return false; } _sessionRequested = true; }
             result = await PXR_CameraImage.CreateCameraCaptureSessionAsync(_id, chosen.width, chosen.height,
                 XrCameraImageFpsPICO.XR_CAMERA_IMAGE_FPS_30_PICO, XrCameraImageFormatPICO.XR_CAMERA_IMAGE_FORMAT_RGBA_8888_PICO,
-                XrCameraDataTransferTypePICO.XR_CAMERA_DATA_TRANSFER_TYPE_RAW_BUFFER_PICO, XrCameraModelPICO.XR_CAMERA_MODEL_PINHOLE_PICO, _lifetime.Token);
+                XrCameraDataTransferTypePICO.XR_CAMERA_DATA_TRANSFER_TYPE_RAW_BUFFER_PICO, XrCameraModelPICO.XR_CAMERA_MODEL_PINHOLE_PICO, token);
+            lock (_nativeLock)
+            {
+                if (result == PxrResult.SUCCESS) _session = true;
+                if (_disposed) { ReleaseLocked(); return false; }
+            }
             if (result != PxrResult.SUCCESS) return Fail("create session " + result);
-            _session = true;
             if (PXR_CameraImage.GetCameraIntrinsics(_id, out var intrinsics) != PxrResult.SUCCESS) return Fail("intrinsics");
             if (PXR_CameraImage.GetCameraExtrinsics(_id, out var extrinsics) != PxrResult.SUCCESS) return Fail("extrinsics");
             _fx = intrinsics.focalLength.X; _fy = intrinsics.focalLength.Y; _cx = intrinsics.principalPoint.X; _cy = intrinsics.principalPoint.Y;
             var pose = extrinsics.pose;
             _headToCamera = Matrix4x4.TRS(new Vector3(pose.Position.X, pose.Position.Y, pose.Position.Z),
                 new Quaternion(pose.Orientation.X, pose.Orientation.Y, pose.Orientation.Z, pose.Orientation.W), Vector3.one);
-            result = PXR_CameraImage.BeginCameraCapture(_id);
+            lock (_nativeLock)
+            {
+                if (_disposed) { ReleaseLocked(); return false; }
+                result = PXR_CameraImage.BeginCameraCapture(_id);
+                if (result == PxrResult.SUCCESS) { Width = chosen.width; Height = chosen.height; _capturing = true; }
+            }
             if (result != PxrResult.SUCCESS) return Fail("begin capture " + result);
-            Width = chosen.width; Height = chosen.height; _capturing = true;
             Debug.Log($"[DoorCamera] {_id} {Width}x{Height} f=({_fx:F1},{_fy:F1}) c=({_cx:F1},{_cy:F1}) fov=({intrinsics.fov.X:F1},{intrinsics.fov.Y:F1}) offset={_headToCamera.GetColumn(3)}");
             return true;
         }
-        catch (Exception e) { return Fail(e.Message); }
+        catch (OperationCanceledException) { Release(); return false; }
+        catch (Exception e) { return _disposed ? false : Fail(e.Message); }
+        finally { if (_disposed) Release(); }
     }
 
     // Call on the main thread in the same frame as sampling Camera.main, BEFORE Task.Run.
@@ -163,28 +184,33 @@ public sealed class PicoDoorCamera : IDisposable
             frame.capturePoseStatus=frame.poseCorrected?"enterprise_capture_pose_paired":"enterprise_pose_unverified";
             return acquired;
         }
-        if (!_capturing) return false;
-        if (PXR_CameraImage.AcquireCameraImage(_id, _lastCapture, out ulong image, out long captured) != PxrResult.SUCCESS) return false;
-        try
+        int width, height, stride, step;
+        long captured;
+        lock (_nativeLock)
         {
-            if (PXR_CameraImage.GetCameraImageData(_id, image, out var data) != PxrResult.SUCCESS || data.buffer == IntPtr.Zero) return false;
-            int width = (int)data.width, height = (int)data.height, stride = (int)data.stride, step = (int)data.pixelStride;
-            if (width <= 0 || height <= 0 || step < 3 || stride < width * step || data.bufferSize < (uint)(stride * (height - 1) + width * step)) return false;
-            if (_rgba == null || _rgba.Length < data.bufferSize) _rgba = new byte[data.bufferSize];
-            Marshal.Copy(data.buffer, _rgba, 0, (int)data.bufferSize);
-            CopyFramePixels(_rgba,width,height,stride,step,frame,color);
-            // Intrinsics are reported for the session size; rescale if the buffer differs.
-            float sx = width / (float)Width, sy = height / (float)Height;
-            frame.width = width; frame.height = height; frame.time = sample.time;
-            frame.fx = _fx * sx; frame.fy = _fy * sy; frame.cx = _cx * sx; frame.cy = _cy * sy;
-            frame.cameraToWorld = sample.headToWorld * _headToCamera;
-            frame.poseCorrected = false; frame.captureAge = float.NaN;
-            frame.nativeCaptureTime=captured;frame.exposure=sample.exposure;
-            frame.capturePoseStatus=sample.exposure.reason;
-            _lastCapture = captured;
-            return true;
+            if (_disposed || !_capturing) return false;
+            if (PXR_CameraImage.AcquireCameraImage(_id, _lastCapture, out ulong image, out captured) != PxrResult.SUCCESS) return false;
+            if (captured > _lastCapture) _lastCapture = captured;
+            try
+            {
+                if (PXR_CameraImage.GetCameraImageData(_id, image, out var data) != PxrResult.SUCCESS || data.buffer == IntPtr.Zero) return false;
+                width = (int)data.width; height = (int)data.height; stride = (int)data.stride; step = (int)data.pixelStride;
+                if (width <= 0 || height <= 0 || step < 3 || stride < width * step || data.bufferSize < (uint)(stride * (height - 1) + width * step)) return false;
+                if (_rgba == null || _rgba.Length < data.bufferSize) _rgba = new byte[data.bufferSize];
+                Marshal.Copy(data.buffer, _rgba, 0, (int)data.bufferSize);
+            }
+            finally { PXR_CameraImage.ReleaseCameraImage(_id, image); }
         }
-        finally { PXR_CameraImage.ReleaseCameraImage(_id, image); }
+        CopyFramePixels(_rgba,width,height,stride,step,frame,color);
+        // Intrinsics are reported for the session size; rescale if the buffer differs.
+        float sx = width / (float)Width, sy = height / (float)Height;
+        frame.width = width; frame.height = height; frame.time = sample.time;
+        frame.fx = _fx * sx; frame.fy = _fy * sy; frame.cx = _cx * sx; frame.cy = _cy * sy;
+        frame.cameraToWorld = sample.headToWorld * _headToCamera;
+        frame.poseCorrected = false; frame.captureAge = float.NaN;
+        frame.nativeCaptureTime=captured;frame.exposure=sample.exposure;
+        frame.capturePoseStatus=sample.exposure.reason;
+        return true;
     }
 
     // Input shape is validated by TryAcquire before copying. Keep gray/color
@@ -228,11 +254,31 @@ public sealed class PicoDoorCamera : IDisposable
     }
     void Release()
     {
-        _enterprise?.Dispose();
-        if (_capturing) PXR_CameraImage.EndCameraCapture(_id);
-        if (_session) PXR_CameraImage.DestroyCameraCaptureSession(_id);
-        if (_device) PXR_CameraImage.DestroyCameraDevice(_id);
-        _capturing = _session = _device = false;
+        EnterpriseDoorCamera enterprise;
+        lock (_nativeLock)
+        {
+            enterprise = _enterprise;
+            _enterprise = null;
+            ReleaseLocked();
+        }
+        enterprise?.Dispose();
     }
-    public void Dispose() { _lifetime.Cancel(); Release(); }
+    void ReleaseLocked()
+    {
+        bool capturing = _capturing, session = _session || _sessionRequested, device = _device || _deviceRequested;
+        _capturing = _session = _device = _sessionRequested = _deviceRequested = false;
+        if (capturing) PXR_CameraImage.EndCameraCapture(_id);
+        if (session) PXR_CameraImage.DestroyCameraCaptureSession(_id);
+        if (device) PXR_CameraImage.DestroyCameraDevice(_id);
+    }
+    public void Dispose()
+    {
+        lock (_nativeLock)
+        {
+            if (_disposed) return;
+            _disposed = true;
+        }
+        try { _lifetime.Cancel(); } catch (ObjectDisposedException) {}
+        Release();
+    }
 }

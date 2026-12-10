@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Threading.Tasks;
 using UnityEngine;
 
 [DefaultExecutionOrder(-1000)]
@@ -18,7 +19,14 @@ public sealed class PortalSettingsPanel : MonoBehaviour
     public bool Searching {get;private set;}
     public static readonly string[] MainActions={"reconnect","motorTest","motorZero","forceOpen","stopDoor","openDoor","closeDoor","recognize","confirm"};
     const float Width=.84f,Height=.92f,PW=960,PH=1050;
+    static readonly string[] TuningHintActions={"移动：左摇杆左右 / 上下，右摇杆前后 · 按住加速","旋转：右摇杆左右转向 · 按住加速","缩放：右摇杆上下等比例调整","随视线摆放"};
+    static readonly string[] TuningHintNext={"X 切到旋转","X 切到缩放","X 随视线","X 停下微调"};
     readonly List<Control> controls=new List<Control>();
+    readonly List<Material> ownedMaterials=new List<Material>();
+    readonly object statusWriteLock=new object();
+    PortalManager cachedPortal;
+    bool statusWriteInFlight;
+    string statusLogPath,lastHintText;
     readonly DoorBleButtonGate shortcuts=new DoorBleButtonGate();
     readonly DoorFrameInputGate frameInput=new DoorFrameInputGate();
     readonly DoorFrameRepeatGate pointerRepeat=new DoorFrameRepeatGate();
@@ -37,21 +45,22 @@ public sealed class PortalSettingsPanel : MonoBehaviour
     bool initialized,focused=true,paused,rightHand=true,armed,wasTrigger;
     string pressed="",message="";float nextRefresh,nextRecord,searchUntil,shortcutNoticeUntil;
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
-    static void Boot(){if(!Application.isEditor&&Application.platform==RuntimePlatform.Android&&(Application.identifier=="com.suzume.portal.bletrial"||Application.identifier=="com.suzume.portal.dec1210"||Application.identifier=="com.suzume.portal.dec1212"))new GameObject("PortalSettingsPanel").AddComponent<PortalSettingsPanel>();}
-    void Awake(){Instance=this;}
+    static void Boot(){if(!Application.isEditor&&Application.platform==RuntimePlatform.Android&&(Application.identifier=="com.suzume.portal.bletrial"||Application.identifier=="com.suzume.portal.dec1210"||Application.identifier=="com.suzume.portal.dec1212"||Application.identifier=="com.suzume.portal.fix1212"))new GameObject("PortalSettingsPanel").AddComponent<PortalSettingsPanel>();}
+    void Awake(){Instance=this;statusLogPath=Path.Combine(Application.persistentDataPath,"settings-status.txt");}
+    PortalManager ResolvePortal(){if(cachedPortal==null)cachedPortal=FindObjectOfType<PortalManager>();return cachedPortal;}
     static void Remove(UnityEngine.Object o){if(Application.isPlaying)Destroy(o);else DestroyImmediate(o);}
     Vector3 Pixel(float x,float y,float z=-.005f)=>new Vector3((x/PW-.5f)*Width,(.5f-y/PH)*Height,z);
     Renderer Rect(Transform parent,string name,float x,float y,float w,float h,Color color,int order=4001)
     {
         var go=GameObject.CreatePrimitive(PrimitiveType.Quad);go.name=name;Remove(go.GetComponent<Collider>());go.transform.SetParent(parent,false);
         go.transform.localPosition=Pixel(x+w/2,y+h/2,order==4000?0:-.002f);go.transform.localScale=new Vector3(w/PW*Width,h/PH*Height,1);
-        var r=go.GetComponent<Renderer>();r.sharedMaterial=new Material(material);r.sharedMaterial.mainTexture=Texture2D.whiteTexture;r.sharedMaterial.color=color;r.sharedMaterial.renderQueue=order;return r;
+        var r=go.GetComponent<Renderer>();var mat=new Material(material);ownedMaterials.Add(mat);r.sharedMaterial=mat;mat.mainTexture=Texture2D.whiteTexture;mat.color=color;mat.renderQueue=order;return r;
     }
     TextMesh Text(Transform parent,string name,float x,float y,int size,string label,Color? color=null)
     {
         var go=new GameObject(name);go.transform.SetParent(parent,false);go.transform.localPosition=Pixel(x,y);
         var t=go.AddComponent<TextMesh>();t.font=font;t.fontSize=size*2;t.characterSize=.0045f;t.anchor=TextAnchor.UpperLeft;t.color=color??new Color(.08f,.10f,.13f);t.lineSpacing=1.2f;t.text=label;
-        var r=go.GetComponent<Renderer>();r.sharedMaterial=new Material(font.material);r.sharedMaterial.renderQueue=4012;return t;
+        var r=go.GetComponent<Renderer>();var mat=new Material(font.material);ownedMaterials.Add(mat);r.sharedMaterial=mat;mat.renderQueue=4012;return t;
     }
     void Add(string id,float x,float y,float w,float h,string label,Transform parent=null)
     {
@@ -80,7 +89,7 @@ public sealed class PortalSettingsPanel : MonoBehaviour
         chartValue=Text(panel,"ChartValue",420,620,21,"");
         Text(panel,"ChartZero",45,705,17,"0°");chartTop=Text(panel,"ChartTop",40,665,17,"+10°");chartBottom=Text(panel,"ChartBottom",40,745,17,"−10°");chartEnd=Text(panel,"ChartEnd",800,758,17,"");
         Rect(panel,"ChartZeroLine",100,716,730,1,new Color(.75f,.78f,.82f));
-        curve=new GameObject("MeasuredCurve").AddComponent<LineRenderer>();curve.transform.SetParent(panel,false);curve.useWorldSpace=false;curve.startWidth=curve.endWidth=.0018f;curve.sharedMaterial=new Material(material);curve.sharedMaterial.color=new Color(.15f,.45f,.86f);curve.sharedMaterial.renderQueue=4013;
+        curve=new GameObject("MeasuredCurve").AddComponent<LineRenderer>();curve.transform.SetParent(panel,false);curve.useWorldSpace=false;curve.startWidth=curve.endWidth=.0018f;var curveMat=new Material(material);ownedMaterials.Add(curveMat);curve.sharedMaterial=curveMat;curveMat.color=new Color(.15f,.45f,.86f);curveMat.renderQueue=4013;
         Rect(panel,"VisionCard",28,810,904,208,Color.white);Text(panel,"VisionTitle",50,826,28,"门的识别");
         vision=Text(panel,"VisionState",50,872,22,"看向三倍门板，点击一键识别");
         Add("showFrame",50,932,860,64,"模型定位");
@@ -94,7 +103,7 @@ public sealed class PortalSettingsPanel : MonoBehaviour
         hintRoot=new GameObject("SimpleShortcutHint").transform;
         var hb=Rect(hintRoot,"HintBackground",0,0,960,110,Color.white,4009);hb.transform.localPosition=Vector3.zero;
         hint=Text(hintRoot,"HintText",0,0,27,"");hint.transform.localPosition=new Vector3(-.40f,.035f,-.005f);
-        pointer=new GameObject("SettingsPointer").AddComponent<LineRenderer>();pointer.positionCount=2;pointer.startWidth=pointer.endWidth=.0015f;pointer.sharedMaterial=new Material(material);pointer.sharedMaterial.color=new Color(.2f,.65f,1);pointer.sharedMaterial.renderQueue=4013;
+        pointer=new GameObject("SettingsPointer").AddComponent<LineRenderer>();pointer.positionCount=2;pointer.startWidth=pointer.endWidth=.0015f;var pointerMat=new Material(material);ownedMaterials.Add(pointerMat);pointer.sharedMaterial=pointerMat;pointerMat.color=new Color(.2f,.65f,1);pointerMat.renderQueue=4013;
         diagnostics=gameObject.AddComponent<DoorVisionDiagnostics>();
         initialized=true;SetOpen(false);Refresh();
 #if UNITY_ANDROID && !UNITY_EDITOR
@@ -194,10 +203,10 @@ public sealed class PortalSettingsPanel : MonoBehaviour
             case "reconnect":return b!=null;
             case "motorTest":return m?.IsEditing!=true&&(b?.Motor?.Testing==true||b?.Motor?.CanTest==true);
             case "motorZero":return m?.IsEditing!=true&&PhysicalDoorOcclusion.Instance?.CanCapture==true;
-            case "openDoor":return m?.IsEditing!=true&&b?.MainDoorReady==true&&!b.Servo.Busy&&(!b.IsServo||b.Servo.HasPositionFeedback&&b.HasDoorZero);
+            case "openDoor":return m?.IsEditing!=true&&b?.MainDoorReady==true&&!b.Servo.Busy&&b?.Motor?.Testing!=true&&(!b.IsServo||b.Servo.HasPositionFeedback&&b.HasDoorZero);
             case "forceOpen":return m?.IsEditing!=true&&b?.MainDoorReady==true&&(!b.IsServo||b.Servo.HasPositionFeedback||b.Servo.CanStart);
             case "stopDoor":return b?.IsServo==true&&(b.Servo.Ready||b.Servo.Busy);
-            case "closeDoor":return m?.IsEditing!=true&&b?.MainDoorReady==true&&(!b.IsServo||b.Servo.HasPositionFeedback);
+            case "closeDoor":return m?.IsEditing!=true&&b?.MainDoorReady==true&&(!b.IsServo||(b.Servo.HasPositionFeedback&&b.HasDoorZero));
             case "recognize":return m?.PanelCan("recognize")==true&&!Searching;
             case "confirm":return m?.PanelCan("save")==true;
             case "placeFrame":return m?.PanelCan("manual")==true;
@@ -219,7 +228,7 @@ public sealed class PortalSettingsPanel : MonoBehaviour
         if(!focused||paused||!Can(id))return false;var b=PicoDoorBleLink.Instance;var m=DoorCornerMarker.Instance;bool ok=true;
         if(!Repeatable(id)){pointerRepeat.Reset();repeatTarget="";}
         bool geometry=id.StartsWith("move")||id.StartsWith("rotate")||id=="scaleLess"||id=="scaleMore";
-        var previous=geometry?FindObjectOfType<PortalManager>()?.GetWorldCorners():null;
+        var previous=geometry?ResolvePortal()?.GetWorldCorners():null;
         switch(id)
         {
             case "back":return Back();
@@ -227,7 +236,7 @@ public sealed class PortalSettingsPanel : MonoBehaviour
             case "close":SetOpen(false);break;
             case "tabFrame":case "showFrame":Page=1;break;
             case "tabMotor":Page=0;break;
-            case "reconnect":message="";b.StopAllDoorMotion();b.ReconnectFromPanel();break;
+            case "reconnect":message="";b.ReconnectFromPanel();break;
             case "motorTest":message="";if(b.Motor.Testing)b.Motor.Cancel();else ok=b.Motor.StartTest();break;
             case "motorZero":ok=PhysicalDoorOcclusion.Instance.CaptureSimpleBaseline(false);message=ok?"已设为零位":"无位置回传，请重新连接";break;
             case "openDoor":message="";ok=b.RequestMainDoor('O');message=ok?"":b.OpenDoorProblem;break;
@@ -251,7 +260,7 @@ public sealed class PortalSettingsPanel : MonoBehaviour
             case "frameStep":adjustmentStep=adjustmentStep<.0005f?.001f:.0001f;frameInput.Reset();break;
             case "toolMove":case "toolRotate":case "toolScale":case "toolFollow":case "freezeView":
                 AdjustmentTool=id=="toolRotate"?1:id=="toolScale"?2:id=="toolFollow"?3:0;
-                if(AdjustmentTool==3)Remember(FindObjectOfType<PortalManager>()?.GetWorldCorners());
+                if(AdjustmentTool==3)Remember(ResolvePortal()?.GetWorldCorners());
                 ok=m.SetViewFollowing(AdjustmentTool==3,view.transform);frameInput.Reset();
                 if(ok&&AdjustmentTool==3)SetOpen(false);break;
             case "undoFrame":m.SetViewFollowing(false,view.transform);AdjustmentTool=0;ok=m.RestoreFixedFrame(undoFrames[undoFrames.Count-1]);if(ok)undoFrames.RemoveAt(undoFrames.Count-1);frameInput.Reset();break;
@@ -337,7 +346,7 @@ public sealed class PortalSettingsPanel : MonoBehaviour
         if(AdjustmentTool==3){frameInput.Reset();return false;}
         var delta=frameInput.Step(marker?.IsTuning==true&&!paused&&focused,left,right,pointerBusy,now,AdjustmentTool);
         if(delta==Vector3.zero)return false;
-        var previous=FindObjectOfType<PortalManager>()?.GetWorldCorners();
+        var previous=ResolvePortal()?.GetWorldCorners();
         bool changed=false;
         if(AdjustmentTool==0)changed=marker.MoveFixedFrame(delta,adjustmentStep,true);
         else if(AdjustmentTool==1)changed=marker.TransformFixedFrame(delta.z*RotationStep,0,0);
@@ -365,9 +374,55 @@ public sealed class PortalSettingsPanel : MonoBehaviour
         pointer.enabled=hand.tracked&&(IsOpen||hover=="toggle");if(pointer.enabled){Hit(ray,out var p);pointer.SetPosition(0,ray.origin);pointer.SetPosition(1,p);}
         if(navigated){armed=false;wasTrigger=hand.trigger;}
         else if(!ProcessWindowDrag(hand.tracked,hand.trigger,useRight,hover,ray,hand.stick.y,Time.unscaledDeltaTime)&&ProcessPointer(hand.tracked,hand.trigger,useRight,hover,ray,Time.unscaledTime))PortalControllerInput.Pulse(useRight);
-        PaintControls(hover);
-        if(Time.unscaledTime>=nextRefresh){nextRefresh=Time.unscaledTime+.15f;Refresh();}
-        if(Time.unscaledTime>=nextRecord){nextRecord=Time.unscaledTime+2;try{File.WriteAllText(Path.Combine(Application.persistentDataPath,"settings-status.txt"),"dualPositioning=True panel="+IsOpen+" page="+Page+" calibrating="+Calibrating+" searching="+Searching+" ble="+(PicoDoorBleLink.Instance?.Status??"missing")+" door="+(m?.PanelState??"missing")+" focused="+focused+" fixedSeconds=10"+(PicoDoorBleLink.Instance?.DoorDebugState??""));}catch(Exception){}}
+        if(IsOpen)
+        {
+            PaintControls(hover);
+            if(Time.unscaledTime>=nextRefresh){nextRefresh=Time.unscaledTime+.15f;Refresh();}
+        }
+        else if(Time.unscaledTime>=nextRefresh)
+        {
+            nextRefresh=Time.unscaledTime+.15f;
+            RefreshHintOnly();
+        }
+        if(Time.unscaledTime>=nextRecord)
+        {
+            nextRecord=Time.unscaledTime+2;
+            var ble=PicoDoorBleLink.Instance;
+            WriteStatusAsync("dualPositioning=True panel="+IsOpen+" page="+Page+" calibrating="+Calibrating+" searching="+Searching+" ble="+(ble?.Status??"missing")+" door="+(m?.PanelState??"missing")+" focused="+focused+" fixedSeconds=10"+(ble?.DoorDebugState??""));
+        }
+    }
+    void WriteStatusAsync(string content)
+    {
+        string path=statusLogPath;
+        if(string.IsNullOrEmpty(path))return;
+        lock(statusWriteLock)
+        {
+            if(statusWriteInFlight)return;
+            statusWriteInFlight=true;
+        }
+        Task.Run(()=>
+        {
+            try{File.WriteAllText(path,content);}
+            catch(IOException){}
+            catch(UnauthorizedAccessException){}
+            finally{lock(statusWriteLock){statusWriteInFlight=false;}}
+        });
+    }
+    string ComputeHintText(DoorCornerMarker m)
+    {
+        if(m?.IsTuning==true)return TuningHintActions[AdjustmentTool]+"\nA 锁定 · B 取消返回 · "+TuningHintNext[AdjustmentTool]+" · Y 精调";
+        if(Searching)return "正在寻找门框，请保持稳定\nB 取消识别并返回设置";
+        if(Time.unscaledTime<shortcutNoticeUntil)return message+"\nB 设置";
+        return "X 开门 · Y 回零\nB 打开设置";
+    }
+    void RefreshHintOnly()
+    {
+        if(!initialized)return;
+        var m=DoorCornerMarker.Instance;
+        Calibrating=m?.IsTuning==true;
+        if(hintRoot!=null&&hintRoot.gameObject.activeSelf!=!IsOpen)hintRoot.gameObject.SetActive(!IsOpen);
+        string next=ComputeHintText(m);
+        if(hint!=null&&next!=lastHintText){lastHintText=next;hint.text=next;}
     }
     public void Refresh()
     {
@@ -376,7 +431,7 @@ public sealed class PortalSettingsPanel : MonoBehaviour
         bool timed=b!=null&&b.IsServo&&(!b.Servo.HasPositionFeedback||b.Servo.LastMotionUnverified);
         float available=b!=null&&b.IsServo&&b.HasDoorZero?Mathf.Min(100,b.AvailableOpenDegrees):100;
         angleValue.text=timed?"待恢复":"100°";speedValue.text=timed?"—":"10°/秒";
-        baseline.text=timed?"点“恢复角度”继续":available<99.9f?"检测到的可转范围小于100°，请检查关门零位":"零位已保存";
+        baseline.text=timed?"点“恢复角度”继续":b!=null&&b.IsServo&&b.Servo.Ready&&!b.HasDoorZero?(b.Servo.ZeroUncalibratedNearLimit?"门当前接近开位，请关门后点“当前位置设零”":"尚未设零位，请关门后点“当前位置设零”"):b!=null&&b.IsServo&&b.HasDoorZero&&b.Servo.ZeroProvisional?(available<99.9f?"临时零位（可转约 "+available.ToString("0.#")+"°），开门后自动保存":"已自动识别零位（开门时保存）"):available<99.9f?"检测到的可转范围小于100°，请检查关门零位":"零位已保存";
         motion.text=Feedback;
         bool leaf=DoorAutoLocator.Instance?.useLeafReference??true;
         vision.text=m?.PanelState=="preview"?(leaf?"核对门板四边，点确定固定参考面":"核对门洞内沿，点击确定固定位置"):m?.IsBrowsing==true?(DoorVisualVerification.Instance?.Summary??"位置已固定 · 等待画面核验"):Searching?DoorVisionDiagnostics.Explain(diagnostics.Latest.gate,leaf):(leaf?"看向三倍门板，点击一键识别":"看向门洞，点击一键识别");
@@ -400,11 +455,11 @@ public sealed class PortalSettingsPanel : MonoBehaviour
         frameState.text=m?.IsBusy==true?"保存中…":m?.IsTuning==true?"调整中":m?.PanelState=="saved"?"已锁定":m?.PanelState=="session"?"已锁定 · 重启后需重新放置":m?.PanelState=="preview"?"待确认":Searching?"识别中…":"待放置";
         if(m?.IsBrowsing==true&&!placed)frameState.text="跟踪丢失";
         if(!string.IsNullOrEmpty(message)&&message.StartsWith("未找到"))frameState.text=message;
-        var portal=FindObjectOfType<PortalManager>();
+        var portal=ResolvePortal();
         frameSize.text=m?.IsTuning==true&&AdjustmentTool==2&&portal!=null?"对齐参照 "+(portal.portalWidth*1000).ToString("0.0")+" × "+(portal.portalHeight*1000).ToString("0.0")+" mm":"";
         var evidence=DoorVisualVerification.Instance?.Evidence;float now=Time.unscaledTime;
         visionAngle.text="画面识别："+DoorDualReadout.Vision(evidence,placed,now);
-        receivedAngle.text="主控回传："+DoorDualReadout.Received(evidence,placed,b?.IsServo==true&&b.Servo.PositionFresh(now)&&!b.Servo.LastMotionUnverified,b?.Servo.FeedbackAngle??0,now);
+        receivedAngle.text="主控回传："+DoorDualReadout.Received(evidence,placed,b?.IsServo==true&&b.Servo.PositionFresh(now,1.2f)&&!b.Servo.LastMotionUnverified,(b!=null&&b.IsServo&&b.Servo.HasSessionZero)?b.Servo.CalibratedOpenDegrees:float.NaN,now);
         agreement.text=DoorDualReadout.Agreement(evidence,placed,now);
 
         PaintControls("");
@@ -417,7 +472,8 @@ public sealed class PortalSettingsPanel : MonoBehaviour
         chartTop.text="+"+range.ToString("0")+"°";chartBottom.text="−"+range.ToString("0")+"°";chartEnd.text=duration.ToString("0")+" 秒";
         chartValue.text=b?.Servo.LastMotionUnverified==true?"连续模式：角度未验证":!fresh?"暂无实时位置反馈":samples==null||samples.Count==0?"等待转动后记录":"当前 "+b.Servo.FeedbackAngle.ToString("+0.0;-0.0;0.0")+"° · 主控读数换算";
         hintRoot.gameObject.SetActive(!IsOpen);
-        hint.text=m?.IsTuning==true?new[]{"移动：左摇杆左右 / 上下，右摇杆前后 · 按住加速","旋转：右摇杆左右转向 · 按住加速","缩放：右摇杆上下等比例调整","随视线摆放"}[AdjustmentTool]+"\nA 锁定 · B 取消返回 · "+new[]{"X 切到旋转","X 切到缩放","X 随视线","X 停下微调"}[AdjustmentTool]+" · Y 精调":Searching?"正在寻找门框，请保持稳定\nB 取消识别并返回设置":Time.unscaledTime<shortcutNoticeUntil?message+"\nB 设置":"X 开门 · Y 回零\nB 打开设置";
+        string hintText=ComputeHintText(m);
+        if(hintText!=lastHintText){lastHintText=hintText;hint.text=hintText;}
     }
     public string Feedback
     {
@@ -458,5 +514,17 @@ public sealed class PortalSettingsPanel : MonoBehaviour
     }
     void OnApplicationPause(bool value){paused=value;shortcuts.Reset();frameInput.Reset();pointerRepeat.Reset();repeatTarget="";navigation.Reset();placement?.CancelDrag();armed=false;wasTrigger=true;}
     void OnApplicationFocus(bool value){focused=value;shortcuts.Reset();frameInput.Reset();pointerRepeat.Reset();repeatTarget="";navigation.Reset();placement?.CancelDrag();armed=false;wasTrigger=true;}
-    void OnDestroy(){if(Instance==this)Instance=null;if(hud!=null)Remove(hud.gameObject);if(hintRoot!=null)Remove(hintRoot.gameObject);if(pointer!=null)Remove(pointer.gameObject);}
+    void OnDestroy()
+    {
+        if(Instance==this)Instance=null;
+        if(hud!=null)Remove(hud.gameObject);
+        if(hintRoot!=null)Remove(hintRoot.gameObject);
+        if(pointer!=null)Remove(pointer.gameObject);
+        for(int i=0;i<ownedMaterials.Count;i++)
+        {
+            var mat=ownedMaterials[i];
+            if(mat!=null)Remove(mat);
+        }
+        ownedMaterials.Clear();
+    }
 }
