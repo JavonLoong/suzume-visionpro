@@ -404,6 +404,8 @@ public class PortalManager : MonoBehaviour
     public void UpdatePortalState()
     {
         bool preview = PlacementPreview;
+        bool trackingLost = !Application.isEditor && Application.platform == RuntimePlatform.Android && !PortalWorldTracking.HeadPoseValid;
+        bool worldHidden = calibrationHidden || trackingLost;
         if (_printedLandscapeGo == null)
         {
             var existing = transform.Find("PrintedLandscape");
@@ -420,7 +422,7 @@ public class PortalManager : MonoBehaviour
             }
         }
         bool landscape = _printedLandscapeGo != null;
-        var visibleFrameMode = preview || landscape ? PortalConfig.FrameMode.Reference : frameMode;
+        var visibleFrameMode = preview ? PortalConfig.FrameMode.Reference : frameMode;
         float uniformScale = Mathf.Max(0.005f, portalHeight / PortalConfig.BaseDoorHeight);
         transform.position = portalPosition;
         transform.rotation = useFullRotation ? portalRotation : Quaternion.Euler(0f, portalYaw, 0f);
@@ -428,7 +430,7 @@ public class PortalManager : MonoBehaviour
         transform.localScale = new Vector3(widthScale, uniformScale, uniformScale);
         if (_printedLandscapeGo != null)
         {
-            _printedLandscapeGo.SetActive(!calibrationHidden);
+            _printedLandscapeGo.SetActive(!worldHidden);
             float referenceScale = DoorLeafReference.Height / PortalConfig.BaseDoorHeight;
             _printedLandscapeGo.transform.localScale = new Vector3(uniformScale / widthScale, 1f, 1f) / referenceScale;
         }
@@ -441,7 +443,7 @@ public class PortalManager : MonoBehaviour
             float sc = dreamWorldScale > 0f ? dreamWorldScale : PortalConfig.DreamWorldScale;
             // Fit the physical opening without stretching the landscape itself sideways.
             _dreamGo.transform.localScale = new Vector3(sc * uniformScale / widthScale, sc, sc);
-            _dreamGo.SetActive(!calibrationHidden && !preview);
+            _dreamGo.SetActive(!worldHidden && !preview);
         }
 
         bool cameraBehindPortal = false;
@@ -461,12 +463,12 @@ public class PortalManager : MonoBehaviour
 
         if (_maskGo != null)
         {
-            _maskGo.SetActive(!preview && !effectiveFullMeadow && !calibrationHidden);
+            _maskGo.SetActive(!preview && !effectiveFullMeadow && !worldHidden);
         }
 
         if (_doorGo != null)
         {
-            _doorGo.SetActive(!calibrationHidden && (landscape || preview || (!physicalOpeningOnly && !fullMeadowView && frameMode != PortalConfig.FrameMode.Hidden)));
+            _doorGo.SetActive(!worldHidden && (preview || (!physicalOpeningOnly && !fullMeadowView && frameMode != PortalConfig.FrameMode.Hidden)));
             if (_doorGo.activeSelf)
             {
                 ApplyAndTrackDoorMaterials(_doorGo, ref _doorMatParams, visibleFrameMode, false, Vector4.zero, false, false);
@@ -475,7 +477,7 @@ public class PortalManager : MonoBehaviour
 
         if (_rigidHingeCompGo != null)
         {
-            bool leafActive = !calibrationHidden && (preview || (!physicalOpeningOnly && !fullMeadowView && showDoorLeaf && frameMode != PortalConfig.FrameMode.Hidden));
+            bool leafActive = !worldHidden && (preview || (!physicalOpeningOnly && !fullMeadowView && showDoorLeaf && frameMode != PortalConfig.FrameMode.Hidden));
             _rigidHingeCompGo.SetActive(leafActive);
             if (_nightDoorHingeGo != null) _nightDoorHingeGo.SetActive(!preview && !landscape);
             if (leafActive)
@@ -505,7 +507,7 @@ public class PortalManager : MonoBehaviour
 
         if (_characterGo != null)
         {
-            _characterGo.SetActive(showCharacter && !preview && !calibrationHidden);
+            _characterGo.SetActive(showCharacter && !preview && !worldHidden);
             _characterGo.transform.localScale = new Vector3(uniformScale / widthScale, 1f, 1f);
             if (showCharacter && _characterGo != null && _characterGo.activeSelf)
             {
@@ -535,7 +537,7 @@ public class PortalManager : MonoBehaviour
         if (_outsideFloorGo != null)
         {
             bool isHeadsetDevice = Application.platform == RuntimePlatform.Android && !Application.isEditor;
-            bool showFloor = !landscape && !calibrationHidden && (preview || (!physicalOpeningOnly && showOutsideReferenceFloor && !effectiveFullMeadow && !isHeadsetDevice));
+            bool showFloor = !landscape && !worldHidden && (preview || (!physicalOpeningOnly && showOutsideReferenceFloor && !effectiveFullMeadow && !isHeadsetDevice));
             _outsideFloorGo.SetActive(showFloor);
             if (showFloor)
             {

@@ -69,7 +69,7 @@ public static class ControlReliabilityCheck
             Set(p,"PositionTime",Time.unscaledTime);
             var cam=new GameObject("Camera").AddComponent<Camera>();cam.tag="MainCamera";cam.fieldOfView=58;cam.nearClipPlane=.01f;cam.clearFlags=CameraClearFlags.SolidColor;cam.backgroundColor=new Color(.25f,.27f,.30f);
             var ui=new GameObject("Panel").AddComponent<PortalSettingsPanel>();typeof(PortalSettingsPanel).GetMethod("Awake",Hidden).Invoke(ui,null);ui.Initialize(cam);ui.SetOpen(true);ui.Refresh();
-            typeof(SimpleDoorConsoleCheck).GetMethod("Render",BindingFlags.NonPublic|BindingFlags.Static).Invoke(null,new object[]{cam,Out+"/正负往返反馈_离线模拟.png"});
+            Render(cam,Path.Combine(Out,"正负往返反馈_离线模拟.png"));
             p.Disconnect();ui.Refresh();
             Check(ui.GetComponentsInChildren<LineRenderer>(true).Where(x=>x.name=="MeasuredCurve").Single().positionCount==0,"disconnected chart does not display stale line");
         }
@@ -94,9 +94,20 @@ public static class ControlReliabilityCheck
         }
         finally{if(had)PlayerPrefs.SetString(key,old);else PlayerPrefs.DeleteKey(key);PlayerPrefs.Save();}
     }
+    static void Render(Camera cam,string name)
+    {
+        var rt=new RenderTexture(1400,1400,24);
+        cam.targetTexture=rt;cam.Render();RenderTexture.active=rt;
+        var im=new Texture2D(rt.width,rt.height,TextureFormat.RGB24,false);
+        im.ReadPixels(new Rect(0,0,rt.width,rt.height),0,0);im.Apply();
+        File.WriteAllBytes(name,im.EncodeToPNG());
+        cam.targetTexture=null;RenderTexture.active=null;
+        UnityEngine.Object.DestroyImmediate(rt);UnityEngine.Object.DestroyImmediate(im);
+    }
     public static void Run()
     {
-        Directory.CreateDirectory(Out);SimpleDoorConsoleCheck.Run();
+        Directory.CreateDirectory(Out);
+        // SimpleDoorConsoleCheck tests obsolete pre-12.12 7-action / 10s-lock / directDrive rules, superseded by FreeDoorControlCheck.
         Check(PortalSettingsPanel.ChartSignedRatio(-10,10)== -1&&PortalSettingsPanel.ChartSignedRatio(10,10)==1,"chart preserves positive and negative signs");
         RoundTrip(1,0);RoundTrip(1,20,render:true);RoundTrip(2,20);RoundTrip(1,0,disconnect:true);RoundTrip(1,0,stalled:true);ReconnectPolicy();
         File.WriteAllLines(Out+"/往返与连接回归检查.txt",checks);Debug.Log("[ControlReliabilityCheck] PASS "+checks.Count+" offline only");

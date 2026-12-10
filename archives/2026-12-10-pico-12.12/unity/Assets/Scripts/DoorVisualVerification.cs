@@ -15,7 +15,7 @@ public sealed class DoorVisualVerification : MonoBehaviour
     public float Residual=>Evidence.Residual;
     public bool Verified(float now)=>Evidence.Verified(now);
     public bool WantsFrames=>DoorCornerMarker.Instance?.PlacementTrackingValid==true&&!paused&&focused&&work==null&&Time.unscaledTime>=nextFrameTime;
-    float lastPositionTime=float.NegativeInfinity,nextLog,nextFrameTime,lastRateTime,focusLostAt=float.NegativeInfinity;int lastRateChecks;
+    float lastPositionTime=float.NegativeInfinity,nextLog,nextPoseDropLog,nextFrameTime,lastRateTime,focusLostAt=float.NegativeInfinity;int lastRateChecks;
     int revision=-1;bool paused,focused=true,focusInvalidated,trackingLostNotified;Task<DoorLeafImageCheck.Result> work;
     readonly DoorCameraFrame copy=new DoorCameraFrame();
     readonly Vector3[] jobCorners=new Vector3[4],currentCorners=new Vector3[4];int jobRevision,jobGeneration;
@@ -95,7 +95,15 @@ public sealed class DoorVisualVerification : MonoBehaviour
         if(portal==null)portal=FindObjectOfType<PortalManager>();var s=PhysicalDoorOcclusion.Instance?.Settings;
         if(portal==null||s==null)return false;
         // Drop an individual late/uncorrected frame without wiping prior multi-frame alignment.
-        if(!f.poseCorrected||f.captureAge>.35f||Time.unscaledTime-f.time>.65f)return false;
+        if(!f.poseCorrected||f.captureAge>.35f||Time.unscaledTime-f.time>.65f)
+        {
+            if(Time.unscaledTime>=nextPoseDropLog)
+            {
+                nextPoseDropLog=Time.unscaledTime+5f;
+                Debug.LogWarning("[DoorDual] dropped camera frame poseCorrected="+f.poseCorrected+" captureAge="+f.captureAge.ToString("F3")+" age="+(Time.unscaledTime-f.time).ToString("F3")+" status="+(f.capturePoseStatus??""));
+            }
+            return false;
+        }
         nextFrameTime=Time.unscaledTime+FrameInterval;
         if(copy.gray==null||copy.gray.Length!=f.width*f.height)copy.gray=new byte[f.width*f.height];
         Buffer.BlockCopy(f.gray,0,copy.gray,0,copy.gray.Length);

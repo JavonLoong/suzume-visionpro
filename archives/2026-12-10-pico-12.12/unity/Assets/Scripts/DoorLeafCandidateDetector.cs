@@ -18,7 +18,7 @@ public sealed class DoorLeafCandidateDetector : IDoorLeafCandidateDetector
     readonly IWorker global,local;
     readonly float[] globalInput=new float[384*216*5],localInput=new float[320*320*5];
     readonly DoorLeafCandidateMath.Workspace globalMemory=new DoorLeafCandidateMath.Workspace(),localMemory=new DoorLeafCandidateMath.Workspace();
-    bool disposed;
+    bool disposed,globalScheduled,localScheduled;
     public bool IsRunning {get;private set;}
     public double MaximumSliceMilliseconds {get;private set;}
     public double LastMilliseconds {get;private set;}
@@ -34,27 +34,38 @@ public sealed class DoorLeafCandidateDetector : IDoorLeafCandidateDetector
         global=WorkerFactory.CreateWorker(WorkerFactory.Type.CSharpBurst,a);
         try{local=WorkerFactory.CreateWorker(WorkerFactory.Type.CSharpBurst,b);}catch{global.Dispose();throw;}
     }
+    bool IsScheduled(IWorker worker)=>worker==global?globalScheduled:localScheduled;
+    void SetScheduled(IWorker worker,bool value){if(worker==global)globalScheduled=value;else localScheduled=value;}
     IEnumerator Forward(IWorker worker,float[] data,int w,int h,Action<float[]> complete,Func<bool> current)
     {
         using(var input=new Tensor(1,h,w,5,data))
         {
-            var watch=Stopwatch.StartNew();var schedule=worker.StartManualSchedule(input);bool more=true,cancelled=false;
-            while(more)
+            try
             {
+                var watch=Stopwatch.StartNew();var schedule=worker.StartManualSchedule(input);bool more=true,cancelled=false;
+                while(more)
+                {
+                    if(disposed)yield break;
+                    cancelled|=!current(); // Drain scheduled jobs before input/worker reuse.
+                    var slice=Stopwatch.StartNew();do{more=schedule.MoveNext();SetScheduled(worker,true);}while(more&&slice.Elapsed.TotalMilliseconds<1.5);
+                    Unity.Jobs.JobHandle.ScheduleBatchedJobs();MaximumSliceMilliseconds=Math.Max(MaximumSliceMilliseconds,slice.Elapsed.TotalMilliseconds);
+                    if(watch.Elapsed.TotalSeconds>5)throw new TimeoutException("leaf schedule timed out");if(more)yield return null;
+                }
                 if(disposed)yield break;
-                cancelled|=!current(); // Drain scheduled jobs before input/worker reuse.
-                var slice=Stopwatch.StartNew();do{more=schedule.MoveNext();}while(more&&slice.Elapsed.TotalMilliseconds<1.5);
-                Unity.Jobs.JobHandle.ScheduleBatchedJobs();MaximumSliceMilliseconds=Math.Max(MaximumSliceMilliseconds,slice.Elapsed.TotalMilliseconds);
-                if(watch.Elapsed.TotalSeconds>5)throw new TimeoutException("leaf schedule timed out");if(more)yield return null;
+                var output=worker.PeekOutput();
+                while(!output.PrepareCacheForAccess(blocking:false))
+                {if(disposed)yield break;cancelled|=!current();if(watch.Elapsed.TotalSeconds>5)throw new TimeoutException("leaf readback timed out");yield return null;}
+                SetScheduled(worker,false);
+                if(disposed||cancelled||!current())yield break;
+                var values=output.ToReadOnlyArray();if(values.Length!=w*h*5)throw new InvalidOperationException("leaf output is not five-channel full resolution");
+                // Output belongs to this worker and stays valid until the next call on it;
+                // caller finishes its background decoder before reusing the same worker.
+                complete(values);LastPasses++;
             }
-            var output=worker.PeekOutput();
-            while(!output.PrepareCacheForAccess(blocking:false))
-            {if(disposed)yield break;cancelled|=!current();if(watch.Elapsed.TotalSeconds>5)throw new TimeoutException("leaf readback timed out");yield return null;}
-            if(disposed||cancelled||!current())yield break;
-            var values=output.ToReadOnlyArray();if(values.Length!=w*h*5)throw new InvalidOperationException("leaf output is not five-channel full resolution");
-            // Output belongs to this worker and stays valid until the next call on it;
-            // caller finishes its background decoder before reusing the same worker.
-            complete(values);LastPasses++;
+            finally
+            {
+                if(!disposed&&IsScheduled(worker)){SetScheduled(worker,false);worker.FlushSchedule(blocking:true);}
+            }
         }
     }
     // Caller retains RGBA ownership until this enumerator is disposed/completed.
@@ -91,5 +102,13 @@ public sealed class DoorLeafCandidateDetector : IDoorLeafCandidateDetector
         }
         finally{LastMilliseconds=watch.Elapsed.TotalMilliseconds;IsRunning=false;}
     }
-    public void Dispose(){if(disposed)return;disposed=true;global.Dispose();local.Dispose();}
+    static void DisposeWorker(IWorker worker,ref bool scheduled)
+    {
+        try{if(scheduled){scheduled=false;worker.FlushSchedule(blocking:true);}}finally{worker.Dispose();}
+    }
+    public void Dispose()
+    {
+        if(disposed)return;disposed=true;
+        try{DisposeWorker(global,ref globalScheduled);}finally{DisposeWorker(local,ref localScheduled);}
+    }
 }

@@ -45,6 +45,8 @@ public static class PhysicalApertureTrialCheck
         var translucent=GameObject.CreatePrimitive(PrimitiveType.Quad);
         translucent.transform.position=new Vector3(0,.03f,-.02f);translucent.transform.localScale=Vector3.one*2;
         var translucentMaterial=new Material(material);translucentMaterial.SetFloat("_Alpha",.35f);
+        translucentMaterial.SetFloat("_SrcBlend",5f);translucentMaterial.SetFloat("_DstBlend",10f);
+        translucentMaterial.SetFloat("_SrcAlphaBlend",1f);translucentMaterial.SetFloat("_DstAlphaBlend",10f);
         translucentMaterial.renderQueue=2011;translucent.GetComponent<Renderer>().sharedMaterial=translucentMaterial;
         cam.nearClipPlane=.001f;cam.farClipPlane=3;cam.fieldOfView=42;cam.aspect=1;
         cam.clearFlags=CameraClearFlags.SolidColor;cam.backgroundColor=Color.clear;cam.allowMSAA=false;

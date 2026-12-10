@@ -37,6 +37,7 @@ public sealed class PhysicalDoorOcclusion : MonoBehaviour
     bool notice,maskStateSet,lastMaskClosed;float noticeUntil;
     string lastVisualState,visualStateText;
     int lastObservedZero=-1;bool hadObservedZero;
+    float prevServoDeg,prevServoTime=-1f,servoVelocityDegPerSec;
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     static void Boot()
     {
@@ -93,7 +94,7 @@ public sealed class PhysicalDoorOcclusion : MonoBehaviour
             Settings.open90=b.Servo.Position;Settings.hasOpen=true;
         }
         else {Settings.closed=b.Servo.Position;Settings.hasClosed=true;Settings.hasOpen=false;Settings.directDrive=false;}
-        notice=false;Save();return true;
+        notice=false;prevServoDeg=0f;prevServoTime=-1f;servoVelocityDegPerSec=0f;Save();return true;
     }
     public bool CaptureSimpleBaseline(bool clockwise)
     {
@@ -102,6 +103,7 @@ public sealed class PhysicalDoorOcclusion : MonoBehaviour
         // The UI labels this action "current position = 0". It proves no physical closed pose.
         // Keep it exclusively in the control domain; visual registration is image-derived.
         hadObservedZero=true;lastObservedZero=b.Servo.ZeroPosition;
+        prevServoDeg=0f;prevServoTime=-1f;servoVelocityDegPerSec=0f;
         DoorVisualVerification.Instance?.Evidence.ResetCalibratedChannel();
         DoorMotionSettings.SetDirection(clockwise);b.SaveDoorZero();return true;
     }
@@ -150,12 +152,17 @@ public sealed class PhysicalDoorOcclusion : MonoBehaviour
         var evidence=verification?.Evidence;
         if(b!=null&&b.IsServo&&b.Servo.HasSessionZero)
         {
-            if(hadObservedZero&&lastObservedZero!=b.Servo.ZeroPosition)evidence?.ResetCalibratedChannel();
+            if(!hadObservedZero||lastObservedZero!=b.Servo.ZeroPosition)
+            {
+                if(hadObservedZero)evidence?.ResetCalibratedChannel();
+                prevServoDeg=0f;prevServoTime=-1f;servoVelocityDegPerSec=0f;
+            }
             hadObservedZero=true;lastObservedZero=b.Servo.ZeroPosition;
         }
         else if(hadObservedZero)
         {
             hadObservedZero=false;lastObservedZero=-1;
+            prevServoDeg=0f;prevServoTime=-1f;servoVelocityDegPerSec=0f;
             evidence?.ResetCalibratedChannel();
         }
         bool servoTelemetryFresh=b!=null&&b.IsServo&&b.Servo.HasPositionFeedback&&b.Servo.TelemetryFresh(now,ServoFreshSeconds);
@@ -185,6 +192,24 @@ public sealed class PhysicalDoorOcclusion : MonoBehaviour
                 {hasServoDeg=true;servoDeg=candidateDeg;servoTime=candidateTime;}
             }
         }
+        if(!hasServoDeg)
+        {
+            prevServoDeg=0f;prevServoTime=-1f;servoVelocityDegPerSec=0f;
+        }
+        else if(servoTime>prevServoTime)
+        {
+            if(prevServoTime>=0f)
+            {
+                float dt=servoTime-prevServoTime;
+                if(dt>=0.02f&&dt<=0.4f)servoVelocityDegPerSec=Mathf.Clamp((servoDeg-prevServoDeg)/dt,-90f,90f);
+                else if(dt>0.4f)servoVelocityDegPerSec=0f;
+            }
+            prevServoDeg=servoDeg;prevServoTime=servoTime;
+        }
+        else if(servoTime<prevServoTime)
+        {
+            prevServoDeg=servoDeg;prevServoTime=servoTime;servoVelocityDegPerSec=0f;
+        }
         // Multi-source fusion priority cascade:
         // 1. Dual Verified -> 2. Vision Override -> 3. Moderate Dispute Union -> 4. Servo Feedback Live -> 5. Independent Vision.
         if(!ForceServoOnly&&verification!=null&&verification.Verified(now)&&servoTelemetryFresh&&evidence.CurrentAngle(now,out var measured,out var sampleTime))
@@ -195,7 +220,7 @@ public sealed class PhysicalDoorOcclusion : MonoBehaviour
             includeVisual=!FailClosed&&Mathf.Abs(verification.Residual)>=1.5f;
             visualUnionAngle=Mathf.Clamp(DoorAngle+verification.Residual,0f,120f);
         }
-        else if(!ForceServoOnly&&evidence!=null&&evidence.VisionOverride(now,out var overrideAngle,out var overrideTime))
+        else if(!ForceServoOnly&&!(hasServoDeg&&servoDeg<=ClosedAngleThreshold)&&evidence!=null&&evidence.VisionOverride(now,out var overrideAngle,out var overrideTime))
         {
             DoorAngle=Mathf.Clamp(overrideAngle,0f,120f);AngleAvailable=true;AngleSampleTime=overrideTime;AngleSource="vision_override";
             FailClosed=DoorAngle<=ClosedAngleThreshold;
@@ -206,7 +231,7 @@ public sealed class PhysicalDoorOcclusion : MonoBehaviour
             float clampedServo=Mathf.Clamp(disputeServoDeg,0f,120f);
             float clampedVisual=Mathf.Clamp(evidence.VisionAngle,0f,120f);
             DoorAngle=clampedServo;AngleAvailable=true;AngleSampleTime=disputeServoTime;AngleSource="vision_disputed_union";
-            FailClosed=clampedServo<=ClosedAngleThreshold&&clampedVisual<=ClosedAngleThreshold;
+            FailClosed=clampedServo<=ClosedAngleThreshold;
             includeVisual=!FailClosed;visualUnionAngle=clampedVisual;
             State="vision_disputed_union";
         }
@@ -233,6 +258,11 @@ public sealed class PhysicalDoorOcclusion : MonoBehaviour
         }
         if(!FailClosed&&(DoorCornerMarker.Instance!=null?!DoorCornerMarker.Instance.PlacementTrackingValid:RequireVisualVerification))
         {FailClosed=true;includeVisual=false;State="placement_untracked";}
+        if(!includeVisual&&!FailClosed&&b!=null&&b.IsServo&&b.Servo.Busy&&Math.Abs(servoVelocityDegPerSec)>=5f)
+        {
+            float leadAngle=Mathf.Clamp(DoorAngle+Mathf.Clamp(servoVelocityDegPerSec*0.12f,-6f,6f),0f,120f);
+            if(Math.Abs(leadAngle-DoorAngle)>=1.5f){includeVisual=true;visualUnionAngle=leadAngle;}
+        }
         if(notice&&now<noticeUntil)State="same_position";else notice=false;
         if(portal!=null&&portal.PlacementPreview){if(renderer!=null)renderer.enabled=false;return;}
         if(portal!=null&&material==null){portal.calibrationHidden=true;portal.UpdatePortalState();}

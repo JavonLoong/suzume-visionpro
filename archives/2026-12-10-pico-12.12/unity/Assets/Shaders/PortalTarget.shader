@@ -33,6 +33,10 @@ Shader "Suzume/PortalTarget"
         _UseClipPlane ("Use Portal Clip Plane", Float) = 1.0
         _PortalOrigin ("Portal World Origin", Vector) = (0, 0, 0, 0)
         [Enum(UnityEngine.Rendering.CompareFunction)] _StencilComp ("Stencil Comp", Float) = 3
+        [Enum(UnityEngine.Rendering.BlendMode)] _SrcBlend ("Src Blend", Float) = 1
+        [Enum(UnityEngine.Rendering.BlendMode)] _DstBlend ("Dst Blend", Float) = 0
+        [Enum(UnityEngine.Rendering.BlendMode)] _SrcAlphaBlend ("Src Alpha Blend", Float) = 1
+        [Enum(UnityEngine.Rendering.BlendMode)] _DstAlphaBlend ("Dst Alpha Blend", Float) = 0
     }
     SubShader
     {
@@ -40,8 +44,8 @@ Shader "Suzume/PortalTarget"
 
         Cull Off
         ZWrite On
-        // Keep an opaque portal background opaque when translucent motes overlap it.
-        Blend SrcAlpha OneMinusSrcAlpha, One OneMinusSrcAlpha
+        // Opaque defaults (1, 0, 1, 0) unlock Early-Z/HSR; translucent motes override to SrcAlpha/OneMinusSrcAlpha while keeping opaque alpha.
+        Blend [_SrcBlend] [_DstBlend], [_SrcAlphaBlend] [_DstAlphaBlend]
 
         Stencil
         {

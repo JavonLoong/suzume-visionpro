@@ -4,6 +4,7 @@ Shader "Suzume/PrintedLandscape"
     SubShader
     {
         Tags { "RenderType"="Opaque" "Queue"="Geometry" }
+        Stencil { Ref 0 ReadMask 2 Comp Equal }
         Pass
         {
             Cull Off

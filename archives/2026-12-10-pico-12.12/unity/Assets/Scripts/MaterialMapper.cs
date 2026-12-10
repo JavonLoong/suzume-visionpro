@@ -309,6 +309,13 @@ public static class MaterialMapper
                 mat.SetFloat("_IsGrass", spec.isGrass ? 1f : 0f);
                 mat.SetFloat("_IsTerrain", spec.isTerrain ? 1f : 0f);
                 mat.SetFloat("_IsStarMote", spec.isStarMote ? 1f : 0f);
+                if (spec.isStarMote)
+                {
+                    mat.SetFloat("_SrcBlend", 5f);       // SrcAlpha
+                    mat.SetFloat("_DstBlend", 10f);      // OneMinusSrcAlpha
+                    mat.SetFloat("_SrcAlphaBlend", 1f);  // One
+                    mat.SetFloat("_DstAlphaBlend", 10f); // OneMinusSrcAlpha
+                }
             }
             else
             {

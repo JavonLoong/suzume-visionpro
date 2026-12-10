@@ -1,6 +1,6 @@
-// A real door must remain passthrough, never an opaque black virtual replacement.
-// Runtime PhysicalDoorOcclusion sets _StencilPass = 2 (Replace with Ref 0) on the 3D physical door leaf prism (_DepthTest = 4 when open, 8 when closed/fail-closed)
-// so passthrough shows the physical door cleanly without VR bleed-through behind it; shader property default remains 0 for standalone depth-only tests.
+// 2-bit stencil contract: bit 0 (1) is PortalMask aperture, bit 1 (2) is physical door leaf occluder.
+// Runtime PhysicalDoorOcclusion sets _StencilPass = 2 (Replace) to write Ref 2 with WriteMask 3 on the 3D physical door leaf prism (_DepthTest = 4 open, 8 closed/fail-closed),
+// clearing bit 0 (blocking PortalTarget Ref 1 Comp Equal) and setting bit 1 (blocking PrintedLandscape Ref 0 ReadMask 2 Comp Equal); _StencilPass = 0 (Keep) preserves standalone depth-only tests.
 Shader "Suzume/PhysicalDoorLeafMask"
 {
     Properties
@@ -15,7 +15,7 @@ Shader "Suzume/PhysicalDoorLeafMask"
         ZWrite On
         ZTest [_DepthTest]
         Cull Off
-        Stencil { Ref 0 Comp Always Pass [_StencilPass] }
+        Stencil { Ref 2 WriteMask 3 Comp Always Pass [_StencilPass] }
         Pass
         {
             CGPROGRAM

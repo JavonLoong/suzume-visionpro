@@ -328,8 +328,10 @@ public static class BuildPicoApk
                 if (value == ids[i])
                     feature.enabled = true;
             }
+#if PICO_OPENXR_SDK
             if(feature is Unity.XR.OpenXR.Features.PICOSupport.PICOSpatialMesh)
                 feature.enabled=false;
+#endif
         }
     }
 

@@ -20,14 +20,13 @@ public sealed class DoorLeafCameraBridge : MonoBehaviour
     public static DoorLeafCameraBridge Instance {get;private set;}
     public Observation Latest {get;private set;}
     public bool Busy {get;private set;}
-    public bool NeedsCandidate=>DoorTestRecorder.Instance?.Recording==true||(PhysicalDoorOcclusion.Instance?.ForceServoOnly!=true&&(DoorVisualVerification.Instance==null||
-        (!DoorVisualVerification.Instance.Verified(Time.unscaledTime)&&!DoorVisualVerification.Instance.Evidence.IndependentAngle(Time.unscaledTime,out _,out _))));
+    public bool NeedsCandidate=>PhysicalDoorOcclusion.Instance?.ForceServoOnly!=true&&DoorVisualVerification.Instance?.State=="frame_mismatch";
     public bool WantsFrames=>NeedsCandidate&&!failed&&!paused&&focused&&!Busy&&Time.unscaledTime>=nextFrame&&
         DoorCornerMarker.Instance?.CanRunGuided!=true&&
         (DoorCornerMarker.Instance?.PlacementTrackingValid==true||DoorTestRecorder.Instance?.Recording==true);
     public bool CandidateFresh=>Latest?.candidate?.available==true&&Time.unscaledTime-Latest.imageTime<=.45f&&
         Latest.placementRevision==(DoorCornerMarker.Instance?.PlacementRevision??-1)&&!paused&&focused;
-    DoorLeafCandidateDetector detector;byte[] rgba;bool failed,paused,focused=true;float nextFrame;int generation;
+    DoorLeafCandidateDetector detector;IEnumerator activeRun;byte[] rgba;bool failed,paused,focused=true;float nextFrame;int generation;
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     static void Boot(){if(!Application.isEditor&&Application.platform==RuntimePlatform.Android&&(Application.identifier=="com.suzume.portal.bletrial"||Application.identifier=="com.suzume.portal.dec1210"||Application.identifier=="com.suzume.portal.dec1212"||Application.identifier=="com.suzume.portal.fix1212"))new GameObject("DoorLeafCameraBridge").AddComponent<DoorLeafCameraBridge>();}
     void Awake(){Instance=this;}
@@ -46,7 +45,7 @@ public sealed class DoorLeafCameraBridge : MonoBehaviour
         var observation=new Observation{width=frame.width,height=frame.height,imageTime=frame.time,captureAge=frame.captureAge,poseCorrected=frame.poseCorrected,
             fx=frame.fx,fy=frame.fy,cx=frame.cx,cy=frame.cy,cameraToWorld=frame.cameraToWorld,placementRevision=DoorCornerMarker.Instance?.PlacementRevision??-1};
         // Single flight; no queue of old camera frames. Start conservatively at <=2 Hz.
-        Busy=true;nextFrame=now+.5f;StartCoroutine(Run(observation,generation));return true;
+        Busy=true;nextFrame=now+.5f;activeRun=Run(observation,generation);StartCoroutine(activeRun);return true;
     }
     IEnumerator Run(Observation o,int ticket)
     {
@@ -76,12 +75,18 @@ public sealed class DoorLeafCameraBridge : MonoBehaviour
         }
         finally
         {
+            activeRun=null;
             while(stack.Count>0)(stack.Pop() as IDisposable)?.Dispose();Busy=false;
             // Measured completion cost determines idle interval; never backlog camera work.
-            nextFrame=Math.Max(nextFrame,Time.unscaledTime+(float)Math.Max(.25,detector.LastMilliseconds*.001));
+            nextFrame=Math.Max(nextFrame,Time.unscaledTime+(float)Math.Max(.25,detector!=null?detector.LastMilliseconds*.001:0));
         }
     }
     void OnApplicationPause(bool value){paused=value;if(value){generation++;Latest=null;}}
     void OnApplicationFocus(bool value){focused=value;if(!value){generation++;Latest=null;}}
-    void OnDestroy(){generation++;StopAllCoroutines();detector?.Dispose();if(Instance==this)Instance=null;}
+    void OnDestroy()
+    {
+        generation++;StopAllCoroutines();
+        var run=activeRun;activeRun=null;
+        try{(run as IDisposable)?.Dispose();}finally{detector?.Dispose();if(Instance==this)Instance=null;}
+    }
 }
