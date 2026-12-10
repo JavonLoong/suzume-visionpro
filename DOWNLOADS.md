@@ -1,5 +1,18 @@
 # 完整项目下载
 
+## 2026-12-10 · PICO 12.12 停止制作归档
+
+[本次 Release](https://github.com/JavonLoong/suzume-visionpro/releases/tag/pico-12.12-archive-2026-12-10) · [归档源码与恢复说明](archives/2026-12-10-pico-12.12/README.md) · [核验记录](archives/2026-12-10-pico-12.12/docs/归档核验.md)
+
+| 下载 | 内容 |
+| --- | --- |
+| [SuzumePortal-12.12-build1216.apk](https://github.com/JavonLoong/suzume-visionpro/releases/download/pico-12.12-archive-2026-12-10/SuzumePortal-12.12-build1216.apk) | 停止时已有安装包，应用名 12.12；不是修订 1217 的新构建 |
+| `suzume-archive-001.zip` 至 `suzume-archive-005.zip` | 当前 12.12 工程及对应交付的全部 3,993 个原始文件，按内容去重保存 |
+
+完整恢复：下载五个 ZIP，进入 `archives/2026-12-10-pico-12.12/`，使用 Python 3.9 或以上运行 `python tools/restore_archive.py --assets D:/下载的资料包 --destination D:/恢复的铃芽之旅`。五个 ZIP 彼此独立，不需要拼接；工具按清单恢复原始文件名，直接解压不会得到原工程目录。
+
+本次保存的源码含修订 1217，已有最新 APK 为构建 1216。最终离线检查在 `FreeDoorControlCheck` 失败；场景稳定性、真实门角度和遮挡仍待头显验收。本次只追加当前 12.12 工程和对应交付，历史版本及其下载入口继续保留。
+
 ## 最新软件：PICO 实体门联调 1.13.5
 
 [下载 APK](https://github.com/JavonLoong/suzume-visionpro/releases/download/pico-v1.13.5-physical-door-2026-11-27/SuzumePortal-PICO-PhysicalDoor-v1.13.5.apk) · [发布说明](docs/PICO-v1.13.5.md)。2026-11-27 预发布，待头显与实体门验收；不覆盖正式主应用。

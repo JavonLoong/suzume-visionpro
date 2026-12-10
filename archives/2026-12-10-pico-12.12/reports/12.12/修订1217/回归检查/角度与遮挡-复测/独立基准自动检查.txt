@@ -1,0 +1,55 @@
+PASS no fabricated zero before evidence
+PASS interpolate only bracketing actual position replies
+PASS no old-value padding or extrapolation
+PASS duplicate and out-of-order replies rejected
+PASS invalid timestamp and position rejected
+PASS long feedback gaps are not bridged
+PASS one visual frame cannot drive the physical leaf
+PASS two fresh visual frames provide an independent door angle
+PASS tracking loss invalidates prior visual frames and in-flight work
+PASS visual angle is reacquired after tracking loss
+PASS reacquired door angle uses only new frames
+PASS future image timestamps are rejected
+PASS image waits for following position sample
+PASS pending image resolves only with real bracketing reply
+PASS two images align reference but are not independent verification
+PASS waiting images expire without invented data
+PASS alignment observations do not also verify themselves
+PASS first independent check not yet verified
+PASS duplicate image not counted twice
+PASS two subsequent independent observations verify
+PASS current value retains actual sample time
+PASS stale and future feedback not current measurements
+PASS conflicting image invalidates visual agreement
+PASS contradiction does not silently shift reference
+PASS disputed reference cannot output an available angle
+PASS missing leaf is not reported verified
+PASS occlusion does not erase earlier disagreement
+PASS measured position remains separately available during visual loss
+PASS nonfinite visual angle rejected
+PASS counterclockwise nominal mapping mode 1
+PASS counterclockwise nominal mapping mode 2
+PASS counterclockwise nominal mapping mode 3
+PASS counterclockwise nominal mapping mode 4
+PASS constant/unsupported position mode rejected 0
+PASS unsupported mode cannot fabricate angle 0
+PASS constant/unsupported position mode rejected 5
+PASS unsupported mode cannot fabricate angle 5
+PASS constant/unsupported position mode rejected 6
+PASS unsupported mode cannot fabricate angle 6
+PASS constant/unsupported position mode rejected 7
+PASS unsupported mode cannot fabricate angle 7
+PASS constant/unsupported position mode rejected 8
+PASS unsupported mode cannot fabricate angle 8
+PASS same measurement context preserves visual reference
+PASS new board discards visual reference
+PASS new mode discards visual reference
+PASS new world placement discards visual reference
+PASS new hinge geometry discards visual reference
+PASS disconnect discards visual reference
+PASS measurement is not clamped to rendering range
+PASS current-zero UI still succeeds
+PASS control zero still records current position
+PASS current-zero UI never teaches physical closed pose
+PASS control re-zero leaves visual angle unchanged
+PASS visual alignment and UI zero issue no movement commands

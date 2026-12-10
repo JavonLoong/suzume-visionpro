@@ -1,0 +1,2482 @@
+--------- beginning of system
+12-10 20:52:34.668  6739  7602 I ActivityThread: onBindApplication, processName: com.suzume.portal.dec1212, displayId: -1, initDensityDpi: 640
+12-10 20:52:34.675  6739  6739 I LoadedApk: add sharememory/verifytool jar
+12-10 20:52:34.699  6739  6739 I SysMonitorFwBridge: sISysMonitorFwFactory = android.app.SysMonitorFwFactoryImpl@f3090f4
+12-10 20:52:34.833  6739  6739 I ActivityThread: updateApplicationDisplay from: -1 to: 0
+12-10 20:52:34.846  6739  6739 E SYS_DEFAULT_LOG: class android.app.ISysMonitorFwFactory$8|IRecoverActions|setCurActivity|SYS_DEFAULT_FUN_CONTENT
+12-10 20:52:34.846  6739  6739 E SYS_DEFAULT_LOG: class android.app.ISysMonitorFwFactory$8|IRecoverActions|setCurActivity|SYS_DEFAULT_FUN_CONTENT
+12-10 20:52:34.993  6739  6739 E SYS_DEFAULT_LOG: class android.app.ISysMonitorFwFactory$8|IRecoverActions|setCurActivity|SYS_DEFAULT_FUN_CONTENT
+12-10 20:52:35.019  6739  6739 I ViewRootImplExt: setScaleInfo, ViewRootImpl[com.suzume.portal.dec1212/com.unity3d.player.UnityPlayerActivity] scaleChanged=false, byServer=false, isHwui=false
+12-10 20:52:35.080  6739  6739 I ViewRootImplExt: setScaleInfo, ViewRootImpl[com.suzume.portal.dec1212/com.unity3d.player.UnityPlayerActivity] scaleChanged=false, byServer=false, isHwui=false
+12-10 20:52:35.092  6739  6739 I ViewRootImplExt: setScaleInfo, ViewRootImpl[com.suzume.portal.dec1212/com.unity3d.player.UnityPlayerActivity] scaleChanged=false, byServer=false, isHwui=false
+12-10 20:52:35.762  6739  6739 I ViewRootImplExt: setScaleInfo, ViewRootImpl[com.suzume.portal.dec1212/com.unity3d.player.UnityPlayerActivity] scaleChanged=false, byServer=false, isHwui=false
+12-10 20:52:35.969  6739  6739 I ViewRootImplExt: setScaleInfo, ViewRootImpl[com.suzume.portal.dec1212/com.unity3d.player.UnityPlayerActivity] scaleChanged=false, byServer=false, isHwui=false
+12-10 20:52:40.595  6739  6739 I ViewRootImplExt: setScaleInfo, ViewRootImpl[com.suzume.portal.dec1212/com.unity3d.player.UnityPlayerActivity] scaleChanged=false, byServer=false, isHwui=false
+--------- beginning of main
+12-10 20:53:31.256  6739  7677 I Unity   : [DoorBLE] RX 438|OK|706
+12-10 20:53:31.256  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:31.256  6739  7677 I Unity   : 
+12-10 20:53:31.284  6739  7677 I Unity   : [DoorBLE] TX 439|1|Q
+12-10 20:53:31.284  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:31.284  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:31.284  6739  7677 I Unity   : 
+12-10 20:53:31.381  6739  7677 I Unity   : [DoorBLE] RX 439|OK|706
+12-10 20:53:31.381  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:31.381  6739  7677 I Unity   : 
+12-10 20:53:31.395  6739  7677 I Unity   : [DoorBLE] TX 440|1|Q
+12-10 20:53:31.395  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:31.395  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:31.395  6739  7677 I Unity   : 
+12-10 20:53:31.436  6739  7677 I Unity   : [DoorBLE] RX 440|OK|706
+12-10 20:53:31.436  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:31.436  6739  7677 I Unity   : 
+12-10 20:53:31.453  6739  7762 I PxrMetric: FPS=72/72,MTP=26.11ms,AppSW=off,FrmEarly=0,FrmLate=0,FrmCpu=1.10ms,FrmGpu=4.13ms,FrmTime=5.26ms,ATWGPU=3.05ms,VsyncDelay=1,GPU=47%/350Mhz,GPUTemp=46.0C,LayerCnt=2,Pkg=com.suzume.portal.dec1212,FrmId=3912
+12-10 20:53:31.506  6739  7677 I Unity   : [DoorBLE] TX 441|1|Q
+12-10 20:53:31.506  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:31.506  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:31.506  6739  7677 I Unity   : 
+12-10 20:53:31.561  6739  7677 I Unity   : [DoorBLE] RX 441|OK|706
+12-10 20:53:31.561  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:31.561  6739  7677 I Unity   : 
+12-10 20:53:31.617  6739  7677 I Unity   : [DoorBLE] TX 442|1|Q
+12-10 20:53:31.617  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:31.617  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:31.617  6739  7677 I Unity   : 
+12-10 20:53:31.686  6739  7677 I Unity   : [DoorBLE] RX 442|OK|706
+12-10 20:53:31.686  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:31.686  6739  7677 I Unity   : 
+12-10 20:53:31.727  6739  7740 W APxrRuntime: PXRSDK_PM ENGINE FPS: 72, 192262691069
+12-10 20:53:31.729  6739  7677 I Unity   : [DoorBLE] TX 443|1|Q
+12-10 20:53:31.729  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:31.729  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:31.729  6739  7677 I Unity   : 
+12-10 20:53:31.798  6739  7677 I Unity   : [DoorBLE] RX 443|OK|706
+12-10 20:53:31.798  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:31.798  6739  7677 I Unity   : 
+12-10 20:53:31.840  6739  7677 I Unity   : [DoorBLE] TX 444|1|Q
+12-10 20:53:31.840  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:31.840  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:31.840  6739  7677 I Unity   : 
+12-10 20:53:31.923  6739  7677 I Unity   : [DoorBLE] RX 444|OK|706
+12-10 20:53:31.923  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:31.923  6739  7677 I Unity   : 
+12-10 20:53:31.951  6739  7677 I Unity   : [DoorBLE] TX 445|1|Q
+12-10 20:53:31.951  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:31.951  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:31.951  6739  7677 I Unity   : 
+12-10 20:53:32.034  6739  7677 I Unity   : [DoorBLE] RX 445|OK|706
+12-10 20:53:32.034  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:32.034  6739  7677 I Unity   : 
+12-10 20:53:32.062  6739  7677 I Unity   : [DoorBLE] TX 446|1|Q
+12-10 20:53:32.062  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:32.062  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:32.062  6739  7677 I Unity   : 
+12-10 20:53:32.159  6739  7677 I Unity   : [DoorBLE] RX 446|OK|706
+12-10 20:53:32.159  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:32.159  6739  7677 I Unity   : 
+12-10 20:53:32.173  6739  7677 I Unity   : [DoorBLE] TX 447|1|Q
+12-10 20:53:32.173  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:32.173  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:32.173  6739  7677 I Unity   : 
+12-10 20:53:32.215  6739  7677 I Unity   : [DoorBLE] RX 447|OK|706
+12-10 20:53:32.215  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:32.215  6739  7677 I Unity   : 
+12-10 20:53:32.285  6739  7677 I Unity   : [DoorBLE] TX 448|1|Q
+12-10 20:53:32.285  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:32.285  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:32.285  6739  7677 I Unity   : 
+12-10 20:53:32.339  6739  7677 I Unity   : [DoorBLE] RX 448|OK|706
+12-10 20:53:32.339  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:32.339  6739  7677 I Unity   : 
+12-10 20:53:32.395  6739  7677 I Unity   : [DoorBLE] TX 449|1|Q
+12-10 20:53:32.395  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:32.395  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:32.395  6739  7677 I Unity   : 
+12-10 20:53:32.465  6739  7677 I Unity   : [DoorBLE] RX 449|OK|706
+12-10 20:53:32.465  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:32.465  6739  7677 I Unity   : 
+12-10 20:53:32.467  6739  7762 I PxrMetric: FPS=72/72,MTP=25.82ms,AppSW=off,FrmEarly=0,FrmLate=0,FrmCpu=1.13ms,FrmGpu=4.14ms,FrmTime=5.30ms,ATWGPU=3.04ms,VsyncDelay=1,GPU=46%/350Mhz,GPUTemp=46.0C,LayerCnt=2,Pkg=com.suzume.portal.dec1212,FrmId=3985
+12-10 20:53:32.493  6739  7677 I Unity   : [WorldTracking] time=56.73 origin=Floor state=15 positionBindings=1 rotationBindings=1 raw=(0.02612, 0.86198, -0.11062) cameraLocal=(0.02612, 0.86198, -0.11062) positionErrorMm=0.000 rotationErrorDeg=0.000 cameraWorld=(-0.02612, 0.86198, 2.51062) cameraRotation=(0.87201, -0.08530, 0.11649, 0.46771) stereo=True eyeSeparationMm=71.83 eyeCenterErrorMm=0.00 panelWorld=(0.13244, -0.18405, 1.83666) panelHeadChild=False dragging=False portalWorld=(0.00000, 0.00000, 0.00000) portalHeadChild=False doorState=ready follow=False modelStepMm=0.000 anchorDifferenceMm=0.000 anchorDifferenceDeg=0.000 frameMeanMs=13.89 frameMaxMs=14.91 beforeRenderInputs=145 renderSamples=145 renderPoseErrorMm=0.000
+12-10 20:53:32.493  6739  7677 I Unity   : PortalWorldTracking:LateUpdate()
+12-10 20:53:32.493  6739  7677 I Unity   : 
+12-10 20:53:32.506  6739  7677 I Unity   : [DoorBLE] TX 450|1|Q
+12-10 20:53:32.506  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:32.506  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:32.506  6739  7677 I Unity   : 
+12-10 20:53:32.575  6739  7677 I Unity   : [DoorBLE] RX 450|OK|706
+12-10 20:53:32.575  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:32.575  6739  7677 I Unity   : 
+12-10 20:53:32.617  6739  7677 I Unity   : [DoorBLE] TX 451|1|Q
+12-10 20:53:32.617  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:32.617  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:32.617  6739  7677 I Unity   : 
+12-10 20:53:32.700  6739  7677 I Unity   : [DoorBLE] RX 451|OK|706
+12-10 20:53:32.700  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:32.700  6739  7677 I Unity   : 
+12-10 20:53:32.728  6739  7677 I Unity   : [DoorBLE] TX 452|1|Q
+12-10 20:53:32.728  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:32.728  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:32.728  6739  7677 I Unity   : 
+12-10 20:53:32.741  6739  7740 W APxrRuntime: PXRSDK_PM ENGINE FPS: 72, 193276402579
+12-10 20:53:32.754  6739  7677 E SensorClient: Client_edition: 20260707A
+12-10 20:53:32.754  6739  7677 E SensorClient: Controller_Client_info ,pret:197.382225,imut:197.352400,P:0.549644,0.324269,-0.276764,Q:0.994600,0.046473,0.076763,-0.052146,type:0,no_predict:0
+12-10 20:53:32.825  6739  7677 I Unity   : [DoorBLE] RX 452|OK|706
+12-10 20:53:32.825  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:32.825  6739  7677 I Unity   : 
+12-10 20:53:32.840  6739  7677 I Unity   : [DoorBLE] TX 453|1|Q
+12-10 20:53:32.840  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:32.840  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:32.840  6739  7677 I Unity   : 
+12-10 20:53:32.937  6739  7677 I Unity   : [DoorBLE] RX 453|OK|706
+12-10 20:53:32.937  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:32.937  6739  7677 I Unity   : 
+12-10 20:53:32.950  6739  7677 I Unity   : [DoorBLE] TX 454|1|Q
+12-10 20:53:32.950  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:32.950  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:32.950  6739  7677 I Unity   : 
+12-10 20:53:33.006  6739  7677 I Unity   : [DoorBLE] RX 454|OK|706
+12-10 20:53:33.006  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:33.006  6739  7677 I Unity   : 
+12-10 20:53:33.062  6739  7677 I Unity   : [DoorBLE] TX 455|1|Q
+12-10 20:53:33.062  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:33.062  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:33.062  6739  7677 I Unity   : 
+12-10 20:53:33.117  6739  7677 I Unity   : [DoorBLE] RX 455|OK|706
+12-10 20:53:33.117  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:33.117  6739  7677 I Unity   : 
+12-10 20:53:33.173  6739  7677 I Unity   : [DoorBLE] TX 456|1|Q
+12-10 20:53:33.173  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:33.173  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:33.173  6739  7677 I Unity   : 
+12-10 20:53:33.242  6739  7677 I Unity   : [DoorBLE] RX 456|OK|706
+12-10 20:53:33.242  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:33.242  6739  7677 I Unity   : 
+12-10 20:53:33.284  6739  7677 I Unity   : [DoorBLE] TX 457|1|Q
+12-10 20:53:33.284  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:33.284  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:33.284  6739  7677 I Unity   : 
+12-10 20:53:33.353  6739  7677 I Unity   : [DoorBLE] RX 457|OK|706
+12-10 20:53:33.353  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:33.353  6739  7677 I Unity   : 
+12-10 20:53:33.395  6739  7677 I Unity   : [DoorBLE] TX 458|1|Q
+12-10 20:53:33.395  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:33.395  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:33.395  6739  7677 I Unity   : 
+12-10 20:53:33.478  6739  7677 I Unity   : [DoorBLE] RX 458|OK|706
+12-10 20:53:33.478  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:33.478  6739  7677 I Unity   : 
+12-10 20:53:33.481  6739  7762 I PxrMetric: FPS=72/72,MTP=26.02ms,AppSW=off,FrmEarly=0,FrmLate=0,FrmCpu=1.16ms,FrmGpu=4.13ms,FrmTime=5.31ms,ATWGPU=3.04ms,VsyncDelay=1,GPU=46%/350Mhz,GPUTemp=46.0C,LayerCnt=2,Pkg=com.suzume.portal.dec1212,FrmId=4058
+12-10 20:53:33.506  6739  7677 I Unity   : [DoorBLE] TX 459|1|Q
+12-10 20:53:33.506  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:33.506  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:33.506  6739  7677 I Unity   : 
+12-10 20:53:33.604  6739  7677 I Unity   : [DoorBLE] RX 459|OK|706
+12-10 20:53:33.604  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:33.604  6739  7677 I Unity   : 
+12-10 20:53:33.618  6739  7677 I Unity   : [DoorBLE] TX 460|1|Q
+12-10 20:53:33.618  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:33.618  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:33.618  6739  7677 I Unity   : 
+12-10 20:53:33.714  6739  7677 I Unity   : [DoorBLE] RX 460|OK|705
+12-10 20:53:33.714  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:33.714  6739  7677 I Unity   : 
+12-10 20:53:33.728  6739  7677 I Unity   : [DoorBLE] TX 461|1|Q
+12-10 20:53:33.728  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:33.728  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:33.728  6739  7677 I Unity   : 
+12-10 20:53:33.755  6739  7740 W APxrRuntime: PXRSDK_PM ENGINE FPS: 72, 194290267058
+12-10 20:53:33.784  6739  7677 I Unity   : [DoorBLE] RX 461|OK|706
+12-10 20:53:33.784  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:33.784  6739  7677 I Unity   : 
+12-10 20:53:33.840  6739  7677 I Unity   : [DoorBLE] TX 462|1|Q
+12-10 20:53:33.840  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:33.840  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:33.840  6739  7677 I Unity   : 
+12-10 20:53:33.895  6739  7677 I Unity   : [DoorBLE] RX 462|OK|706
+12-10 20:53:33.895  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:33.895  6739  7677 I Unity   : 
+12-10 20:53:33.950  6739  7677 I Unity   : [DoorBLE] TX 463|1|Q
+12-10 20:53:33.950  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:33.950  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:33.950  6739  7677 I Unity   : 
+12-10 20:53:34.020  6739  7677 I Unity   : [DoorBLE] RX 463|OK|706
+12-10 20:53:34.020  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:34.020  6739  7677 I Unity   : 
+12-10 20:53:34.061  6739  7677 I Unity   : [DoorBLE] TX 464|1|Q
+12-10 20:53:34.061  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:34.061  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:34.061  6739  7677 I Unity   : 
+12-10 20:53:34.145  6739  7677 I Unity   : [DoorBLE] RX 464|OK|706
+12-10 20:53:34.145  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:34.145  6739  7677 I Unity   : 
+12-10 20:53:34.173  6739  7677 I Unity   : [DoorBLE] TX 465|1|Q
+12-10 20:53:34.173  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:34.173  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:34.173  6739  7677 I Unity   : 
+12-10 20:53:34.256  6739  7677 I Unity   : [DoorBLE] RX 465|OK|706
+12-10 20:53:34.256  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:34.256  6739  7677 I Unity   : 
+12-10 20:53:34.284  6739  7677 I Unity   : [DoorBLE] TX 466|1|Q
+12-10 20:53:34.284  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:34.284  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:34.284  6739  7677 I Unity   : 
+12-10 20:53:34.381  6739  7677 I Unity   : [DoorBLE] RX 466|OK|705
+12-10 20:53:34.381  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:34.381  6739  7677 I Unity   : 
+12-10 20:53:34.394  6739  7677 I Unity   : [DoorBLE] TX 467|1|Q
+12-10 20:53:34.394  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:34.394  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:34.394  6739  7677 I Unity   : 
+12-10 20:53:34.436  6739  7677 I Unity   : [DoorBLE] RX 467|OK|706
+12-10 20:53:34.436  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:34.436  6739  7677 I Unity   : 
+12-10 20:53:34.491  6739  7677 E SensorClient: Client_edition: 20260707A
+12-10 20:53:34.491  6739  7677 E SensorClient: Controller_Client_info ,pret:199.132106,imut:199.089560,P:0.549240,0.324095,-0.276467,Q:0.994600,0.046473,0.076763,-0.052146,type:0,no_predict:0
+12-10 20:53:34.495  6739  7762 I PxrMetric: FPS=72/72,MTP=26.19ms,AppSW=off,FrmEarly=0,FrmLate=0,FrmCpu=1.10ms,FrmGpu=4.15ms,FrmTime=5.27ms,ATWGPU=3.05ms,VsyncDelay=1,GPU=46%/350Mhz,GPUTemp=46.0C,LayerCnt=2,Pkg=com.suzume.portal.dec1212,FrmId=4131
+12-10 20:53:34.506  6739  7677 I Unity   : [DoorBLE] TX 468|1|Q
+12-10 20:53:34.506  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:34.506  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:34.506  6739  7677 I Unity   : 
+12-10 20:53:34.507  6739  7677 I Unity   : [WorldTracking] time=58.75 origin=Floor state=15 positionBindings=1 rotationBindings=1 raw=(0.02569, 0.86147, -0.11063) cameraLocal=(0.02569, 0.86147, -0.11063) positionErrorMm=0.000 rotationErrorDeg=0.000 cameraWorld=(-0.02569, 0.86147, 2.51063) cameraRotation=(0.87204, -0.08520, 0.11649, 0.46766) stereo=True eyeSeparationMm=71.83 eyeCenterErrorMm=0.00 panelWorld=(0.13244, -0.18405, 1.83666) panelHeadChild=False dragging=False portalWorld=(0.00000, 0.00000, 0.00000) portalHeadChild=False doorState=ready follow=False modelStepMm=0.000 anchorDifferenceMm=0.000 anchorDifferenceDeg=0.000 frameMeanMs=13.88 frameMaxMs=14.55 beforeRenderInputs=145 renderSamples=145 renderPoseErrorMm=0.000
+12-10 20:53:34.507  6739  7677 I Unity   : PortalWorldTracking:LateUpdate()
+12-10 20:53:34.507  6739  7677 I Unity   : 
+12-10 20:53:34.561  6739  7677 I Unity   : [DoorBLE] RX 468|OK|706
+12-10 20:53:34.561  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:34.561  6739  7677 I Unity   : 
+12-10 20:53:34.618  6739  7677 I Unity   : [DoorBLE] TX 469|1|Q
+12-10 20:53:34.618  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:34.618  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:34.618  6739  7677 I Unity   : 
+12-10 20:53:34.686  6739  7677 I Unity   : [DoorBLE] RX 469|OK|706
+12-10 20:53:34.686  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:34.686  6739  7677 I Unity   : 
+12-10 20:53:34.728  6739  7677 I Unity   : [DoorBLE] TX 470|1|Q
+12-10 20:53:34.728  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:34.728  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:34.728  6739  7677 I Unity   : 
+12-10 20:53:34.768  6739  7740 W APxrRuntime: PXRSDK_PM ENGINE FPS: 72, 195304133359
+12-10 20:53:34.798  6739  7677 I Unity   : [DoorBLE] RX 470|OK|705
+12-10 20:53:34.798  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:34.798  6739  7677 I Unity   : 
+12-10 20:53:34.840  6739  7677 I Unity   : [DoorBLE] TX 471|1|Q
+12-10 20:53:34.840  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:34.840  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:34.840  6739  7677 I Unity   : 
+12-10 20:53:34.923  6739  7677 I Unity   : [DoorBLE] RX 471|OK|706
+12-10 20:53:34.923  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:34.923  6739  7677 I Unity   : 
+12-10 20:53:34.950  6739  7677 I Unity   : [DoorBLE] TX 472|1|Q
+12-10 20:53:34.950  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:34.950  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:34.950  6739  7677 I Unity   : 
+12-10 20:53:35.047  6739  7677 I Unity   : [DoorBLE] RX 472|OK|706
+12-10 20:53:35.047  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:35.047  6739  7677 I Unity   : 
+12-10 20:53:35.061  6739  7677 I Unity   : [DoorBLE] TX 473|1|Q
+12-10 20:53:35.061  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:35.061  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:35.061  6739  7677 I Unity   : 
+12-10 20:53:35.159  6739  7677 I Unity   : [DoorBLE] RX 473|OK|706
+12-10 20:53:35.159  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:35.159  6739  7677 I Unity   : 
+12-10 20:53:35.173  6739  7677 I Unity   : [DoorBLE] TX 474|1|Q
+12-10 20:53:35.173  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:35.173  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:35.173  6739  7677 I Unity   : 
+12-10 20:53:35.214  6739  7677 I Unity   : [DoorBLE] RX 474|OK|706
+12-10 20:53:35.214  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:35.214  6739  7677 I Unity   : 
+12-10 20:53:35.284  6739  7677 I Unity   : [DoorBLE] TX 475|1|Q
+12-10 20:53:35.284  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:35.284  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:35.284  6739  7677 I Unity   : 
+12-10 20:53:35.339  6739  7677 I Unity   : [DoorBLE] RX 475|OK|706
+12-10 20:53:35.339  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:35.339  6739  7677 I Unity   : 
+12-10 20:53:35.395  6739  7677 I Unity   : [DoorBLE] TX 476|1|Q
+12-10 20:53:35.395  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:35.395  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:35.395  6739  7677 I Unity   : 
+12-10 20:53:35.464  6739  7677 I Unity   : [DoorBLE] RX 476|OK|706
+12-10 20:53:35.464  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:35.464  6739  7677 I Unity   : 
+12-10 20:53:35.506  6739  7677 I Unity   : [DoorBLE] TX 477|1|Q
+12-10 20:53:35.506  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:35.506  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:35.506  6739  7677 I Unity   : 
+12-10 20:53:35.509  6739  7762 I PxrMetric: FPS=72/72,MTP=26.18ms,AppSW=off,FrmEarly=0,FrmLate=0,FrmCpu=1.09ms,FrmGpu=4.14ms,FrmTime=5.25ms,ATWGPU=3.04ms,VsyncDelay=1,GPU=46%/350Mhz,GPUTemp=45.6C,LayerCnt=2,Pkg=com.suzume.portal.dec1212,FrmId=4204
+12-10 20:53:35.575  6739  7677 I Unity   : [DoorBLE] RX 477|OK|706
+12-10 20:53:35.575  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:35.575  6739  7677 I Unity   : 
+12-10 20:53:35.617  6739  7677 I Unity   : [DoorBLE] TX 478|1|Q
+12-10 20:53:35.617  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:35.617  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:35.617  6739  7677 I Unity   : 
+12-10 20:53:35.700  6739  7677 I Unity   : [DoorBLE] RX 478|OK|706
+12-10 20:53:35.700  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:35.700  6739  7677 I Unity   : 
+12-10 20:53:35.728  6739  7677 I Unity   : [DoorBLE] TX 479|1|Q
+12-10 20:53:35.728  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:35.728  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:35.728  6739  7677 I Unity   : 
+12-10 20:53:35.782  6739  7740 W APxrRuntime: PXRSDK_PM ENGINE FPS: 72, 196317802995
+12-10 20:53:35.825  6739  7677 I Unity   : [DoorBLE] RX 479|OK|706
+12-10 20:53:35.825  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:35.825  6739  7677 I Unity   : 
+12-10 20:53:35.840  6739  7677 I Unity   : [DoorBLE] TX 480|1|Q
+12-10 20:53:35.840  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:35.840  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:35.840  6739  7677 I Unity   : 
+12-10 20:53:35.936  6739  7677 I Unity   : [DoorBLE] RX 480|OK|706
+12-10 20:53:35.936  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:35.936  6739  7677 I Unity   : 
+12-10 20:53:35.950  6739  7677 I Unity   : [DoorBLE] TX 481|1|Q
+12-10 20:53:35.950  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:35.950  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:35.950  6739  7677 I Unity   : 
+12-10 20:53:36.033  6739  7677 I Unity   : [DoorBLE] RX 481|OK|706
+12-10 20:53:36.033  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:36.033  6739  7677 I Unity   : 
+12-10 20:53:36.061  6739  7677 I Unity   : [DoorBLE] TX 482|1|Q
+12-10 20:53:36.061  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:36.061  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:36.061  6739  7677 I Unity   : 
+12-10 20:53:36.145  6739  7677 I Unity   : [DoorBLE] RX 482|OK|706
+12-10 20:53:36.145  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:36.145  6739  7677 I Unity   : 
+12-10 20:53:36.173  6739  7677 I Unity   : [DoorBLE] TX 483|1|Q
+12-10 20:53:36.173  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:36.173  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:36.173  6739  7677 I Unity   : 
+12-10 20:53:36.226  6739  7677 E SensorClient: Client_edition: 20260707A
+12-10 20:53:36.226  6739  7677 E SensorClient: Controller_Client_info ,pret:200.868098,imut:200.822749,P:0.549304,0.324133,-0.276430,Q:0.994600,0.046473,0.076763,-0.052146,type:0,no_predict:0
+12-10 20:53:36.269  6739  7677 I Unity   : [DoorBLE] RX 483|OK|706
+12-10 20:53:36.269  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:36.269  6739  7677 I Unity   : 
+12-10 20:53:36.284  6739  7677 I Unity   : [DoorBLE] TX 484|1|Q
+12-10 20:53:36.284  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:36.284  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:36.284  6739  7677 I Unity   : 
+12-10 20:53:36.325  6739  7677 I Unity   : [DoorBLE] RX 484|OK|706
+12-10 20:53:36.325  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:36.325  6739  7677 I Unity   : 
+12-10 20:53:36.396  6739  7677 I Unity   : [DoorBLE] TX 485|1|Q
+12-10 20:53:36.396  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:36.396  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:36.396  6739  7677 I Unity   : 
+12-10 20:53:36.450  6739  7677 I Unity   : [DoorBLE] RX 485|OK|706
+12-10 20:53:36.450  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:36.450  6739  7677 I Unity   : 
+12-10 20:53:36.506  6739  7677 I Unity   : [DoorBLE] TX 486|1|Q
+12-10 20:53:36.506  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:36.506  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:36.506  6739  7677 I Unity   : 
+12-10 20:53:36.520  6739  7677 I Unity   : [WorldTracking] time=60.76 origin=Floor state=15 positionBindings=1 rotationBindings=1 raw=(0.02573, 0.86156, -0.11062) cameraLocal=(0.02573, 0.86156, -0.11062) positionErrorMm=0.000 rotationErrorDeg=0.000 cameraWorld=(-0.02573, 0.86156, 2.51062) cameraRotation=(0.87200, -0.08510, 0.11657, 0.46774) stereo=True eyeSeparationMm=71.83 eyeCenterErrorMm=0.00 panelWorld=(0.13244, -0.18405, 1.83666) panelHeadChild=False dragging=False portalWorld=(0.00000, 0.00000, 0.00000) portalHeadChild=False doorState=ready follow=False modelStepMm=0.000 anchorDifferenceMm=0.000 anchorDifferenceDeg=0.000 frameMeanMs=13.89 frameMaxMs=15.02 beforeRenderInputs=145 renderSamples=145 renderPoseErrorMm=0.000
+12-10 20:53:36.520  6739  7677 I Unity   : PortalWorldTracking:LateUpdate()
+12-10 20:53:36.520  6739  7677 I Unity   : 
+12-10 20:53:36.522  6739  7762 I PxrMetric: FPS=72/72,MTP=26.10ms,AppSW=off,FrmEarly=0,FrmLate=0,FrmCpu=1.13ms,FrmGpu=4.13ms,FrmTime=5.28ms,ATWGPU=3.04ms,VsyncDelay=1,GPU=46%/350Mhz,GPUTemp=45.6C,LayerCnt=2,Pkg=com.suzume.portal.dec1212,FrmId=4277
+12-10 20:53:36.575  6739  7677 I Unity   : [DoorBLE] RX 486|OK|706
+12-10 20:53:36.575  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:36.575  6739  7677 I Unity   : 
+12-10 20:53:36.617  6739  7677 I Unity   : [DoorBLE] TX 487|1|Q
+12-10 20:53:36.617  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:36.617  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:36.617  6739  7677 I Unity   : 
+12-10 20:53:36.686  6739  7677 I Unity   : [DoorBLE] RX 487|OK|706
+12-10 20:53:36.686  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:36.686  6739  7677 I Unity   : 
+12-10 20:53:36.728  6739  7677 I Unity   : [DoorBLE] TX 488|1|Q
+12-10 20:53:36.728  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:36.728  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:36.728  6739  7677 I Unity   : 
+12-10 20:53:36.796  6739  7740 W APxrRuntime: PXRSDK_PM ENGINE FPS: 72, 197331846484
+12-10 20:53:36.811  6739  7677 I Unity   : [DoorBLE] RX 488|OK|706
+12-10 20:53:36.811  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:36.811  6739  7677 I Unity   : 
+12-10 20:53:36.840  6739  7677 I Unity   : [DoorBLE] TX 489|1|Q
+12-10 20:53:36.840  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:36.840  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:36.840  6739  7677 I Unity   : 
+12-10 20:53:36.936  6739  7677 I Unity   : [DoorBLE] RX 489|OK|706
+12-10 20:53:36.936  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:36.936  6739  7677 I Unity   : 
+12-10 20:53:36.950  6739  7677 I Unity   : [DoorBLE] TX 490|1|Q
+12-10 20:53:36.950  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:36.950  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:36.950  6739  7677 I Unity   : 
+12-10 20:53:37.047  6739  7677 I Unity   : [DoorBLE] RX 490|OK|706
+12-10 20:53:37.047  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:37.047  6739  7677 I Unity   : 
+12-10 20:53:37.061  6739  7677 I Unity   : [DoorBLE] TX 491|1|Q
+12-10 20:53:37.061  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:37.061  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:37.061  6739  7677 I Unity   : 
+12-10 20:53:37.117  6739  7677 I Unity   : [DoorBLE] RX 491|OK|706
+12-10 20:53:37.117  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:37.117  6739  7677 I Unity   : 
+12-10 20:53:37.172  6739  7677 I Unity   : [DoorBLE] TX 492|1|Q
+12-10 20:53:37.172  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:37.172  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:37.172  6739  7677 I Unity   : 
+12-10 20:53:37.228  6739  7677 I Unity   : [DoorBLE] RX 492|OK|706
+12-10 20:53:37.228  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:37.228  6739  7677 I Unity   : 
+12-10 20:53:37.283  6739  7677 I Unity   : [DoorBLE] TX 493|1|Q
+12-10 20:53:37.283  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:37.283  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:37.283  6739  7677 I Unity   : 
+12-10 20:53:37.353  6739  7677 I Unity   : [DoorBLE] RX 493|OK|706
+12-10 20:53:37.353  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:37.353  6739  7677 I Unity   : 
+12-10 20:53:37.394  6739  7677 I Unity   : [DoorBLE] TX 494|1|Q
+12-10 20:53:37.394  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:37.394  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:37.394  6739  7677 I Unity   : 
+12-10 20:53:37.464  6739  7677 I Unity   : [DoorBLE] RX 494|OK|706
+12-10 20:53:37.464  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:37.464  6739  7677 I Unity   : 
+12-10 20:53:37.506  6739  7677 I Unity   : [DoorBLE] TX 495|1|Q
+12-10 20:53:37.506  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:37.506  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:37.506  6739  7677 I Unity   : 
+12-10 20:53:37.536  6739  7762 I PxrMetric: FPS=72/72,MTP=26.22ms,AppSW=off,FrmEarly=0,FrmLate=0,FrmCpu=1.12ms,FrmGpu=4.15ms,FrmTime=5.29ms,ATWGPU=3.04ms,VsyncDelay=1,GPU=46%/350Mhz,GPUTemp=46.0C,LayerCnt=2,Pkg=com.suzume.portal.dec1212,FrmId=4350
+12-10 20:53:37.589  6739  7677 I Unity   : [DoorBLE] RX 495|OK|706
+12-10 20:53:37.589  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:37.589  6739  7677 I Unity   : 
+12-10 20:53:37.618  6739  7677 I Unity   : [DoorBLE] TX 496|1|Q
+12-10 20:53:37.618  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:37.618  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:37.618  6739  7677 I Unity   : 
+12-10 20:53:37.714  6739  7677 I Unity   : [DoorBLE] RX 496|OK|706
+12-10 20:53:37.714  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:37.714  6739  7677 I Unity   : 
+12-10 20:53:37.728  6739  7677 I Unity   : [DoorBLE] TX 497|1|Q
+12-10 20:53:37.728  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:37.728  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:37.728  6739  7677 I Unity   : 
+12-10 20:53:37.810  6739  7740 W APxrRuntime: PXRSDK_PM ENGINE FPS: 72, 198345466796
+12-10 20:53:37.826  6739  7677 I Unity   : [DoorBLE] RX 497|OK|706
+12-10 20:53:37.826  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:37.826  6739  7677 I Unity   : 
+12-10 20:53:37.840  6739  7677 I Unity   : [DoorBLE] TX 498|1|Q
+12-10 20:53:37.840  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:37.840  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:37.840  6739  7677 I Unity   : 
+12-10 20:53:37.894  6739  7677 I Unity   : [DoorBLE] RX 498|OK|706
+12-10 20:53:37.894  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:37.894  6739  7677 I Unity   : 
+12-10 20:53:37.950  6739  7677 I Unity   : [DoorBLE] TX 499|1|Q
+12-10 20:53:37.950  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:37.950  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:37.950  6739  7677 I Unity   : 
+12-10 20:53:37.963  6739  7677 E SensorClient: Client_edition: 20260707A
+12-10 20:53:37.963  6739  7677 E SensorClient: Controller_Client_info ,pret:202.604090,imut:202.526158,P:0.549409,0.324931,-0.276680,Q:0.994600,0.046473,0.076763,-0.052146,type:0,no_predict:0
+12-10 20:53:38.019  6739  7677 I Unity   : [DoorBLE] RX 499|OK|706
+12-10 20:53:38.019  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:38.019  6739  7677 I Unity   : 
+12-10 20:53:38.061  6739  7677 I Unity   : [DoorBLE] TX 500|1|Q
+12-10 20:53:38.061  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:38.061  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:38.061  6739  7677 I Unity   : 
+12-10 20:53:38.131  6739  7677 I Unity   : [DoorBLE] RX 500|OK|706
+12-10 20:53:38.131  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:38.131  6739  7677 I Unity   : 
+12-10 20:53:38.172  6739  7677 I Unity   : [DoorBLE] TX 501|1|Q
+12-10 20:53:38.172  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:38.172  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:38.172  6739  7677 I Unity   : 
+12-10 20:53:38.255  6739  7677 I Unity   : [DoorBLE] RX 501|OK|706
+12-10 20:53:38.255  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:38.255  6739  7677 I Unity   : 
+12-10 20:53:38.283  6739  7677 I Unity   : [DoorBLE] TX 502|1|Q
+12-10 20:53:38.283  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:38.283  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:38.283  6739  7677 I Unity   : 
+12-10 20:53:38.366  6739  7677 I Unity   : [DoorBLE] RX 502|OK|706
+12-10 20:53:38.366  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:38.366  6739  7677 I Unity   : 
+12-10 20:53:38.394  6739  7677 I Unity   : [DoorBLE] TX 503|1|Q
+12-10 20:53:38.394  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:38.394  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:38.394  6739  7677 I Unity   : 
+12-10 20:53:38.491  6739  7677 I Unity   : [DoorBLE] RX 503|OK|706
+12-10 20:53:38.491  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:38.491  6739  7677 I Unity   : 
+12-10 20:53:38.505  6739  7677 I Unity   : [DoorBLE] TX 504|1|Q
+12-10 20:53:38.505  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:38.505  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:38.505  6739  7677 I Unity   : 
+12-10 20:53:38.534  6739  7677 I Unity   : [WorldTracking] time=62.77 origin=Floor state=15 positionBindings=1 rotationBindings=1 raw=(0.02497, 0.86134, -0.11053) cameraLocal=(0.02497, 0.86134, -0.11053) positionErrorMm=0.000 rotationErrorDeg=0.000 cameraWorld=(-0.02497, 0.86134, 2.51053) cameraRotation=(0.87200, -0.08514, 0.11654, 0.46774) stereo=True eyeSeparationMm=71.83 eyeCenterErrorMm=0.00 panelWorld=(0.13244, -0.18405, 1.83666) panelHeadChild=False dragging=False portalWorld=(0.00000, 0.00000, 0.00000) portalHeadChild=False doorState=ready follow=False modelStepMm=0.000 anchorDifferenceMm=0.000 anchorDifferenceDeg=0.000 frameMeanMs=13.89 frameMaxMs=14.42 beforeRenderInputs=145 renderSamples=145 renderPoseErrorMm=0.000
+12-10 20:53:38.534  6739  7677 I Unity   : PortalWorldTracking:LateUpdate()
+12-10 20:53:38.534  6739  7677 I Unity   : 
+12-10 20:53:38.547  6739  7677 I Unity   : [DoorBLE] RX 504|OK|706
+12-10 20:53:38.547  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:38.547  6739  7677 I Unity   : 
+12-10 20:53:38.550  6739  7762 I PxrMetric: FPS=72/72,MTP=26.10ms,AppSW=off,FrmEarly=0,FrmLate=0,FrmCpu=1.08ms,FrmGpu=4.13ms,FrmTime=5.24ms,ATWGPU=3.05ms,VsyncDelay=1,GPU=46%/350Mhz,GPUTemp=45.6C,LayerCnt=2,Pkg=com.suzume.portal.dec1212,FrmId=4423
+12-10 20:53:38.617  6739  7677 I Unity   : [DoorBLE] TX 505|1|Q
+12-10 20:53:38.617  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:38.617  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:38.617  6739  7677 I Unity   : 
+12-10 20:53:38.672  6739  7677 I Unity   : [DoorBLE] RX 505|OK|706
+12-10 20:53:38.672  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:38.672  6739  7677 I Unity   : 
+12-10 20:53:38.728  6739  7677 I Unity   : [DoorBLE] TX 506|1|Q
+12-10 20:53:38.728  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:38.728  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:38.728  6739  7677 I Unity   : 
+12-10 20:53:38.797  6739  7677 I Unity   : [DoorBLE] RX 506|OK|706
+12-10 20:53:38.797  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:38.797  6739  7677 I Unity   : 
+12-10 20:53:38.824  6739  7740 W APxrRuntime: PXRSDK_PM ENGINE FPS: 72, 199359279087
+12-10 20:53:38.840  6739  7677 I Unity   : [DoorBLE] TX 507|1|Q
+12-10 20:53:38.840  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:38.840  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:38.840  6739  7677 I Unity   : 
+12-10 20:53:38.908  6739  7677 I Unity   : [DoorBLE] RX 507|OK|706
+12-10 20:53:38.908  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:38.908  6739  7677 I Unity   : 
+12-10 20:53:38.950  6739  7677 I Unity   : [DoorBLE] TX 508|1|Q
+12-10 20:53:38.950  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:38.950  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:38.950  6739  7677 I Unity   : 
+12-10 20:53:39.033  6739  7677 I Unity   : [DoorBLE] RX 508|OK|706
+12-10 20:53:39.033  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:39.033  6739  7677 I Unity   : 
+12-10 20:53:39.061  6739  7677 I Unity   : [DoorBLE] TX 509|1|Q
+12-10 20:53:39.061  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:39.061  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:39.061  6739  7677 I Unity   : 
+12-10 20:53:39.144  6739  7677 I Unity   : [DoorBLE] RX 509|OK|706
+12-10 20:53:39.144  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:39.144  6739  7677 I Unity   : 
+12-10 20:53:39.172  6739  7677 I Unity   : [DoorBLE] TX 510|1|Q
+12-10 20:53:39.172  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:39.172  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:39.172  6739  7677 I Unity   : 
+12-10 20:53:39.269  6739  7677 I Unity   : [DoorBLE] RX 510|OK|706
+12-10 20:53:39.269  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:39.269  6739  7677 I Unity   : 
+12-10 20:53:39.283  6739  7677 I Unity   : [DoorBLE] TX 511|1|Q
+12-10 20:53:39.283  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:39.283  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:39.283  6739  7677 I Unity   : 
+12-10 20:53:39.325  6739  7677 I Unity   : [DoorBLE] RX 511|OK|706
+12-10 20:53:39.325  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:39.325  6739  7677 I Unity   : 
+12-10 20:53:39.394  6739  7677 I Unity   : [DoorBLE] TX 512|1|Q
+12-10 20:53:39.394  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:39.394  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:39.394  6739  7677 I Unity   : 
+12-10 20:53:39.450  6739  7677 I Unity   : [DoorBLE] RX 512|OK|706
+12-10 20:53:39.450  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:39.450  6739  7677 I Unity   : 
+12-10 20:53:39.506  6739  7677 I Unity   : [DoorBLE] TX 513|1|Q
+12-10 20:53:39.506  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:39.506  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:39.506  6739  7677 I Unity   : 
+12-10 20:53:39.564  6739  7762 I PxrMetric: FPS=72/72,MTP=26.23ms,AppSW=off,FrmEarly=0,FrmLate=0,FrmCpu=1.08ms,FrmGpu=4.14ms,FrmTime=5.25ms,ATWGPU=3.05ms,VsyncDelay=1,GPU=46%/350Mhz,GPUTemp=46.0C,LayerCnt=2,Pkg=com.suzume.portal.dec1212,FrmId=4496
+12-10 20:53:39.574  6739  7677 I Unity   : [DoorBLE] RX 513|OK|706
+12-10 20:53:39.574  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:39.574  6739  7677 I Unity   : 
+12-10 20:53:39.617  6739  7677 I Unity   : [DoorBLE] TX 514|1|Q
+12-10 20:53:39.617  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:39.617  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:39.617  6739  7677 I Unity   : 
+12-10 20:53:39.686  6739  7677 I Unity   : [DoorBLE] RX 514|OK|706
+12-10 20:53:39.686  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:39.686  6739  7677 I Unity   : 
+12-10 20:53:39.699  6739  7677 E SensorClient: Client_edition: 20260707A
+12-10 20:53:39.699  6739  7677 E SensorClient: Controller_Client_info ,pret:204.340082,imut:202.526158,P:0.549409,0.324931,-0.276680,Q:0.994600,0.046473,0.076763,-0.052146,type:0,no_predict:0
+12-10 20:53:39.728  6739  7677 I Unity   : [DoorBLE] TX 515|1|Q
+12-10 20:53:39.728  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:39.728  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:39.728  6739  7677 I Unity   : 
+12-10 20:53:39.811  6739  7677 I Unity   : [DoorBLE] RX 515|OK|706
+12-10 20:53:39.811  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:39.811  6739  7677 I Unity   : 
+12-10 20:53:39.838  6739  7740 W APxrRuntime: PXRSDK_PM ENGINE FPS: 72, 200373468930
+12-10 20:53:39.839  6739  7677 I Unity   : [DoorBLE] TX 516|1|Q
+12-10 20:53:39.839  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:39.839  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:39.839  6739  7677 I Unity   : 
+12-10 20:53:39.936  6739  7677 I Unity   : [DoorBLE] RX 516|OK|706
+12-10 20:53:39.936  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:39.936  6739  7677 I Unity   : 
+12-10 20:53:39.950  6739  7677 I Unity   : [DoorBLE] TX 517|1|Q
+12-10 20:53:39.950  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:39.950  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:39.950  6739  7677 I Unity   : 
+12-10 20:53:40.047  6739  7677 I Unity   : [DoorBLE] RX 517|OK|706
+12-10 20:53:40.047  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:40.047  6739  7677 I Unity   : 
+12-10 20:53:40.061  6739  7677 I Unity   : [DoorBLE] TX 518|1|Q
+12-10 20:53:40.061  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:40.061  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:40.061  6739  7677 I Unity   : 
+12-10 20:53:40.117  6739  7677 I Unity   : [DoorBLE] RX 518|OK|706
+12-10 20:53:40.117  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:40.117  6739  7677 I Unity   : 
+12-10 20:53:40.172  6739  7677 I Unity   : [DoorBLE] TX 519|1|Q
+12-10 20:53:40.172  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:40.172  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:40.172  6739  7677 I Unity   : 
+12-10 20:53:40.241  6739  7677 I Unity   : [DoorBLE] RX 519|OK|706
+12-10 20:53:40.241  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:40.241  6739  7677 I Unity   : 
+12-10 20:53:40.284  6739  7677 I Unity   : [DoorBLE] TX 520|1|Q
+12-10 20:53:40.284  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:40.284  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:40.284  6739  7677 I Unity   : 
+12-10 20:53:40.325  6739  7677 I Unity   : [PortalPower] alive focused=True paused=False enterpriseRequest=True screenTimeout=-1; mode=Ready corners=0 firstRay=False
+12-10 20:53:40.325  6739  7677 I Unity   : PicoForegroundWakeLock:Update()
+12-10 20:53:40.325  6739  7677 I Unity   : 
+12-10 20:53:40.353  6739  7677 I Unity   : [DoorBLE] RX 520|OK|706
+12-10 20:53:40.353  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:40.353  6739  7677 I Unity   : 
+12-10 20:53:40.394  6739  7677 I Unity   : [DoorBLE] TX 521|1|Q
+12-10 20:53:40.394  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:40.394  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:40.394  6739  7677 I Unity   : 
+12-10 20:53:40.478  6739  7677 I Unity   : [DoorBLE] RX 521|OK|706
+12-10 20:53:40.478  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:40.478  6739  7677 I Unity   : 
+12-10 20:53:40.505  6739  7677 I Unity   : [DoorBLE] TX 522|1|Q
+12-10 20:53:40.505  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:40.505  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:40.505  6739  7677 I Unity   : 
+12-10 20:53:40.548  6739  7677 I Unity   : [WorldTracking] time=64.79 origin=Floor state=15 positionBindings=1 rotationBindings=1 raw=(0.02442, 0.86171, -0.11083) cameraLocal=(0.02442, 0.86171, -0.11083) positionErrorMm=0.000 rotationErrorDeg=0.000 cameraWorld=(-0.02442, 0.86171, 2.51083) cameraRotation=(0.87202, -0.08508, 0.11647, 0.46773) stereo=True eyeSeparationMm=71.83 eyeCenterErrorMm=0.00 panelWorld=(0.13244, -0.18405, 1.83666) panelHeadChild=False dragging=False portalWorld=(0.00000, 0.00000, 0.00000) portalHeadChild=False doorState=ready follow=False modelStepMm=0.000 anchorDifferenceMm=0.000 anchorDifferenceDeg=0.000 frameMeanMs=13.89 frameMaxMs=14.97 beforeRenderInputs=145 renderSamples=145 renderPoseErrorMm=0.000
+12-10 20:53:40.548  6739  7677 I Unity   : PortalWorldTracking:LateUpdate()
+12-10 20:53:40.548  6739  7677 I Unity   : 
+12-10 20:53:40.578  6739  7762 I PxrMetric: FPS=72/72,MTP=26.20ms,AppSW=off,FrmEarly=0,FrmLate=0,FrmCpu=1.07ms,FrmGpu=4.13ms,FrmTime=5.22ms,ATWGPU=3.05ms,VsyncDelay=1,GPU=47%/350Mhz,GPUTemp=45.6C,LayerCnt=2,Pkg=com.suzume.portal.dec1212,FrmId=4569
+12-10 20:53:40.589  6739  7677 I Unity   : [DoorBLE] RX 522|OK|706
+12-10 20:53:40.589  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:40.589  6739  7677 I Unity   : 
+12-10 20:53:40.617  6739  7677 I Unity   : [DoorBLE] TX 523|1|Q
+12-10 20:53:40.617  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:40.617  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:40.617  6739  7677 I Unity   : 
+12-10 20:53:40.714  6739  7677 I Unity   : [DoorBLE] RX 523|OK|706
+12-10 20:53:40.714  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:40.714  6739  7677 I Unity   : 
+12-10 20:53:40.728  6739  7677 I Unity   : [DoorBLE] TX 524|1|Q
+12-10 20:53:40.728  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:40.728  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:40.728  6739  7677 I Unity   : 
+12-10 20:53:40.769  6739  7677 I Unity   : [DoorBLE] RX 524|OK|706
+12-10 20:53:40.769  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:40.769  6739  7677 I Unity   : 
+12-10 20:53:40.840  6739  7677 I Unity   : [DoorBLE] TX 525|1|Q
+12-10 20:53:40.840  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:40.840  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:40.840  6739  7677 I Unity   : 
+12-10 20:53:40.851  6739  7740 W APxrRuntime: PXRSDK_PM ENGINE FPS: 72, 201387019138
+12-10 20:53:40.894  6739  7677 I Unity   : [DoorBLE] RX 525|OK|706
+12-10 20:53:40.894  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:40.894  6739  7677 I Unity   : 
+12-10 20:53:40.950  6739  7677 I Unity   : [DoorBLE] TX 526|1|Q
+12-10 20:53:40.950  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:40.950  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:40.950  6739  7677 I Unity   : 
+12-10 20:53:41.005  6739  7677 I Unity   : [DoorBLE] RX 526|OK|706
+12-10 20:53:41.005  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:41.005  6739  7677 I Unity   : 
+12-10 20:53:41.061  6739  7677 I Unity   : [DoorBLE] TX 527|1|Q
+12-10 20:53:41.061  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:41.061  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:41.061  6739  7677 I Unity   : 
+12-10 20:53:41.130  6739  7677 I Unity   : [DoorBLE] RX 527|OK|706
+12-10 20:53:41.130  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:41.130  6739  7677 I Unity   : 
+12-10 20:53:41.172  6739  7677 I Unity   : [DoorBLE] TX 528|1|Q
+12-10 20:53:41.172  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:41.172  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:41.172  6739  7677 I Unity   : 
+12-10 20:53:41.255  6739  7677 I Unity   : [DoorBLE] RX 528|OK|706
+12-10 20:53:41.255  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:41.255  6739  7677 I Unity   : 
+12-10 20:53:41.283  6739  7677 I Unity   : [DoorBLE] TX 529|1|Q
+12-10 20:53:41.283  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:41.283  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:41.283  6739  7677 I Unity   : 
+12-10 20:53:41.366  6739  7677 I Unity   : [DoorBLE] RX 529|OK|706
+12-10 20:53:41.366  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:41.366  6739  7677 I Unity   : 
+12-10 20:53:41.394  6739  7677 I Unity   : [DoorBLE] TX 530|1|Q
+12-10 20:53:41.394  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:41.394  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:41.394  6739  7677 I Unity   : 
+12-10 20:53:41.447  6739  7677 E SensorClient: Client_edition: 20260707A
+12-10 20:53:41.447  6739  7677 E SensorClient: Controller_Client_info ,pret:206.076073,imut:202.526158,P:0.549409,0.324931,-0.276680,Q:0.994600,0.046473,0.076763,-0.052146,type:0,no_predict:0
+12-10 20:53:41.491  6739  7677 I Unity   : [DoorBLE] RX 530|OK|705
+12-10 20:53:41.491  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:41.491  6739  7677 I Unity   : 
+12-10 20:53:41.505  6739  7677 I Unity   : [DoorBLE] TX 531|1|Q
+12-10 20:53:41.505  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:41.505  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:41.505  6739  7677 I Unity   : 
+12-10 20:53:41.547  6739  7677 I Unity   : [DoorBLE] RX 531|OK|706
+12-10 20:53:41.547  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:41.547  6739  7677 I Unity   : 
+12-10 20:53:41.592  6739  7762 I PxrMetric: FPS=72/72,MTP=25.94ms,AppSW=off,FrmEarly=0,FrmLate=0,FrmCpu=1.12ms,FrmGpu=4.13ms,FrmTime=5.28ms,ATWGPU=3.05ms,VsyncDelay=1,GPU=47%/350Mhz,GPUTemp=45.6C,LayerCnt=2,Pkg=com.suzume.portal.dec1212,FrmId=4642
+12-10 20:53:41.617  6739  7677 I Unity   : [DoorBLE] TX 532|1|Q
+12-10 20:53:41.617  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:41.617  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:41.617  6739  7677 I Unity   : 
+12-10 20:53:41.672  6739  7677 I Unity   : [DoorBLE] RX 532|OK|706
+12-10 20:53:41.672  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:41.672  6739  7677 I Unity   : 
+12-10 20:53:41.730  6739  7677 I Unity   : [DoorBLE] TX 533|1|Q
+12-10 20:53:41.730  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:41.730  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:41.730  6739  7677 I Unity   : 
+12-10 20:53:41.797  6739  7677 I Unity   : [DoorBLE] RX 533|OK|706
+12-10 20:53:41.797  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:41.797  6739  7677 I Unity   : 
+12-10 20:53:41.841  6739  7677 I Unity   : [DoorBLE] TX 534|1|Q
+12-10 20:53:41.841  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:41.841  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:41.841  6739  7677 I Unity   : 
+12-10 20:53:41.866  6739  7740 W APxrRuntime: PXRSDK_PM ENGINE FPS: 72, 202401453513
+12-10 20:53:41.907  6739  7677 I Unity   : [DoorBLE] RX 534|OK|706
+12-10 20:53:41.907  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:41.907  6739  7677 I Unity   : 
+12-10 20:53:41.950  6739  7677 I Unity   : [DoorBLE] TX 535|1|Q
+12-10 20:53:41.950  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:41.950  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:41.950  6739  7677 I Unity   : 
+12-10 20:53:42.033  6739  7677 I Unity   : [DoorBLE] RX 535|OK|706
+12-10 20:53:42.033  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:42.033  6739  7677 I Unity   : 
+12-10 20:53:42.061  6739  7677 I Unity   : [DoorBLE] TX 536|1|Q
+12-10 20:53:42.061  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:42.061  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:42.061  6739  7677 I Unity   : 
+12-10 20:53:42.158  6739  7677 I Unity   : [DoorBLE] RX 536|OK|706
+12-10 20:53:42.158  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:42.158  6739  7677 I Unity   : 
+12-10 20:53:42.174  6739  7677 I Unity   : [DoorBLE] TX 537|1|Q
+12-10 20:53:42.174  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:42.174  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:42.174  6739  7677 I Unity   : 
+12-10 20:53:42.269  6739  7677 I Unity   : [DoorBLE] RX 537|OK|706
+12-10 20:53:42.269  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:42.269  6739  7677 I Unity   : 
+12-10 20:53:42.278  6739  7677 I Unity   : [DoorBLE] TX 538|1|Q
+12-10 20:53:42.278  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:42.278  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:42.278  6739  7677 I Unity   : 
+12-10 20:53:42.324  6739  7677 I Unity   : [DoorBLE] RX 538|OK|706
+12-10 20:53:42.324  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:42.324  6739  7677 I Unity   : 
+12-10 20:53:42.380  6739  7677 I Unity   : [DoorBLE] TX 539|1|Q
+12-10 20:53:42.380  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:42.380  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:42.380  6739  7677 I Unity   : 
+12-10 20:53:42.423  6739  7592 I .portal.dec1212: Thread[5,tid=7592,WaitingInMainSignalCatcherLoop,Thread*=0xb400007a3841c000,peer=0x139001e8,"Signal Catcher"]: reacting to signal 3
+12-10 20:53:42.423  6739  7592 I .portal.dec1212: 
+12-10 20:53:42.530  6739  7677 I Unity   : [DoorBLE] RX 539|OK|706
+12-10 20:53:42.530  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:42.530  6739  7677 I Unity   : 
+12-10 20:53:42.530  6739  7677 I Unity   : [DoorBLE] TX 540|1|Q
+12-10 20:53:42.530  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:42.530  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:42.530  6739  7677 I Unity   : 
+12-10 20:53:42.561  6739  7677 I Unity   : [WorldTracking] time=66.80 origin=Floor state=15 positionBindings=1 rotationBindings=1 raw=(0.02462, 0.86132, -0.11046) cameraLocal=(0.02462, 0.86132, -0.11046) positionErrorMm=0.000 rotationErrorDeg=0.000 cameraWorld=(-0.02462, 0.86132, 2.51046) cameraRotation=(0.87208, -0.08512, 0.11646, 0.46761) stereo=True eyeSeparationMm=71.83 eyeCenterErrorMm=0.00 panelWorld=(0.13244, -0.18405, 1.83666) panelHeadChild=False dragging=False portalWorld=(0.00000, 0.00000, 0.00000) portalHeadChild=False doorState=ready follow=False modelStepMm=0.000 anchorDifferenceMm=0.000 anchorDifferenceDeg=0.000 frameMeanMs=14.49 frameMaxMs=107.57 beforeRenderInputs=139 renderSamples=139 renderPoseErrorMm=0.000
+12-10 20:53:42.561  6739  7677 I Unity   : PortalWorldTracking:LateUpdate()
+12-10 20:53:42.561  6739  7677 I Unity   : 
+12-10 20:53:42.602  6739  7677 I Unity   : [DoorBLE] RX 540|OK|706
+12-10 20:53:42.602  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:42.602  6739  7677 I Unity   : 
+12-10 20:53:42.605  6739  7762 I PxrMetric: FPS=72/72,MTP=26.46ms,AppSW=off,FrmEarly=0,FrmLate=0,FrmCpu=1.14ms,FrmGpu=4.23ms,FrmTime=5.39ms,ATWGPU=3.04ms,VsyncDelay=1,GPU=46%/350Mhz,GPUTemp=49.4C,LayerCnt=2,Pkg=com.suzume.portal.dec1212,FrmId=4709
+12-10 20:53:42.630  6739  7677 I Unity   : [DoorBLE] TX 541|1|Q
+12-10 20:53:42.630  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:42.630  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:42.630  6739  7677 I Unity   : 
+12-10 20:53:42.704  6739  7592 I AnrLogger: [FEAT_ANRMONITOR][20] dump, realtime: 1796907222703, systemtime: 203239
+12-10 20:53:42.705  6739  7592 I .portal.dec1212: Wrote stack traces to tombstoned
+12-10 20:53:42.783  6739  7677 I Unity   : [DoorBLE] RX 541|OK|706
+12-10 20:53:42.783  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:42.783  6739  7677 I Unity   : 
+12-10 20:53:42.783  6739  7677 I Unity   : [DoorBLE] TX 542|1|Q
+12-10 20:53:42.783  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:42.783  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:42.783  6739  7677 I Unity   : 
+12-10 20:53:42.839  6739  7677 I Unity   : [DoorBLE] RX 542|OK|706
+12-10 20:53:42.839  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:42.839  6739  7677 I Unity   : 
+12-10 20:53:42.879  6739  7740 W APxrRuntime: PXRSDK_PM ENGINE FPS: 67, 203414731117
+12-10 20:53:42.894  6739  7677 I Unity   : [DoorBLE] TX 543|1|Q
+12-10 20:53:42.894  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:42.894  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:42.894  6739  7677 I Unity   : 
+12-10 20:53:42.963  6739  7677 I Unity   : [DoorBLE] RX 543|OK|706
+12-10 20:53:42.963  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:42.963  6739  7677 I Unity   : 
+12-10 20:53:43.005  6739  7677 I Unity   : [DoorBLE] TX 544|1|Q
+12-10 20:53:43.005  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:43.005  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:43.005  6739  7677 I Unity   : 
+12-10 20:53:43.074  6739  7677 I Unity   : [DoorBLE] RX 544|OK|706
+12-10 20:53:43.074  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:43.074  6739  7677 I Unity   : 
+12-10 20:53:43.116  6739  7677 I Unity   : [DoorBLE] TX 545|1|Q
+12-10 20:53:43.116  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:43.116  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:43.116  6739  7677 I Unity   : 
+12-10 20:53:43.200  6739  7677 I Unity   : [DoorBLE] RX 545|OK|706
+12-10 20:53:43.200  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:43.200  6739  7677 I Unity   : 
+12-10 20:53:43.227  6739  7677 I Unity   : [DoorBLE] TX 546|1|Q
+12-10 20:53:43.227  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:43.227  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:43.227  6739  7677 I Unity   : 
+12-10 20:53:43.267  6739  7677 E SensorClient: Client_edition: 20260707A
+12-10 20:53:43.267  6739  7677 E SensorClient: Controller_Client_info ,pret:207.895392,imut:202.526158,P:0.549409,0.324931,-0.276680,Q:0.994600,0.046473,0.076763,-0.052146,type:0,no_predict:0
+12-10 20:53:43.324  6739  7677 I Unity   : [DoorBLE] RX 546|OK|706
+12-10 20:53:43.324  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:43.324  6739  7677 I Unity   : 
+12-10 20:53:43.339  6739  7677 I Unity   : [DoorBLE] TX 547|1|Q
+12-10 20:53:43.339  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:43.339  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:43.339  6739  7677 I Unity   : 
+12-10 20:53:43.435  6739  7677 I Unity   : [DoorBLE] RX 547|OK|706
+12-10 20:53:43.435  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:43.435  6739  7677 I Unity   : 
+12-10 20:53:43.449  6739  7677 I Unity   : [DoorBLE] TX 548|1|Q
+12-10 20:53:43.449  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:43.449  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:43.449  6739  7677 I Unity   : 
+12-10 20:53:43.505  6739  7677 I Unity   : [DoorBLE] RX 548|OK|706
+12-10 20:53:43.505  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:43.505  6739  7677 I Unity   : 
+12-10 20:53:43.560  6739  7677 I Unity   : [DoorBLE] TX 549|1|Q
+12-10 20:53:43.560  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:43.560  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:43.560  6739  7677 I Unity   : 
+12-10 20:53:43.605  6739  7762 I PxrMetric: FPS=66/72,MTP=26.24ms,AppSW=off,FrmEarly=0,FrmLate=7,FrmCpu=0.93ms,FrmGpu=4.12ms,FrmTime=5.08ms,ATWGPU=3.04ms,VsyncDelay=1,GPU=46%/350Mhz,GPUTemp=47.7C,LayerCnt=2,Pkg=com.suzume.portal.dec1212,FrmId=4781
+12-10 20:53:43.616  6739  7677 I Unity   : [DoorBLE] RX 549|OK|706
+12-10 20:53:43.616  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:43.616  6739  7677 I Unity   : 
+12-10 20:53:43.672  6739  7677 I Unity   : [DoorBLE] TX 550|1|Q
+12-10 20:53:43.672  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:43.672  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:43.672  6739  7677 I Unity   : 
+12-10 20:53:43.741  6739  7677 I Unity   : [DoorBLE] RX 550|OK|705
+12-10 20:53:43.741  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:43.741  6739  7677 I Unity   : 
+12-10 20:53:43.783  6739  7677 I Unity   : [DoorBLE] TX 551|1|Q
+12-10 20:53:43.783  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:43.783  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:43.783  6739  7677 I Unity   : 
+12-10 20:53:43.866  6739  7677 I Unity   : [DoorBLE] RX 551|OK|706
+12-10 20:53:43.866  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:43.866  6739  7677 I Unity   : 
+12-10 20:53:43.893  6739  7740 W APxrRuntime: PXRSDK_PM ENGINE FPS: 72, 204428436689
+12-10 20:53:43.894  6739  7677 I Unity   : [DoorBLE] TX 552|1|Q
+12-10 20:53:43.894  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:43.894  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:43.894  6739  7677 I Unity   : 
+12-10 20:53:43.977  6739  7677 I Unity   : [DoorBLE] RX 552|OK|706
+12-10 20:53:43.977  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:43.977  6739  7677 I Unity   : 
+12-10 20:53:44.005  6739  7677 I Unity   : [DoorBLE] TX 553|1|Q
+12-10 20:53:44.005  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:44.005  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:44.005  6739  7677 I Unity   : 
+12-10 20:53:44.102  6739  7677 I Unity   : [DoorBLE] RX 553|OK|706
+12-10 20:53:44.102  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:44.102  6739  7677 I Unity   : 
+12-10 20:53:44.116  6739  7677 I Unity   : [DoorBLE] TX 554|1|Q
+12-10 20:53:44.116  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:44.116  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:44.116  6739  7677 I Unity   : 
+12-10 20:53:44.158  6739  7677 I Unity   : [DoorBLE] RX 554|OK|706
+12-10 20:53:44.158  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:44.158  6739  7677 I Unity   : 
+12-10 20:53:44.228  6739  7677 I Unity   : [DoorBLE] TX 555|1|Q
+12-10 20:53:44.228  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:44.228  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:44.228  6739  7677 I Unity   : 
+12-10 20:53:44.283  6739  7677 I Unity   : [DoorBLE] RX 555|OK|706
+12-10 20:53:44.283  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:44.283  6739  7677 I Unity   : 
+12-10 20:53:44.340  6739  7677 I Unity   : [DoorBLE] TX 556|1|Q
+12-10 20:53:44.340  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:44.340  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:44.340  6739  7677 I Unity   : 
+12-10 20:53:44.394  6739  7677 I Unity   : [DoorBLE] RX 556|OK|706
+12-10 20:53:44.394  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:44.394  6739  7677 I Unity   : 
+12-10 20:53:44.450  6739  7677 I Unity   : [DoorBLE] TX 557|1|Q
+12-10 20:53:44.450  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:44.450  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:44.450  6739  7677 I Unity   : 
+12-10 20:53:44.519  6739  7677 I Unity   : [DoorBLE] RX 557|OK|706
+12-10 20:53:44.519  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:44.519  6739  7677 I Unity   : 
+12-10 20:53:44.561  6739  7677 I Unity   : [DoorBLE] TX 558|1|Q
+12-10 20:53:44.561  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:44.561  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:44.561  6739  7677 I Unity   : 
+12-10 20:53:44.562  6739  7677 I Unity   : [WorldTracking] time=68.80 origin=Floor state=15 positionBindings=1 rotationBindings=1 raw=(0.02421, 0.86110, -0.11008) cameraLocal=(0.02421, 0.86110, -0.11008) positionErrorMm=0.000 rotationErrorDeg=0.000 cameraWorld=(-0.02421, 0.86110, 2.51008) cameraRotation=(0.87208, -0.08517, 0.11638, 0.46763) stereo=True eyeSeparationMm=71.83 eyeCenterErrorMm=0.00 panelWorld=(0.13244, -0.18405, 1.83666) panelHeadChild=False dragging=False portalWorld=(0.00000, 0.00000, 0.00000) portalHeadChild=False doorState=ready follow=False modelStepMm=0.000 anchorDifferenceMm=0.000 anchorDifferenceDeg=0.000 frameMeanMs=13.89 frameMaxMs=14.72 beforeRenderInputs=144 renderSamples=144 renderPoseErrorMm=0.000
+12-10 20:53:44.562  6739  7677 I Unity   : PortalWorldTracking:LateUpdate()
+12-10 20:53:44.562  6739  7677 I Unity   : 
+12-10 20:53:44.605  6739  7762 I PxrMetric: FPS=72/72,MTP=26.11ms,AppSW=off,FrmEarly=0,FrmLate=0,FrmCpu=1.12ms,FrmGpu=4.14ms,FrmTime=5.28ms,ATWGPU=3.04ms,VsyncDelay=1,GPU=46%/350Mhz,GPUTemp=47.0C,LayerCnt=2,Pkg=com.suzume.portal.dec1212,FrmId=4853
+12-10 20:53:44.644  6739  7677 I Unity   : [DoorBLE] RX 558|OK|706
+12-10 20:53:44.644  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:44.644  6739  7677 I Unity   : 
+12-10 20:53:44.672  6739  7677 I Unity   : [DoorBLE] TX 559|1|Q
+12-10 20:53:44.672  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:44.672  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:44.672  6739  7677 I Unity   : 
+12-10 20:53:44.755  6739  7677 I Unity   : [DoorBLE] RX 559|OK|706
+12-10 20:53:44.755  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:44.755  6739  7677 I Unity   : 
+12-10 20:53:44.783  6739  7677 I Unity   : [DoorBLE] TX 560|1|Q
+12-10 20:53:44.783  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:44.783  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:44.783  6739  7677 I Unity   : 
+12-10 20:53:44.880  6739  7677 I Unity   : [DoorBLE] RX 560|OK|706
+12-10 20:53:44.880  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:44.880  6739  7677 I Unity   : 
+12-10 20:53:44.894  6739  7677 I Unity   : [DoorBLE] TX 561|1|Q
+12-10 20:53:44.894  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:44.894  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:44.894  6739  7677 I Unity   : 
+12-10 20:53:44.907  6739  7740 W APxrRuntime: PXRSDK_PM ENGINE FPS: 72, 205442297106
+12-10 20:53:44.935  6739  7677 I Unity   : [DoorBLE] RX 561|OK|706
+12-10 20:53:44.935  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:44.935  6739  7677 I Unity   : 
+12-10 20:53:45.003  6739  7677 E SensorClient: Client_edition: 20260707A
+12-10 20:53:45.003  6739  7677 E SensorClient: Controller_Client_info ,pret:209.631384,imut:202.526158,P:0.549409,0.324931,-0.276680,Q:0.994600,0.046473,0.076763,-0.052146,type:0,no_predict:0
+12-10 20:53:45.006  6739  7677 I Unity   : [DoorBLE] TX 562|1|Q
+12-10 20:53:45.006  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:45.006  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:45.006  6739  7677 I Unity   : 
+12-10 20:53:45.061  6739  7677 I Unity   : [DoorBLE] RX 562|OK|706
+12-10 20:53:45.061  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:45.061  6739  7677 I Unity   : 
+12-10 20:53:45.116  6739  7677 I Unity   : [DoorBLE] TX 563|1|Q
+12-10 20:53:45.116  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:45.116  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:45.116  6739  7677 I Unity   : 
+12-10 20:53:45.186  6739  7677 I Unity   : [DoorBLE] RX 563|OK|706
+12-10 20:53:45.186  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:45.186  6739  7677 I Unity   : 
+12-10 20:53:45.227  6739  7677 I Unity   : [DoorBLE] TX 564|1|Q
+12-10 20:53:45.227  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:45.227  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:45.227  6739  7677 I Unity   : 
+12-10 20:53:45.297  6739  7677 I Unity   : [DoorBLE] RX 564|OK|706
+12-10 20:53:45.297  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:45.297  6739  7677 I Unity   : 
+12-10 20:53:45.339  6739  7677 I Unity   : [DoorBLE] TX 565|1|Q
+12-10 20:53:45.339  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:45.339  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:45.339  6739  7677 I Unity   : 
+12-10 20:53:45.422  6739  7677 I Unity   : [DoorBLE] RX 565|OK|706
+12-10 20:53:45.422  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:45.422  6739  7677 I Unity   : 
+12-10 20:53:45.449  6739  7677 I Unity   : [DoorBLE] TX 566|1|Q
+12-10 20:53:45.449  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:45.449  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:45.449  6739  7677 I Unity   : 
+12-10 20:53:45.547  6739  7677 I Unity   : [DoorBLE] RX 566|OK|706
+12-10 20:53:45.547  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:45.547  6739  7677 I Unity   : 
+12-10 20:53:45.561  6739  7677 I Unity   : [DoorBLE] TX 567|1|Q
+12-10 20:53:45.561  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:45.561  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:45.561  6739  7677 I Unity   : 
+12-10 20:53:45.619  6739  7762 I PxrMetric: FPS=72/72,MTP=26.20ms,AppSW=off,FrmEarly=0,FrmLate=0,FrmCpu=1.12ms,FrmGpu=4.13ms,FrmTime=5.28ms,ATWGPU=3.04ms,VsyncDelay=1,GPU=46%/350Mhz,GPUTemp=46.0C,LayerCnt=2,Pkg=com.suzume.portal.dec1212,FrmId=4926
+12-10 20:53:45.658  6739  7677 I Unity   : [DoorBLE] RX 567|OK|706
+12-10 20:53:45.658  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:45.658  6739  7677 I Unity   : 
+12-10 20:53:45.672  6739  7677 I Unity   : [DoorBLE] TX 568|1|Q
+12-10 20:53:45.672  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:45.672  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:45.672  6739  7677 I Unity   : 
+12-10 20:53:45.783  6739  7677 I Unity   : [DoorBLE] RX 568|OK|706
+12-10 20:53:45.783  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:45.783  6739  7677 I Unity   : 
+12-10 20:53:45.783  6739  7677 I Unity   : [DoorBLE] TX 569|1|Q
+12-10 20:53:45.783  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:45.783  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:45.783  6739  7677 I Unity   : 
+12-10 20:53:45.838  6739  7677 I Unity   : [DoorBLE] RX 569|OK|706
+12-10 20:53:45.838  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:45.838  6739  7677 I Unity   : 
+12-10 20:53:45.894  6739  7677 I Unity   : [DoorBLE] TX 570|1|Q
+12-10 20:53:45.894  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:45.894  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:45.894  6739  7677 I Unity   : 
+12-10 20:53:45.920  6739  7740 W APxrRuntime: PXRSDK_PM ENGINE FPS: 72, 206456168459
+12-10 20:53:45.963  6739  7677 I Unity   : [DoorBLE] RX 570|OK|706
+12-10 20:53:45.963  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:45.963  6739  7677 I Unity   : 
+12-10 20:53:46.005  6739  7677 I Unity   : [DoorBLE] TX 571|1|Q
+12-10 20:53:46.005  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:46.005  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:46.005  6739  7677 I Unity   : 
+12-10 20:53:46.075  6739  7677 I Unity   : [DoorBLE] RX 571|OK|706
+12-10 20:53:46.075  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:46.075  6739  7677 I Unity   : 
+12-10 20:53:46.116  6739  7677 I Unity   : [DoorBLE] TX 572|1|Q
+12-10 20:53:46.116  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:46.116  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:46.116  6739  7677 I Unity   : 
+12-10 20:53:46.199  6739  7677 I Unity   : [DoorBLE] RX 572|OK|706
+12-10 20:53:46.199  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:46.199  6739  7677 I Unity   : 
+12-10 20:53:46.227  6739  7677 I Unity   : [DoorBLE] TX 573|1|Q
+12-10 20:53:46.227  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:46.227  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:46.227  6739  7677 I Unity   : 
+12-10 20:53:46.324  6739  7677 I Unity   : [DoorBLE] RX 573|OK|706
+12-10 20:53:46.324  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:46.324  6739  7677 I Unity   : 
+12-10 20:53:46.339  6739  7677 I Unity   : [DoorBLE] TX 574|1|Q
+12-10 20:53:46.339  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:46.339  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:46.339  6739  7677 I Unity   : 
+12-10 20:53:46.435  6739  7677 I Unity   : [DoorBLE] RX 574|OK|706
+12-10 20:53:46.435  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:46.435  6739  7677 I Unity   : 
+12-10 20:53:46.449  6739  7677 I Unity   : [DoorBLE] TX 575|1|Q
+12-10 20:53:46.449  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:46.449  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:46.449  6739  7677 I Unity   : 
+12-10 20:53:46.505  6739  7677 I Unity   : [DoorBLE] RX 575|OK|706
+12-10 20:53:46.505  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:46.505  6739  7677 I Unity   : 
+12-10 20:53:46.561  6739  7677 I Unity   : [DoorBLE] TX 576|1|Q
+12-10 20:53:46.561  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:46.561  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:46.561  6739  7677 I Unity   : 
+12-10 20:53:46.575  6739  7677 I Unity   : [WorldTracking] time=70.81 origin=Floor state=15 positionBindings=1 rotationBindings=1 raw=(0.02457, 0.86127, -0.11026) cameraLocal=(0.02457, 0.86127, -0.11026) positionErrorMm=0.000 rotationErrorDeg=0.000 cameraWorld=(-0.02457, 0.86127, 2.51026) cameraRotation=(0.87206, -0.08521, 0.11633, 0.46767) stereo=True eyeSeparationMm=71.83 eyeCenterErrorMm=0.00 panelWorld=(0.13244, -0.18405, 1.83666) panelHeadChild=False dragging=False portalWorld=(0.00000, 0.00000, 0.00000) portalHeadChild=False doorState=ready follow=False modelStepMm=0.000 anchorDifferenceMm=0.000 anchorDifferenceDeg=0.000 frameMeanMs=13.89 frameMaxMs=14.57 beforeRenderInputs=145 renderSamples=145 renderPoseErrorMm=0.000
+12-10 20:53:46.575  6739  7677 I Unity   : PortalWorldTracking:LateUpdate()
+12-10 20:53:46.575  6739  7677 I Unity   : 
+12-10 20:53:46.616  6739  7677 I Unity   : [DoorBLE] RX 576|OK|706
+12-10 20:53:46.616  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:46.616  6739  7677 I Unity   : 
+12-10 20:53:46.633  6739  7762 I PxrMetric: FPS=72/72,MTP=26.13ms,AppSW=off,FrmEarly=0,FrmLate=0,FrmCpu=1.09ms,FrmGpu=4.14ms,FrmTime=5.26ms,ATWGPU=3.05ms,VsyncDelay=1,GPU=47%/350Mhz,GPUTemp=46.0C,LayerCnt=2,Pkg=com.suzume.portal.dec1212,FrmId=4999
+12-10 20:53:46.672  6739  7677 I Unity   : [DoorBLE] TX 577|1|Q
+12-10 20:53:46.672  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:46.672  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:46.672  6739  7677 I Unity   : 
+12-10 20:53:46.739  6739  7677 E SensorClient: Client_edition: 20260707A
+12-10 20:53:46.739  6739  7677 E SensorClient: Controller_Client_info ,pret:211.367376,imut:202.526158,P:0.549409,0.324931,-0.276680,Q:0.994600,0.046473,0.076763,-0.052146,type:0,no_predict:0
+12-10 20:53:46.741  6739  7677 I Unity   : [DoorBLE] RX 577|OK|706
+12-10 20:53:46.741  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:46.741  6739  7677 I Unity   : 
+12-10 20:53:46.783  6739  7677 I Unity   : [DoorBLE] TX 578|1|Q
+12-10 20:53:46.783  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:46.783  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:46.783  6739  7677 I Unity   : 
+12-10 20:53:46.866  6739  7677 I Unity   : [DoorBLE] RX 578|OK|706
+12-10 20:53:46.866  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:46.866  6739  7677 I Unity   : 
+12-10 20:53:46.894  6739  7677 I Unity   : [DoorBLE] TX 579|1|Q
+12-10 20:53:46.894  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:46.894  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:46.894  6739  7677 I Unity   : 
+12-10 20:53:46.934  6739  7740 W APxrRuntime: PXRSDK_PM ENGINE FPS: 72, 207469828303
+12-10 20:53:46.977  6739  7677 I Unity   : [DoorBLE] RX 579|OK|706
+12-10 20:53:46.977  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:46.977  6739  7677 I Unity   : 
+12-10 20:53:47.005  6739  7677 I Unity   : [DoorBLE] TX 580|1|Q
+12-10 20:53:47.005  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:47.005  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:47.005  6739  7677 I Unity   : 
+12-10 20:53:47.102  6739  7677 I Unity   : [DoorBLE] RX 580|OK|706
+12-10 20:53:47.102  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:47.102  6739  7677 I Unity   : 
+12-10 20:53:47.116  6739  7677 I Unity   : [DoorBLE] TX 581|1|Q
+12-10 20:53:47.116  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:47.116  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:47.116  6739  7677 I Unity   : 
+12-10 20:53:47.158  6739  7677 I Unity   : [DoorBLE] RX 581|OK|706
+12-10 20:53:47.158  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:47.158  6739  7677 I Unity   : 
+12-10 20:53:47.227  6739  7677 I Unity   : [DoorBLE] TX 582|1|Q
+12-10 20:53:47.227  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:47.227  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:47.227  6739  7677 I Unity   : 
+12-10 20:53:47.283  6739  7677 I Unity   : [DoorBLE] RX 582|OK|706
+12-10 20:53:47.283  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:47.283  6739  7677 I Unity   : 
+12-10 20:53:47.339  6739  7677 I Unity   : [DoorBLE] TX 583|1|Q
+12-10 20:53:47.339  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:47.339  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:47.339  6739  7677 I Unity   : 
+12-10 20:53:47.394  6739  7677 I Unity   : [DoorBLE] RX 583|OK|706
+12-10 20:53:47.394  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:47.394  6739  7677 I Unity   : 
+12-10 20:53:47.450  6739  7677 I Unity   : [DoorBLE] TX 584|1|Q
+12-10 20:53:47.450  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:47.450  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:47.450  6739  7677 I Unity   : 
+12-10 20:53:47.519  6739  7677 I Unity   : [DoorBLE] RX 584|OK|706
+12-10 20:53:47.519  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:47.519  6739  7677 I Unity   : 
+12-10 20:53:47.561  6739  7677 I Unity   : [DoorBLE] TX 585|1|Q
+12-10 20:53:47.561  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:47.561  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:47.561  6739  7677 I Unity   : 
+12-10 20:53:47.644  6739  7677 I Unity   : [DoorBLE] RX 585|OK|706
+12-10 20:53:47.644  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:47.644  6739  7677 I Unity   : 
+12-10 20:53:47.647  6739  7762 I PxrMetric: FPS=72/72,MTP=26.14ms,AppSW=off,FrmEarly=0,FrmLate=0,FrmCpu=1.08ms,FrmGpu=4.15ms,FrmTime=5.25ms,ATWGPU=3.05ms,VsyncDelay=1,GPU=46%/350Mhz,GPUTemp=45.6C,LayerCnt=2,Pkg=com.suzume.portal.dec1212,FrmId=5072
+12-10 20:53:47.672  6739  7677 I Unity   : [DoorBLE] TX 586|1|Q
+12-10 20:53:47.672  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:47.672  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:47.672  6739  7677 I Unity   : 
+12-10 20:53:47.755  6739  7677 I Unity   : [DoorBLE] RX 586|OK|706
+12-10 20:53:47.755  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:47.755  6739  7677 I Unity   : 
+12-10 20:53:47.783  6739  7677 I Unity   : [DoorBLE] TX 587|1|Q
+12-10 20:53:47.783  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:47.783  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:47.783  6739  7677 I Unity   : 
+12-10 20:53:47.880  6739  7677 I Unity   : [DoorBLE] RX 587|OK|706
+12-10 20:53:47.880  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:47.880  6739  7677 I Unity   : 
+12-10 20:53:47.894  6739  7677 I Unity   : [DoorBLE] TX 588|1|Q
+12-10 20:53:47.894  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:47.894  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:47.894  6739  7677 I Unity   : 
+12-10 20:53:47.935  6739  7677 I Unity   : [DoorBLE] RX 588|OK|706
+12-10 20:53:47.935  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:47.935  6739  7677 I Unity   : 
+12-10 20:53:47.948  6739  7740 W APxrRuntime: PXRSDK_PM ENGINE FPS: 72, 208483734084
+12-10 20:53:48.005  6739  7677 I Unity   : [DoorBLE] TX 589|1|Q
+12-10 20:53:48.005  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:48.005  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:48.005  6739  7677 I Unity   : 
+12-10 20:53:48.061  6739  7677 I Unity   : [DoorBLE] RX 589|OK|706
+12-10 20:53:48.061  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:48.061  6739  7677 I Unity   : 
+12-10 20:53:48.116  6739  7677 I Unity   : [DoorBLE] TX 590|1|Q
+12-10 20:53:48.116  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:48.116  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:48.116  6739  7677 I Unity   : 
+12-10 20:53:48.185  6739  7677 I Unity   : [DoorBLE] RX 590|OK|706
+12-10 20:53:48.185  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:48.185  6739  7677 I Unity   : 
+12-10 20:53:48.227  6739  7677 I Unity   : [DoorBLE] TX 591|1|Q
+12-10 20:53:48.227  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:48.227  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:48.227  6739  7677 I Unity   : 
+12-10 20:53:48.297  6739  7677 I Unity   : [DoorBLE] RX 591|OK|706
+12-10 20:53:48.297  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:48.297  6739  7677 I Unity   : 
+12-10 20:53:48.339  6739  7677 I Unity   : [DoorBLE] TX 592|1|Q
+12-10 20:53:48.339  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:48.339  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:48.339  6739  7677 I Unity   : 
+12-10 20:53:48.421  6739  7677 I Unity   : [DoorBLE] RX 592|OK|706
+12-10 20:53:48.421  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:48.421  6739  7677 I Unity   : 
+12-10 20:53:48.449  6739  7677 I Unity   : [DoorBLE] TX 593|1|Q
+12-10 20:53:48.449  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:48.449  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:48.449  6739  7677 I Unity   : 
+12-10 20:53:48.476  6739  7677 E SensorClient: Client_edition: 20260707A
+12-10 20:53:48.476  6739  7677 E SensorClient: Controller_Client_info ,pret:213.117257,imut:202.526158,P:0.549409,0.324931,-0.276680,Q:0.994600,0.046473,0.076763,-0.052146,type:0,no_predict:0
+12-10 20:53:48.547  6739  7677 I Unity   : [DoorBLE] RX 593|OK|706
+12-10 20:53:48.547  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:48.547  6739  7677 I Unity   : 
+12-10 20:53:48.560  6739  7677 I Unity   : [DoorBLE] TX 594|1|Q
+12-10 20:53:48.560  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:48.560  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:48.560  6739  7677 I Unity   : 
+12-10 20:53:48.589  6739  7677 I Unity   : [WorldTracking] time=72.83 origin=Floor state=15 positionBindings=1 rotationBindings=1 raw=(0.02492, 0.86178, -0.11052) cameraLocal=(0.02492, 0.86178, -0.11052) positionErrorMm=0.000 rotationErrorDeg=0.000 cameraWorld=(-0.02492, 0.86178, 2.51053) cameraRotation=(0.87203, -0.08513, 0.11647, 0.46771) stereo=True eyeSeparationMm=71.83 eyeCenterErrorMm=0.00 panelWorld=(0.13244, -0.18405, 1.83666) panelHeadChild=False dragging=False portalWorld=(0.00000, 0.00000, 0.00000) portalHeadChild=False doorState=ready follow=False modelStepMm=0.000 anchorDifferenceMm=0.000 anchorDifferenceDeg=0.000 frameMeanMs=13.89 frameMaxMs=14.70 beforeRenderInputs=145 renderSamples=145 renderPoseErrorMm=0.000
+12-10 20:53:48.589  6739  7677 I Unity   : PortalWorldTracking:LateUpdate()
+12-10 20:53:48.589  6739  7677 I Unity   : 
+12-10 20:53:48.658  6739  7677 I Unity   : [DoorBLE] RX 594|OK|706
+12-10 20:53:48.658  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:48.658  6739  7677 I Unity   : 
+12-10 20:53:48.660  6739  7762 I PxrMetric: FPS=72/72,MTP=26.29ms,AppSW=off,FrmEarly=0,FrmLate=0,FrmCpu=1.07ms,FrmGpu=4.14ms,FrmTime=5.23ms,ATWGPU=3.04ms,VsyncDelay=1,GPU=46%/350Mhz,GPUTemp=45.6C,LayerCnt=2,Pkg=com.suzume.portal.dec1212,FrmId=5145
+12-10 20:53:48.672  6739  7677 I Unity   : [DoorBLE] TX 595|1|Q
+12-10 20:53:48.672  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:48.672  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:48.672  6739  7677 I Unity   : 
+12-10 20:53:48.727  6739  7677 I Unity   : [DoorBLE] RX 595|OK|706
+12-10 20:53:48.727  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:48.727  6739  7677 I Unity   : 
+12-10 20:53:48.783  6739  7677 I Unity   : [DoorBLE] TX 596|1|Q
+12-10 20:53:48.783  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:48.783  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:48.783  6739  7677 I Unity   : 
+12-10 20:53:48.838  6739  7677 I Unity   : [DoorBLE] RX 596|OK|706
+12-10 20:53:48.838  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:48.838  6739  7677 I Unity   : 
+12-10 20:53:48.894  6739  7677 I Unity   : [DoorBLE] TX 597|1|Q
+12-10 20:53:48.894  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:48.894  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:48.894  6739  7677 I Unity   : 
+12-10 20:53:48.962  6739  7740 W APxrRuntime: PXRSDK_PM ENGINE FPS: 72, 209497667104
+12-10 20:53:48.963  6739  7677 I Unity   : [DoorBLE] RX 597|OK|706
+12-10 20:53:48.963  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:48.963  6739  7677 I Unity   : 
+12-10 20:53:49.005  6739  7677 I Unity   : [DoorBLE] TX 598|1|Q
+12-10 20:53:49.005  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:49.005  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:49.005  6739  7677 I Unity   : 
+12-10 20:53:49.074  6739  7677 I Unity   : [DoorBLE] RX 598|OK|706
+12-10 20:53:49.074  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:49.074  6739  7677 I Unity   : 
+12-10 20:53:49.116  6739  7677 I Unity   : [DoorBLE] TX 599|1|Q
+12-10 20:53:49.116  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:49.116  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:49.116  6739  7677 I Unity   : 
+12-10 20:53:49.199  6739  7677 I Unity   : [DoorBLE] RX 599|OK|706
+12-10 20:53:49.199  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:49.199  6739  7677 I Unity   : 
+12-10 20:53:49.227  6739  7677 I Unity   : [DoorBLE] TX 600|1|Q
+12-10 20:53:49.227  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:49.227  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:49.227  6739  7677 I Unity   : 
+12-10 20:53:49.324  6739  7677 I Unity   : [DoorBLE] RX 600|OK|706
+12-10 20:53:49.324  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:49.324  6739  7677 I Unity   : 
+12-10 20:53:49.339  6739  7677 I Unity   : [DoorBLE] TX 601|1|Q
+12-10 20:53:49.339  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:49.339  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:49.339  6739  7677 I Unity   : 
+12-10 20:53:49.435  6739  7677 I Unity   : [DoorBLE] RX 601|OK|706
+12-10 20:53:49.435  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:49.435  6739  7677 I Unity   : 
+12-10 20:53:49.449  6739  7677 I Unity   : [DoorBLE] TX 602|1|Q
+12-10 20:53:49.449  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:49.449  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:49.449  6739  7677 I Unity   : 
+12-10 20:53:49.505  6739  7677 I Unity   : [DoorBLE] RX 602|OK|706
+12-10 20:53:49.505  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:49.505  6739  7677 I Unity   : 
+12-10 20:53:49.560  6739  7677 I Unity   : [DoorBLE] TX 603|1|Q
+12-10 20:53:49.560  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:49.560  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:49.560  6739  7677 I Unity   : 
+12-10 20:53:49.616  6739  7677 I Unity   : [DoorBLE] RX 603|OK|706
+12-10 20:53:49.616  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:49.616  6739  7677 I Unity   : 
+12-10 20:53:49.672  6739  7677 I Unity   : [DoorBLE] TX 604|1|Q
+12-10 20:53:49.672  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:49.672  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:49.672  6739  7677 I Unity   : 
+12-10 20:53:49.674  6739  7762 I PxrMetric: FPS=72/72,MTP=26.03ms,AppSW=off,FrmEarly=0,FrmLate=0,FrmCpu=1.12ms,FrmGpu=4.13ms,FrmTime=5.28ms,ATWGPU=3.04ms,VsyncDelay=1,GPU=46%/350Mhz,GPUTemp=46.0C,LayerCnt=2,Pkg=com.suzume.portal.dec1212,FrmId=5218
+12-10 20:53:49.741  6739  7677 I Unity   : [DoorBLE] RX 604|OK|706
+12-10 20:53:49.741  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:49.741  6739  7677 I Unity   : 
+12-10 20:53:49.783  6739  7677 I Unity   : [DoorBLE] TX 605|1|Q
+12-10 20:53:49.783  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:49.783  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:49.783  6739  7677 I Unity   : 
+12-10 20:53:49.866  6739  7677 I Unity   : [DoorBLE] RX 605|OK|706
+12-10 20:53:49.866  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:49.866  6739  7677 I Unity   : 
+12-10 20:53:49.894  6739  7677 I Unity   : [DoorBLE] TX 606|1|Q
+12-10 20:53:49.894  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:49.894  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:49.894  6739  7677 I Unity   : 
+12-10 20:53:49.976  6739  7740 W APxrRuntime: PXRSDK_PM ENGINE FPS: 72, 210511370333
+12-10 20:53:49.977  6739  7677 I Unity   : [DoorBLE] RX 606|OK|706
+12-10 20:53:49.977  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:49.977  6739  7677 I Unity   : 
+12-10 20:53:50.005  6739  7677 I Unity   : [DoorBLE] TX 607|1|Q
+12-10 20:53:50.005  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:50.005  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:50.005  6739  7677 I Unity   : 
+12-10 20:53:50.102  6739  7677 I Unity   : [DoorBLE] RX 607|OK|706
+12-10 20:53:50.102  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:50.102  6739  7677 I Unity   : 
+12-10 20:53:50.116  6739  7677 I Unity   : [DoorBLE] TX 608|1|Q
+12-10 20:53:50.116  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:50.116  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:50.116  6739  7677 I Unity   : 
+12-10 20:53:50.157  6739  7677 I Unity   : [DoorBLE] RX 608|OK|706
+12-10 20:53:50.157  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:50.157  6739  7677 I Unity   : 
+12-10 20:53:50.212  6739  7677 E SensorClient: Client_edition: 20260707A
+12-10 20:53:50.212  6739  7677 E SensorClient: Controller_Client_info ,pret:214.853248,imut:202.526158,P:0.549409,0.324931,-0.276680,Q:0.994600,0.046473,0.076763,-0.052146,type:0,no_predict:0
+12-10 20:53:50.227  6739  7677 I Unity   : [DoorBLE] TX 609|1|Q
+12-10 20:53:50.227  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:50.227  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:50.227  6739  7677 I Unity   : 
+12-10 20:53:50.282  6739  7677 I Unity   : [DoorBLE] RX 609|OK|706
+12-10 20:53:50.282  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:50.282  6739  7677 I Unity   : 
+12-10 20:53:50.339  6739  7677 I Unity   : [DoorBLE] TX 610|1|Q
+12-10 20:53:50.339  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:50.339  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:50.339  6739  7677 I Unity   : 
+12-10 20:53:50.407  6739  7677 I Unity   : [DoorBLE] RX 610|OK|706
+12-10 20:53:50.407  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:50.407  6739  7677 I Unity   : 
+12-10 20:53:50.449  6739  7677 I Unity   : [DoorBLE] TX 611|1|Q
+12-10 20:53:50.449  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:50.449  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:50.449  6739  7677 I Unity   : 
+12-10 20:53:50.519  6739  7677 I Unity   : [DoorBLE] RX 611|OK|706
+12-10 20:53:50.519  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:50.519  6739  7677 I Unity   : 
+12-10 20:53:50.560  6739  7677 I Unity   : [DoorBLE] TX 612|1|Q
+12-10 20:53:50.560  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:50.560  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:50.560  6739  7677 I Unity   : 
+12-10 20:53:50.602  6739  7677 I Unity   : [WorldTracking] time=74.84 origin=Floor state=15 positionBindings=1 rotationBindings=1 raw=(0.02446, 0.86122, -0.11023) cameraLocal=(0.02446, 0.86122, -0.11023) positionErrorMm=0.000 rotationErrorDeg=0.000 cameraWorld=(-0.02446, 0.86122, 2.51023) cameraRotation=(0.87207, -0.08518, 0.11642, 0.46763) stereo=True eyeSeparationMm=71.83 eyeCenterErrorMm=0.00 panelWorld=(0.13244, -0.18405, 1.83666) panelHeadChild=False dragging=False portalWorld=(0.00000, 0.00000, 0.00000) portalHeadChild=False doorState=ready follow=False modelStepMm=0.000 anchorDifferenceMm=0.000 anchorDifferenceDeg=0.000 frameMeanMs=13.89 frameMaxMs=14.76 beforeRenderInputs=145 renderSamples=145 renderPoseErrorMm=0.000
+12-10 20:53:50.602  6739  7677 I Unity   : PortalWorldTracking:LateUpdate()
+12-10 20:53:50.602  6739  7677 I Unity   : 
+12-10 20:53:50.643  6739  7677 I Unity   : [DoorBLE] RX 612|OK|706
+12-10 20:53:50.643  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:50.643  6739  7677 I Unity   : 
+12-10 20:53:50.672  6739  7677 I Unity   : [DoorBLE] TX 613|1|Q
+12-10 20:53:50.672  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:50.672  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:50.672  6739  7677 I Unity   : 
+12-10 20:53:50.688  6739  7762 I PxrMetric: FPS=72/72,MTP=26.22ms,AppSW=off,FrmEarly=0,FrmLate=0,FrmCpu=1.10ms,FrmGpu=4.14ms,FrmTime=5.27ms,ATWGPU=3.04ms,VsyncDelay=1,GPU=47%/350Mhz,GPUTemp=45.6C,LayerCnt=2,Pkg=com.suzume.portal.dec1212,FrmId=5291
+12-10 20:53:50.754  6739  7677 I Unity   : [DoorBLE] RX 613|OK|706
+12-10 20:53:50.754  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:50.754  6739  7677 I Unity   : 
+12-10 20:53:50.783  6739  7677 I Unity   : [DoorBLE] TX 614|1|Q
+12-10 20:53:50.783  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:50.783  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:50.783  6739  7677 I Unity   : 
+12-10 20:53:50.880  6739  7677 I Unity   : [DoorBLE] RX 614|OK|706
+12-10 20:53:50.880  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:50.880  6739  7677 I Unity   : 
+12-10 20:53:50.893  6739  7677 I Unity   : [DoorBLE] TX 615|1|Q
+12-10 20:53:50.893  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:50.893  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:50.893  6739  7677 I Unity   : 
+12-10 20:53:50.935  6739  7677 I Unity   : [DoorBLE] RX 615|OK|706
+12-10 20:53:50.935  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:50.935  6739  7677 I Unity   : 
+12-10 20:53:50.990  6739  7740 W APxrRuntime: PXRSDK_PM ENGINE FPS: 72, 211525418718
+12-10 20:53:51.005  6739  7677 I Unity   : [DoorBLE] TX 616|1|Q
+12-10 20:53:51.005  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:51.005  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:51.005  6739  7677 I Unity   : 
+12-10 20:53:51.060  6739  7677 I Unity   : [DoorBLE] RX 616|OK|706
+12-10 20:53:51.060  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:51.060  6739  7677 I Unity   : 
+12-10 20:53:51.116  6739  7677 I Unity   : [DoorBLE] TX 617|1|Q
+12-10 20:53:51.116  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:51.116  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:51.116  6739  7677 I Unity   : 
+12-10 20:53:51.185  6739  7677 I Unity   : [DoorBLE] RX 617|OK|706
+12-10 20:53:51.185  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:51.185  6739  7677 I Unity   : 
+12-10 20:53:51.227  6739  7677 I Unity   : [DoorBLE] TX 618|1|Q
+12-10 20:53:51.227  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:51.227  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:51.227  6739  7677 I Unity   : 
+12-10 20:53:51.296  6739  7677 I Unity   : [DoorBLE] RX 618|OK|706
+12-10 20:53:51.296  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:51.296  6739  7677 I Unity   : 
+12-10 20:53:51.338  6739  7677 I Unity   : [DoorBLE] TX 619|1|Q
+12-10 20:53:51.338  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:51.338  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:51.338  6739  7677 I Unity   : 
+12-10 20:53:51.422  6739  7677 I Unity   : [DoorBLE] RX 619|OK|706
+12-10 20:53:51.422  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:51.422  6739  7677 I Unity   : 
+12-10 20:53:51.449  6739  7677 I Unity   : [DoorBLE] TX 620|1|Q
+12-10 20:53:51.449  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:51.449  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:51.449  6739  7677 I Unity   : 
+12-10 20:53:51.546  6739  7677 I Unity   : [DoorBLE] RX 620|OK|706
+12-10 20:53:51.546  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:51.546  6739  7677 I Unity   : 
+12-10 20:53:51.560  6739  7677 I Unity   : [DoorBLE] TX 621|1|Q
+12-10 20:53:51.560  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:51.560  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:51.560  6739  7677 I Unity   : 
+12-10 20:53:51.658  6739  7677 I Unity   : [DoorBLE] RX 621|OK|706
+12-10 20:53:51.658  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:51.658  6739  7677 I Unity   : 
+12-10 20:53:51.672  6739  7677 I Unity   : [DoorBLE] TX 622|1|Q
+12-10 20:53:51.672  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:51.672  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:51.672  6739  7677 I Unity   : 
+12-10 20:53:51.688  6739  7762 I PxrMetric: FPS=72/72,MTP=26.15ms,AppSW=off,FrmEarly=0,FrmLate=0,FrmCpu=1.09ms,FrmGpu=4.14ms,FrmTime=5.25ms,ATWGPU=3.04ms,VsyncDelay=1,GPU=46%/350Mhz,GPUTemp=45.6C,LayerCnt=2,Pkg=com.suzume.portal.dec1212,FrmId=5363
+12-10 20:53:51.727  6739  7677 I Unity   : [DoorBLE] RX 622|OK|706
+12-10 20:53:51.727  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:51.727  6739  7677 I Unity   : 
+12-10 20:53:51.782  6739  7677 I Unity   : [DoorBLE] TX 623|1|Q
+12-10 20:53:51.782  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:51.782  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:51.782  6739  7677 I Unity   : 
+12-10 20:53:51.838  6739  7677 I Unity   : [DoorBLE] RX 623|OK|706
+12-10 20:53:51.838  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:51.838  6739  7677 I Unity   : 
+12-10 20:53:51.894  6739  7677 I Unity   : [DoorBLE] TX 624|1|Q
+12-10 20:53:51.894  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:51.894  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:51.894  6739  7677 I Unity   : 
+12-10 20:53:51.948  6739  7677 E SensorClient: Client_edition: 20260707A
+12-10 20:53:51.948  6739  7677 E SensorClient: Controller_Client_info ,pret:216.589240,imut:202.526158,P:0.549409,0.324931,-0.276680,Q:0.994600,0.046473,0.076763,-0.052146,type:0,no_predict:0
+12-10 20:53:51.963  6739  7677 I Unity   : [DoorBLE] RX 624|OK|706
+12-10 20:53:51.963  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:51.963  6739  7677 I Unity   : 
+12-10 20:53:52.003  6739  7740 W APxrRuntime: PXRSDK_PM ENGINE FPS: 72, 212538888405
+12-10 20:53:52.005  6739  7677 I Unity   : [DoorBLE] TX 625|1|Q
+12-10 20:53:52.005  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:52.005  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:52.005  6739  7677 I Unity   : 
+12-10 20:53:52.074  6739  7677 I Unity   : [DoorBLE] RX 625|OK|706
+12-10 20:53:52.074  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:52.074  6739  7677 I Unity   : 
+12-10 20:53:52.116  6739  7677 I Unity   : [DoorBLE] TX 626|1|Q
+12-10 20:53:52.116  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:52.116  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:52.116  6739  7677 I Unity   : 
+12-10 20:53:52.199  6739  7677 I Unity   : [DoorBLE] RX 626|OK|706
+12-10 20:53:52.199  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:52.199  6739  7677 I Unity   : 
+12-10 20:53:52.227  6739  7677 I Unity   : [DoorBLE] TX 627|1|Q
+12-10 20:53:52.227  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:52.227  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:52.227  6739  7677 I Unity   : 
+12-10 20:53:52.324  6739  7677 I Unity   : [DoorBLE] RX 627|OK|706
+12-10 20:53:52.324  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:52.324  6739  7677 I Unity   : 
+12-10 20:53:52.338  6739  7677 I Unity   : [DoorBLE] TX 628|1|Q
+12-10 20:53:52.338  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:52.338  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:52.338  6739  7677 I Unity   : 
+12-10 20:53:52.380  6739  7677 I Unity   : [DoorBLE] RX 628|OK|706
+12-10 20:53:52.380  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:52.380  6739  7677 I Unity   : 
+12-10 20:53:52.449  6739  7677 I Unity   : [DoorBLE] TX 629|1|Q
+12-10 20:53:52.449  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:52.449  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:52.449  6739  7677 I Unity   : 
+12-10 20:53:52.505  6739  7677 I Unity   : [DoorBLE] RX 629|OK|706
+12-10 20:53:52.505  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:52.505  6739  7677 I Unity   : 
+12-10 20:53:52.560  6739  7677 I Unity   : [DoorBLE] TX 630|1|Q
+12-10 20:53:52.560  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:52.560  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:52.560  6739  7677 I Unity   : 
+12-10 20:53:52.616  6739  7677 I Unity   : [DoorBLE] RX 630|OK|706
+12-10 20:53:52.616  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:52.616  6739  7677 I Unity   : 
+12-10 20:53:52.617  6739  7677 I Unity   : [WorldTracking] time=76.86 origin=Floor state=15 positionBindings=1 rotationBindings=1 raw=(0.02531, 0.86181, -0.11032) cameraLocal=(0.02531, 0.86181, -0.11032) positionErrorMm=0.000 rotationErrorDeg=0.000 cameraWorld=(-0.02531, 0.86181, 2.51032) cameraRotation=(0.87202, -0.08525, 0.11646, 0.46772) stereo=True eyeSeparationMm=71.83 eyeCenterErrorMm=0.00 panelWorld=(0.13244, -0.18405, 1.83666) panelHeadChild=False dragging=False portalWorld=(0.00000, 0.00000, 0.00000) portalHeadChild=False doorState=ready follow=False modelStepMm=0.000 anchorDifferenceMm=0.000 anchorDifferenceDeg=0.000 frameMeanMs=13.89 frameMaxMs=14.72 beforeRenderInputs=145 renderSamples=145 renderPoseErrorMm=0.000
+12-10 20:53:52.617  6739  7677 I Unity   : PortalWorldTracking:LateUpdate()
+12-10 20:53:52.617  6739  7677 I Unity   : 
+12-10 20:53:52.672  6739  7677 I Unity   : [DoorBLE] TX 631|1|Q
+12-10 20:53:52.672  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:52.672  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:52.672  6739  7677 I Unity   : 
+12-10 20:53:52.702  6739  7762 I PxrMetric: FPS=72/72,MTP=26.13ms,AppSW=off,FrmEarly=0,FrmLate=0,FrmCpu=1.10ms,FrmGpu=4.15ms,FrmTime=5.27ms,ATWGPU=3.05ms,VsyncDelay=1,GPU=47%/350Mhz,GPUTemp=45.6C,LayerCnt=2,Pkg=com.suzume.portal.dec1212,FrmId=5436
+12-10 20:53:52.741  6739  7677 I Unity   : [DoorBLE] RX 631|OK|706
+12-10 20:53:52.741  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:52.741  6739  7677 I Unity   : 
+12-10 20:53:52.782  6739  7677 I Unity   : [DoorBLE] TX 632|1|Q
+12-10 20:53:52.782  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:52.782  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:52.782  6739  7677 I Unity   : 
+12-10 20:53:52.865  6739  7677 I Unity   : [DoorBLE] RX 632|OK|706
+12-10 20:53:52.865  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:52.865  6739  7677 I Unity   : 
+12-10 20:53:52.893  6739  7677 I Unity   : [DoorBLE] TX 633|1|Q
+12-10 20:53:52.893  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:52.893  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:52.893  6739  7677 I Unity   : 
+12-10 20:53:52.977  6739  7677 I Unity   : [DoorBLE] RX 633|OK|706
+12-10 20:53:52.977  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:52.977  6739  7677 I Unity   : 
+12-10 20:53:53.005  6739  7677 I Unity   : [DoorBLE] TX 634|1|Q
+12-10 20:53:53.005  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:53.005  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:53.005  6739  7677 I Unity   : 
+12-10 20:53:53.017  6739  7740 W APxrRuntime: PXRSDK_PM ENGINE FPS: 72, 213553128300
+12-10 20:53:53.102  6739  7677 I Unity   : [DoorBLE] RX 634|OK|706
+12-10 20:53:53.102  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:53.102  6739  7677 I Unity   : 
+12-10 20:53:53.116  6739  7677 I Unity   : [DoorBLE] TX 635|1|Q
+12-10 20:53:53.116  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:53.116  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:53.116  6739  7677 I Unity   : 
+12-10 20:53:53.157  6739  7677 I Unity   : [DoorBLE] RX 635|OK|706
+12-10 20:53:53.157  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:53.157  6739  7677 I Unity   : 
+12-10 20:53:53.227  6739  7677 I Unity   : [DoorBLE] TX 636|1|Q
+12-10 20:53:53.227  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:53.227  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:53.227  6739  7677 I Unity   : 
+12-10 20:53:53.282  6739  7677 I Unity   : [DoorBLE] RX 636|OK|706
+12-10 20:53:53.282  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:53.282  6739  7677 I Unity   : 
+12-10 20:53:53.338  6739  7677 I Unity   : [DoorBLE] TX 637|1|Q
+12-10 20:53:53.338  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:53.338  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:53.338  6739  7677 I Unity   : 
+12-10 20:53:53.435  6739  7677 I Unity   : [DoorBLE] RX 637|OK|706
+12-10 20:53:53.435  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:53.435  6739  7677 I Unity   : 
+12-10 20:53:53.449  6739  7677 I Unity   : [DoorBLE] TX 638|1|Q
+12-10 20:53:53.449  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:53.449  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:53.449  6739  7677 I Unity   : 
+12-10 20:53:53.546  6739  7677 I Unity   : [DoorBLE] RX 638|OK|706
+12-10 20:53:53.546  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:53.546  6739  7677 I Unity   : 
+12-10 20:53:53.561  6739  7677 I Unity   : [DoorBLE] TX 639|1|Q
+12-10 20:53:53.561  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:53.561  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:53.561  6739  7677 I Unity   : 
+12-10 20:53:53.616  6739  7677 I Unity   : [DoorBLE] RX 639|OK|706
+12-10 20:53:53.616  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:53.616  6739  7677 I Unity   : 
+12-10 20:53:53.671  6739  7677 I Unity   : [DoorBLE] TX 640|1|Q
+12-10 20:53:53.671  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:53.671  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:53.671  6739  7677 I Unity   : 
+12-10 20:53:53.684  6739  7677 E SensorClient: Client_edition: 20260707A
+12-10 20:53:53.684  6739  7677 E SensorClient: Controller_Client_info ,pret:218.325232,imut:202.526158,P:0.549409,0.324931,-0.276680,Q:0.994600,0.046473,0.076763,-0.052146,type:0,no_predict:0
+12-10 20:53:53.716  6739  7762 I PxrMetric: FPS=72/72,MTP=25.87ms,AppSW=off,FrmEarly=0,FrmLate=0,FrmCpu=1.10ms,FrmGpu=4.13ms,FrmTime=5.27ms,ATWGPU=3.05ms,VsyncDelay=1,GPU=46%/350Mhz,GPUTemp=46.0C,LayerCnt=2,Pkg=com.suzume.portal.dec1212,FrmId=5509
+12-10 20:53:53.727  6739  7677 I Unity   : [DoorBLE] RX 640|OK|706
+12-10 20:53:53.727  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:53.727  6739  7677 I Unity   : 
+12-10 20:53:53.782  6739  7677 I Unity   : [DoorBLE] TX 641|1|Q
+12-10 20:53:53.782  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:53.782  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:53.782  6739  7677 I Unity   : 
+12-10 20:53:53.852  6739  7677 I Unity   : [DoorBLE] RX 641|OK|706
+12-10 20:53:53.852  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:53.852  6739  7677 I Unity   : 
+12-10 20:53:53.893  6739  7677 I Unity   : [DoorBLE] TX 642|1|Q
+12-10 20:53:53.893  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:53.893  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:53.893  6739  7677 I Unity   : 
+12-10 20:53:53.976  6739  7677 I Unity   : [DoorBLE] RX 642|OK|706
+12-10 20:53:53.976  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:53.976  6739  7677 I Unity   : 
+12-10 20:53:54.005  6739  7677 I Unity   : [DoorBLE] TX 643|1|Q
+12-10 20:53:54.005  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:54.005  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:54.005  6739  7677 I Unity   : 
+12-10 20:53:54.031  6739  7740 W APxrRuntime: PXRSDK_PM ENGINE FPS: 72, 214566595696
+12-10 20:53:54.088  6739  7677 I Unity   : [DoorBLE] RX 643|OK|706
+12-10 20:53:54.088  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:54.088  6739  7677 I Unity   : 
+12-10 20:53:54.116  6739  7677 I Unity   : [DoorBLE] TX 644|1|Q
+12-10 20:53:54.116  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:54.116  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:54.116  6739  7677 I Unity   : 
+12-10 20:53:54.213  6739  7677 I Unity   : [DoorBLE] RX 644|OK|706
+12-10 20:53:54.213  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:54.213  6739  7677 I Unity   : 
+12-10 20:53:54.227  6739  7677 I Unity   : [DoorBLE] TX 645|1|Q
+12-10 20:53:54.227  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:54.227  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:54.227  6739  7677 I Unity   : 
+12-10 20:53:54.268  6739  7677 I Unity   : [DoorBLE] RX 645|OK|706
+12-10 20:53:54.268  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:54.268  6739  7677 I Unity   : 
+12-10 20:53:54.338  6739  7677 I Unity   : [DoorBLE] TX 646|1|Q
+12-10 20:53:54.338  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:54.338  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:54.338  6739  7677 I Unity   : 
+12-10 20:53:54.393  6739  7677 I Unity   : [DoorBLE] RX 646|OK|706
+12-10 20:53:54.393  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:54.393  6739  7677 I Unity   : 
+12-10 20:53:54.449  6739  7677 I Unity   : [DoorBLE] TX 647|1|Q
+12-10 20:53:54.449  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:54.449  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:54.449  6739  7677 I Unity   : 
+12-10 20:53:54.504  6739  7677 I Unity   : [DoorBLE] RX 647|OK|706
+12-10 20:53:54.504  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:54.504  6739  7677 I Unity   : 
+12-10 20:53:54.560  6739  7677 I Unity   : [DoorBLE] TX 648|1|Q
+12-10 20:53:54.560  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:54.560  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:54.560  6739  7677 I Unity   : 
+12-10 20:53:54.631  6739  7677 I Unity   : [WorldTracking] time=78.87 origin=Floor state=15 positionBindings=1 rotationBindings=1 raw=(0.02443, 0.86121, -0.11030) cameraLocal=(0.02443, 0.86121, -0.11030) positionErrorMm=0.000 rotationErrorDeg=0.000 cameraWorld=(-0.02443, 0.86121, 2.51031) cameraRotation=(0.87204, -0.08525, 0.11627, 0.46772) stereo=True eyeSeparationMm=71.83 eyeCenterErrorMm=0.00 panelWorld=(0.13244, -0.18405, 1.83666) panelHeadChild=False dragging=False portalWorld=(0.00000, 0.00000, 0.00000) portalHeadChild=False doorState=ready follow=False modelStepMm=0.000 anchorDifferenceMm=0.000 anchorDifferenceDeg=0.000 frameMeanMs=13.89 frameMaxMs=14.64 beforeRenderInputs=145 renderSamples=145 renderPoseErrorMm=0.000
+12-10 20:53:54.631  6739  7677 I Unity   : PortalWorldTracking:LateUpdate()
+12-10 20:53:54.631  6739  7677 I Unity   : 
+12-10 20:53:54.657  6739  7677 I Unity   : [DoorBLE] RX 648|OK|706
+12-10 20:53:54.657  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:54.657  6739  7677 I Unity   : 
+12-10 20:53:54.671  6739  7677 I Unity   : [DoorBLE] TX 649|1|Q
+12-10 20:53:54.671  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:54.671  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:54.671  6739  7677 I Unity   : 
+12-10 20:53:54.726  6739  7677 I Unity   : [DoorBLE] RX 649|OK|706
+12-10 20:53:54.726  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:54.726  6739  7677 I Unity   : 
+12-10 20:53:54.729  6739  7762 I PxrMetric: FPS=72/72,MTP=26.26ms,AppSW=off,FrmEarly=0,FrmLate=0,FrmCpu=1.15ms,FrmGpu=4.11ms,FrmTime=5.28ms,ATWGPU=3.04ms,VsyncDelay=1,GPU=46%/350Mhz,GPUTemp=45.6C,LayerCnt=2,Pkg=com.suzume.portal.dec1212,FrmId=5582
+12-10 20:53:54.783  6739  7677 I Unity   : [DoorBLE] TX 650|1|Q
+12-10 20:53:54.783  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:54.783  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:54.783  6739  7677 I Unity   : 
+12-10 20:53:54.838  6739  7677 I Unity   : [DoorBLE] RX 650|OK|706
+12-10 20:53:54.838  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:54.838  6739  7677 I Unity   : 
+12-10 20:53:54.893  6739  7677 I Unity   : [DoorBLE] TX 651|1|Q
+12-10 20:53:54.893  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:54.893  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:54.893  6739  7677 I Unity   : 
+12-10 20:53:54.963  6739  7677 I Unity   : [DoorBLE] RX 651|OK|706
+12-10 20:53:54.963  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:54.963  6739  7677 I Unity   : 
+12-10 20:53:55.005  6739  7677 I Unity   : [DoorBLE] TX 652|1|Q
+12-10 20:53:55.005  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:55.005  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:55.005  6739  7677 I Unity   : 
+12-10 20:53:55.045  6739  7740 W APxrRuntime: PXRSDK_PM ENGINE FPS: 72, 215580668456
+12-10 20:53:55.074  6739  7677 I Unity   : [DoorBLE] RX 652|OK|706
+12-10 20:53:55.074  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:55.074  6739  7677 I Unity   : 
+12-10 20:53:55.116  6739  7677 I Unity   : [DoorBLE] TX 653|1|Q
+12-10 20:53:55.116  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:55.116  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:55.116  6739  7677 I Unity   : 
+12-10 20:53:55.199  6739  7677 I Unity   : [DoorBLE] RX 653|OK|706
+12-10 20:53:55.199  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:55.199  6739  7677 I Unity   : 
+12-10 20:53:55.226  6739  7677 I Unity   : [DoorBLE] TX 654|1|Q
+12-10 20:53:55.226  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:55.226  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:55.226  6739  7677 I Unity   : 
+12-10 20:53:55.324  6739  7677 I Unity   : [DoorBLE] RX 654|OK|706
+12-10 20:53:55.324  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:55.324  6739  7677 I Unity   : 
+12-10 20:53:55.338  6739  7677 I Unity   : [DoorBLE] TX 655|1|Q
+12-10 20:53:55.338  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:55.338  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:55.338  6739  7677 I Unity   : 
+12-10 20:53:55.339  6739  7677 I Unity   : [PortalPower] alive focused=True paused=False enterpriseRequest=True screenTimeout=-1; mode=Ready corners=0 firstRay=False
+12-10 20:53:55.339  6739  7677 I Unity   : PicoForegroundWakeLock:Update()
+12-10 20:53:55.339  6739  7677 I Unity   : 
+12-10 20:53:55.433  6739  7677 E SensorClient: Client_edition: 20260707A
+12-10 20:53:55.433  6739  7677 E SensorClient: Controller_Client_info ,pret:220.061223,imut:202.526158,P:0.549409,0.324931,-0.276680,Q:0.994600,0.046473,0.076763,-0.052146,type:0,no_predict:0
+12-10 20:53:55.435  6739  7677 I Unity   : [DoorBLE] RX 655|OK|706
+12-10 20:53:55.435  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:55.435  6739  7677 I Unity   : 
+12-10 20:53:55.449  6739  7677 I Unity   : [DoorBLE] TX 656|1|Q
+12-10 20:53:55.449  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:55.449  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:55.449  6739  7677 I Unity   : 
+12-10 20:53:55.505  6739  7677 I Unity   : [DoorBLE] RX 656|OK|706
+12-10 20:53:55.505  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:55.505  6739  7677 I Unity   : 
+12-10 20:53:55.560  6739  7677 I Unity   : [DoorBLE] TX 657|1|Q
+12-10 20:53:55.560  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:55.560  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:55.560  6739  7677 I Unity   : 
+12-10 20:53:55.615  6739  7677 I Unity   : [DoorBLE] RX 657|OK|706
+12-10 20:53:55.615  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:55.615  6739  7677 I Unity   : 
+12-10 20:53:55.671  6739  7677 I Unity   : [DoorBLE] TX 658|1|Q
+12-10 20:53:55.671  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:55.671  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:55.671  6739  7677 I Unity   : 
+12-10 20:53:55.740  6739  7677 I Unity   : [DoorBLE] RX 658|OK|706
+12-10 20:53:55.740  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:55.740  6739  7677 I Unity   : 
+12-10 20:53:55.743  6739  7762 I PxrMetric: FPS=72/72,MTP=26.20ms,AppSW=off,FrmEarly=0,FrmLate=0,FrmCpu=1.12ms,FrmGpu=4.13ms,FrmTime=5.28ms,ATWGPU=3.05ms,VsyncDelay=1,GPU=47%/350Mhz,GPUTemp=45.6C,LayerCnt=2,Pkg=com.suzume.portal.dec1212,FrmId=5655
+12-10 20:53:55.782  6739  7677 I Unity   : [DoorBLE] TX 659|1|Q
+12-10 20:53:55.782  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:55.782  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:55.782  6739  7677 I Unity   : 
+12-10 20:53:55.865  6739  7677 I Unity   : [DoorBLE] RX 659|OK|706
+12-10 20:53:55.865  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:55.865  6739  7677 I Unity   : 
+12-10 20:53:55.893  6739  7677 I Unity   : [DoorBLE] TX 660|1|Q
+12-10 20:53:55.893  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:55.893  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:55.893  6739  7677 I Unity   : 
+12-10 20:53:55.976  6739  7677 I Unity   : [DoorBLE] RX 660|OK|706
+12-10 20:53:55.976  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:55.976  6739  7677 I Unity   : 
+12-10 20:53:56.005  6739  7677 I Unity   : [DoorBLE] TX 661|1|Q
+12-10 20:53:56.005  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:56.005  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:56.005  6739  7677 I Unity   : 
+12-10 20:53:56.059  6739  7740 W APxrRuntime: PXRSDK_PM ENGINE FPS: 72, 216594345122
+12-10 20:53:56.101  6739  7677 I Unity   : [DoorBLE] RX 661|OK|706
+12-10 20:53:56.101  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:56.101  6739  7677 I Unity   : 
+12-10 20:53:56.116  6739  7677 I Unity   : [DoorBLE] TX 662|1|Q
+12-10 20:53:56.116  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:56.116  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:56.116  6739  7677 I Unity   : 
+12-10 20:53:56.157  6739  7677 I Unity   : [DoorBLE] RX 662|OK|706
+12-10 20:53:56.157  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:56.157  6739  7677 I Unity   : 
+12-10 20:53:56.227  6739  7677 I Unity   : [DoorBLE] TX 663|1|Q
+12-10 20:53:56.227  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:56.227  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:56.227  6739  7677 I Unity   : 
+12-10 20:53:56.282  6739  7677 I Unity   : [DoorBLE] RX 663|OK|706
+12-10 20:53:56.282  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:56.282  6739  7677 I Unity   : 
+12-10 20:53:56.338  6739  7677 I Unity   : [DoorBLE] TX 664|1|Q
+12-10 20:53:56.338  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:56.338  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:56.338  6739  7677 I Unity   : 
+12-10 20:53:56.463  6739  7677 I Unity   : [DoorBLE] RX 664|OK|706
+12-10 20:53:56.463  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:56.463  6739  7677 I Unity   : 
+12-10 20:53:56.464  6739  7677 I Unity   : [DoorBLE] TX 665|1|Q
+12-10 20:53:56.464  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:56.464  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:56.464  6739  7677 I Unity   : 
+12-10 20:53:56.518  6739  7677 I Unity   : [DoorBLE] RX 665|OK|706
+12-10 20:53:56.518  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:56.518  6739  7677 I Unity   : 
+12-10 20:53:56.574  6739  7677 I Unity   : [DoorBLE] TX 666|1|Q
+12-10 20:53:56.574  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:56.574  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:56.574  6739  7677 I Unity   : 
+12-10 20:53:56.643  6739  7677 I Unity   : [DoorBLE] RX 666|OK|706
+12-10 20:53:56.643  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:56.643  6739  7677 I Unity   : 
+12-10 20:53:56.644  6739  7677 I Unity   : [WorldTracking] time=80.88 origin=Floor state=15 positionBindings=1 rotationBindings=1 raw=(0.02413, 0.86163, -0.11047) cameraLocal=(0.02413, 0.86163, -0.11047) positionErrorMm=0.000 rotationErrorDeg=0.000 cameraWorld=(-0.02413, 0.86163, 2.51047) cameraRotation=(0.87204, -0.08528, 0.11613, 0.46775) stereo=True eyeSeparationMm=71.83 eyeCenterErrorMm=0.00 panelWorld=(0.13244, -0.18405, 1.83666) panelHeadChild=False dragging=False portalWorld=(0.00000, 0.00000, 0.00000) portalHeadChild=False doorState=ready follow=False modelStepMm=0.000 anchorDifferenceMm=0.000 anchorDifferenceDeg=0.000 frameMeanMs=13.89 frameMaxMs=14.91 beforeRenderInputs=145 renderSamples=145 renderPoseErrorMm=0.000
+12-10 20:53:56.644  6739  7677 I Unity   : PortalWorldTracking:LateUpdate()
+12-10 20:53:56.644  6739  7677 I Unity   : 
+12-10 20:53:56.685  6739  7677 I Unity   : [DoorBLE] TX 667|1|Q
+12-10 20:53:56.685  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:56.685  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:56.685  6739  7677 I Unity   : 
+12-10 20:53:56.743  6739  7762 I PxrMetric: FPS=72/72,MTP=26.02ms,AppSW=off,FrmEarly=0,FrmLate=0,FrmCpu=1.14ms,FrmGpu=4.13ms,FrmTime=5.29ms,ATWGPU=3.04ms,VsyncDelay=1,GPU=47%/350Mhz,GPUTemp=45.3C,LayerCnt=2,Pkg=com.suzume.portal.dec1212,FrmId=5727
+12-10 20:53:56.754  6739  7677 I Unity   : [DoorBLE] RX 667|OK|706
+12-10 20:53:56.754  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:56.754  6739  7677 I Unity   : 
+12-10 20:53:56.796  6739  7677 I Unity   : [DoorBLE] TX 668|1|Q
+12-10 20:53:56.796  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:56.796  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:56.796  6739  7677 I Unity   : 
+12-10 20:53:56.880  6739  7677 I Unity   : [DoorBLE] RX 668|OK|706
+12-10 20:53:56.880  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:56.880  6739  7677 I Unity   : 
+12-10 20:53:56.907  6739  7677 I Unity   : [DoorBLE] TX 669|1|Q
+12-10 20:53:56.907  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:56.907  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:56.907  6739  7677 I Unity   : 
+12-10 20:53:57.004  6739  7677 I Unity   : [DoorBLE] RX 669|OK|706
+12-10 20:53:57.004  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:57.004  6739  7677 I Unity   : 
+12-10 20:53:57.018  6739  7677 I Unity   : [DoorBLE] TX 670|1|Q
+12-10 20:53:57.018  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:57.018  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:57.018  6739  7677 I Unity   : 
+12-10 20:53:57.072  6739  7740 W APxrRuntime: PXRSDK_PM ENGINE FPS: 72, 217608193559
+12-10 20:53:57.115  6739  7677 I Unity   : [DoorBLE] RX 670|OK|706
+12-10 20:53:57.115  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:57.115  6739  7677 I Unity   : 
+12-10 20:53:57.130  6739  7677 I Unity   : [DoorBLE] TX 671|1|Q
+12-10 20:53:57.130  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:57.130  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:57.130  6739  7677 I Unity   : 
+12-10 20:53:57.169  6739  7677 E SensorClient: Client_edition: 20260707A
+12-10 20:53:57.169  6739  7677 E SensorClient: Controller_Client_info ,pret:221.797215,imut:202.526158,P:0.549409,0.324931,-0.276680,Q:0.994600,0.046473,0.076763,-0.052146,type:0,no_predict:0
+12-10 20:53:57.185  6739  7677 I Unity   : [DoorBLE] RX 671|OK|706
+12-10 20:53:57.185  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:57.185  6739  7677 I Unity   : 
+12-10 20:53:57.240  6739  7677 I Unity   : [DoorBLE] TX 672|1|Q
+12-10 20:53:57.240  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:57.240  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:57.240  6739  7677 I Unity   : 
+12-10 20:53:57.296  6739  7677 I Unity   : [DoorBLE] RX 672|OK|706
+12-10 20:53:57.296  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:57.296  6739  7677 I Unity   : 
+12-10 20:53:57.351  6739  7677 I Unity   : [DoorBLE] TX 673|1|Q
+12-10 20:53:57.351  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:57.351  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:57.351  6739  7677 I Unity   : 
+12-10 20:53:57.421  6739  7677 I Unity   : [DoorBLE] RX 673|OK|706
+12-10 20:53:57.421  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:57.421  6739  7677 I Unity   : 
+12-10 20:53:57.463  6739  7677 I Unity   : [DoorBLE] TX 674|1|Q
+12-10 20:53:57.463  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:57.463  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:57.463  6739  7677 I Unity   : 
+12-10 20:53:57.546  6739  7677 I Unity   : [DoorBLE] RX 674|OK|706
+12-10 20:53:57.546  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:57.546  6739  7677 I Unity   : 
+12-10 20:53:57.574  6739  7677 I Unity   : [DoorBLE] TX 675|1|Q
+12-10 20:53:57.574  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:57.574  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:57.574  6739  7677 I Unity   : 
+12-10 20:53:57.657  6739  7677 I Unity   : [DoorBLE] RX 675|OK|706
+12-10 20:53:57.657  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:57.657  6739  7677 I Unity   : 
+12-10 20:53:57.685  6739  7677 I Unity   : [DoorBLE] TX 676|1|Q
+12-10 20:53:57.685  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:57.685  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:57.685  6739  7677 I Unity   : 
+12-10 20:53:57.757  6739  7762 I PxrMetric: FPS=72/72,MTP=26.07ms,AppSW=off,FrmEarly=0,FrmLate=0,FrmCpu=1.10ms,FrmGpu=4.13ms,FrmTime=5.26ms,ATWGPU=3.04ms,VsyncDelay=1,GPU=46%/350Mhz,GPUTemp=45.6C,LayerCnt=2,Pkg=com.suzume.portal.dec1212,FrmId=5800
+12-10 20:53:57.782  6739  7677 I Unity   : [DoorBLE] RX 676|OK|706
+12-10 20:53:57.782  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:57.782  6739  7677 I Unity   : 
+12-10 20:53:57.796  6739  7677 I Unity   : [DoorBLE] TX 677|1|Q
+12-10 20:53:57.796  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:57.796  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:57.796  6739  7677 I Unity   : 
+12-10 20:53:57.838  6739  7677 I Unity   : [DoorBLE] RX 677|OK|705
+12-10 20:53:57.838  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:57.838  6739  7677 I Unity   : 
+12-10 20:53:57.907  6739  7677 I Unity   : [DoorBLE] TX 678|1|Q
+12-10 20:53:57.907  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:57.907  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:57.907  6739  7677 I Unity   : 
+12-10 20:53:57.963  6739  7677 I Unity   : [DoorBLE] RX 678|OK|706
+12-10 20:53:57.963  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:57.963  6739  7677 I Unity   : 
+12-10 20:53:58.018  6739  7677 I Unity   : [DoorBLE] TX 679|1|Q
+12-10 20:53:58.018  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:58.018  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:58.018  6739  7677 I Unity   : 
+12-10 20:53:58.074  6739  7677 I Unity   : [DoorBLE] RX 679|OK|706
+12-10 20:53:58.074  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:58.074  6739  7677 I Unity   : 
+12-10 20:53:58.086  6739  7740 W APxrRuntime: PXRSDK_PM ENGINE FPS: 72, 218621968403
+12-10 20:53:58.129  6739  7677 I Unity   : [DoorBLE] TX 680|1|Q
+12-10 20:53:58.129  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:58.129  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:58.129  6739  7677 I Unity   : 
+12-10 20:53:58.199  6739  7677 I Unity   : [DoorBLE] RX 680|OK|706
+12-10 20:53:58.199  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:58.199  6739  7677 I Unity   : 
+12-10 20:53:58.241  6739  7677 I Unity   : [DoorBLE] TX 681|1|Q
+12-10 20:53:58.241  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:58.241  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:58.241  6739  7677 I Unity   : 
+12-10 20:53:58.323  6739  7677 I Unity   : [DoorBLE] RX 681|OK|706
+12-10 20:53:58.323  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:58.323  6739  7677 I Unity   : 
+12-10 20:53:58.352  6739  7677 I Unity   : [DoorBLE] TX 682|1|Q
+12-10 20:53:58.352  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:58.352  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:58.352  6739  7677 I Unity   : 
+12-10 20:53:58.435  6739  7677 I Unity   : [DoorBLE] RX 682|OK|706
+12-10 20:53:58.435  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:58.435  6739  7677 I Unity   : 
+12-10 20:53:58.463  6739  7677 I Unity   : [DoorBLE] TX 683|1|Q
+12-10 20:53:58.463  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:58.463  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:58.463  6739  7677 I Unity   : 
+12-10 20:53:58.560  6739  7677 I Unity   : [DoorBLE] RX 683|OK|706
+12-10 20:53:58.560  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:58.560  6739  7677 I Unity   : 
+12-10 20:53:58.574  6739  7677 I Unity   : [DoorBLE] TX 684|1|Q
+12-10 20:53:58.574  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:58.574  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:58.574  6739  7677 I Unity   : 
+12-10 20:53:58.615  6739  7677 I Unity   : [DoorBLE] RX 684|OK|706
+12-10 20:53:58.615  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:58.615  6739  7677 I Unity   : 
+12-10 20:53:58.658  6739  7677 I Unity   : [WorldTracking] time=82.90 origin=Floor state=15 positionBindings=1 rotationBindings=1 raw=(0.02476, 0.86183, -0.11065) cameraLocal=(0.02476, 0.86183, -0.11065) positionErrorMm=0.000 rotationErrorDeg=0.000 cameraWorld=(-0.02476, 0.86183, 2.51065) cameraRotation=(0.87200, -0.08529, 0.11629, 0.46778) stereo=True eyeSeparationMm=71.83 eyeCenterErrorMm=0.00 panelWorld=(0.13244, -0.18405, 1.83666) panelHeadChild=False dragging=False portalWorld=(0.00000, 0.00000, 0.00000) portalHeadChild=False doorState=ready follow=False modelStepMm=0.000 anchorDifferenceMm=0.000 anchorDifferenceDeg=0.000 frameMeanMs=13.89 frameMaxMs=14.42 beforeRenderInputs=145 renderSamples=145 renderPoseErrorMm=0.000
+12-10 20:53:58.658  6739  7677 I Unity   : PortalWorldTracking:LateUpdate()
+12-10 20:53:58.658  6739  7677 I Unity   : 
+12-10 20:53:58.685  6739  7677 I Unity   : [DoorBLE] TX 685|1|Q
+12-10 20:53:58.685  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:58.685  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:58.685  6739  7677 I Unity   : 
+12-10 20:53:58.740  6739  7677 I Unity   : [DoorBLE] RX 685|OK|706
+12-10 20:53:58.740  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:58.740  6739  7677 I Unity   : 
+12-10 20:53:58.771  6739  7762 I PxrMetric: FPS=72/72,MTP=26.19ms,AppSW=off,FrmEarly=0,FrmLate=0,FrmCpu=1.09ms,FrmGpu=4.13ms,FrmTime=5.25ms,ATWGPU=3.05ms,VsyncDelay=1,GPU=46%/350Mhz,GPUTemp=45.6C,LayerCnt=2,Pkg=com.suzume.portal.dec1212,FrmId=5873
+12-10 20:53:58.796  6739  7677 I Unity   : [DoorBLE] TX 686|1|Q
+12-10 20:53:58.796  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:58.796  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:58.796  6739  7677 I Unity   : 
+12-10 20:53:58.867  6739  7677 I Unity   : [DoorBLE] RX 686|OK|706
+12-10 20:53:58.867  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:58.867  6739  7677 I Unity   : 
+12-10 20:53:58.905  6739  7677 E SensorClient: Client_edition: 20260707A
+12-10 20:53:58.905  6739  7677 E SensorClient: Controller_Client_info ,pret:223.533207,imut:202.526158,P:0.549409,0.324931,-0.276680,Q:0.994600,0.046473,0.076763,-0.052146,type:0,no_predict:0
+12-10 20:53:58.907  6739  7677 I Unity   : [DoorBLE] TX 687|1|Q
+12-10 20:53:58.907  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:58.907  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:58.907  6739  7677 I Unity   : 
+12-10 20:53:58.976  6739  7677 I Unity   : [DoorBLE] RX 687|OK|706
+12-10 20:53:58.976  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:58.976  6739  7677 I Unity   : 
+12-10 20:53:59.018  6739  7677 I Unity   : [DoorBLE] TX 688|1|Q
+12-10 20:53:59.018  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:59.018  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:59.018  6739  7677 I Unity   : 
+12-10 20:53:59.100  6739  7740 W APxrRuntime: PXRSDK_PM ENGINE FPS: 72, 219635834184
+12-10 20:53:59.101  6739  7677 I Unity   : [DoorBLE] RX 688|OK|706
+12-10 20:53:59.101  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:59.101  6739  7677 I Unity   : 
+12-10 20:53:59.129  6739  7677 I Unity   : [DoorBLE] TX 689|1|Q
+12-10 20:53:59.129  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:59.129  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:59.129  6739  7677 I Unity   : 
+12-10 20:53:59.226  6739  7677 I Unity   : [DoorBLE] RX 689|OK|706
+12-10 20:53:59.226  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:59.226  6739  7677 I Unity   : 
+12-10 20:53:59.241  6739  7677 I Unity   : [DoorBLE] TX 690|1|Q
+12-10 20:53:59.241  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:59.241  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:59.241  6739  7677 I Unity   : 
+12-10 20:53:59.337  6739  7677 I Unity   : [DoorBLE] RX 690|OK|706
+12-10 20:53:59.337  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:59.337  6739  7677 I Unity   : 
+12-10 20:53:59.351  6739  7677 I Unity   : [DoorBLE] TX 691|1|Q
+12-10 20:53:59.351  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:59.351  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:59.351  6739  7677 I Unity   : 
+12-10 20:53:59.407  6739  7677 I Unity   : [DoorBLE] RX 691|OK|706
+12-10 20:53:59.407  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:59.407  6739  7677 I Unity   : 
+12-10 20:53:59.463  6739  7677 I Unity   : [DoorBLE] TX 692|1|Q
+12-10 20:53:59.463  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:59.463  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:59.463  6739  7677 I Unity   : 
+12-10 20:53:59.518  6739  7677 I Unity   : [DoorBLE] RX 692|OK|706
+12-10 20:53:59.518  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:59.518  6739  7677 I Unity   : 
+12-10 20:53:59.573  6739  7677 I Unity   : [DoorBLE] TX 693|1|Q
+12-10 20:53:59.573  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:59.573  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:59.573  6739  7677 I Unity   : 
+12-10 20:53:59.643  6739  7677 I Unity   : [DoorBLE] RX 693|OK|706
+12-10 20:53:59.643  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:59.643  6739  7677 I Unity   : 
+12-10 20:53:59.685  6739  7677 I Unity   : [DoorBLE] TX 694|1|Q
+12-10 20:53:59.685  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:59.685  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:59.685  6739  7677 I Unity   : 
+12-10 20:53:59.754  6739  7677 I Unity   : [DoorBLE] RX 694|OK|706
+12-10 20:53:59.754  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:59.754  6739  7677 I Unity   : 
+12-10 20:53:59.785  6739  7762 I PxrMetric: FPS=72/72,MTP=26.21ms,AppSW=off,FrmEarly=0,FrmLate=0,FrmCpu=1.10ms,FrmGpu=4.14ms,FrmTime=5.26ms,ATWGPU=3.04ms,VsyncDelay=1,GPU=46%/350Mhz,GPUTemp=45.3C,LayerCnt=2,Pkg=com.suzume.portal.dec1212,FrmId=5946
+12-10 20:53:59.796  6739  7677 I Unity   : [DoorBLE] TX 695|1|Q
+12-10 20:53:59.796  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:59.796  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:59.796  6739  7677 I Unity   : 
+12-10 20:53:59.879  6739  7677 I Unity   : [DoorBLE] RX 695|OK|706
+12-10 20:53:59.879  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:59.879  6739  7677 I Unity   : 
+12-10 20:53:59.907  6739  7677 I Unity   : [DoorBLE] TX 696|1|Q
+12-10 20:53:59.907  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:53:59.907  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:53:59.907  6739  7677 I Unity   : 
+12-10 20:54:00.004  6739  7677 I Unity   : [DoorBLE] RX 696|OK|706
+12-10 20:54:00.004  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:00.004  6739  7677 I Unity   : 
+12-10 20:54:00.018  6739  7677 I Unity   : [DoorBLE] TX 697|1|Q
+12-10 20:54:00.018  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:54:00.018  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:00.018  6739  7677 I Unity   : 
+12-10 20:54:00.114  6739  7740 W APxrRuntime: PXRSDK_PM ENGINE FPS: 72, 220649604444
+12-10 20:54:00.115  6739  7677 I Unity   : [DoorBLE] RX 697|OK|706
+12-10 20:54:00.115  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:00.115  6739  7677 I Unity   : 
+12-10 20:54:00.130  6739  7677 I Unity   : [DoorBLE] TX 698|1|Q
+12-10 20:54:00.130  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:54:00.130  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:00.130  6739  7677 I Unity   : 
+12-10 20:54:00.185  6739  7677 I Unity   : [DoorBLE] RX 698|OK|706
+12-10 20:54:00.185  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:00.185  6739  7677 I Unity   : 
+12-10 20:54:00.241  6739  7677 I Unity   : [DoorBLE] TX 699|1|Q
+12-10 20:54:00.241  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:54:00.241  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:00.241  6739  7677 I Unity   : 
+12-10 20:54:00.296  6739  7677 I Unity   : [DoorBLE] RX 699|OK|706
+12-10 20:54:00.296  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:00.296  6739  7677 I Unity   : 
+12-10 20:54:00.351  6739  7677 I Unity   : [DoorBLE] TX 700|1|Q
+12-10 20:54:00.351  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:54:00.351  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:00.351  6739  7677 I Unity   : 
+12-10 20:54:00.421  6739  7677 I Unity   : [DoorBLE] RX 700|OK|706
+12-10 20:54:00.421  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:00.421  6739  7677 I Unity   : 
+12-10 20:54:00.463  6739  7677 I Unity   : [DoorBLE] TX 701|1|Q
+12-10 20:54:00.463  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:54:00.463  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:00.463  6739  7677 I Unity   : 
+12-10 20:54:00.546  6739  7677 I Unity   : [DoorBLE] RX 701|OK|706
+12-10 20:54:00.546  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:00.546  6739  7677 I Unity   : 
+12-10 20:54:00.574  6739  7677 I Unity   : [DoorBLE] TX 702|1|Q
+12-10 20:54:00.574  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:54:00.574  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:00.574  6739  7677 I Unity   : 
+12-10 20:54:00.641  6739  7677 E SensorClient: Client_edition: 20260707A
+12-10 20:54:00.641  6739  7677 E SensorClient: Controller_Client_info ,pret:225.269199,imut:202.526158,P:0.549409,0.324931,-0.276680,Q:0.994600,0.046473,0.076763,-0.052146,type:0,no_predict:0
+12-10 20:54:00.657  6739  7677 I Unity   : [DoorBLE] RX 702|OK|706
+12-10 20:54:00.657  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:00.657  6739  7677 I Unity   : 
+12-10 20:54:00.671  6739  7677 I Unity   : [WorldTracking] time=84.91 origin=Floor state=15 positionBindings=1 rotationBindings=1 raw=(0.02464, 0.86130, -0.11058) cameraLocal=(0.02464, 0.86130, -0.11058) positionErrorMm=0.000 rotationErrorDeg=0.000 cameraWorld=(-0.02464, 0.86130, 2.51058) cameraRotation=(0.87205, -0.08524, 0.11620, 0.46772) stereo=True eyeSeparationMm=71.83 eyeCenterErrorMm=0.00 panelWorld=(0.13244, -0.18405, 1.83666) panelHeadChild=False dragging=False portalWorld=(0.00000, 0.00000, 0.00000) portalHeadChild=False doorState=ready follow=False modelStepMm=0.000 anchorDifferenceMm=0.000 anchorDifferenceDeg=0.000 frameMeanMs=13.89 frameMaxMs=15.43 beforeRenderInputs=145 renderSamples=145 renderPoseErrorMm=0.000
+12-10 20:54:00.671  6739  7677 I Unity   : PortalWorldTracking:LateUpdate()
+12-10 20:54:00.671  6739  7677 I Unity   : 
+12-10 20:54:00.685  6739  7677 I Unity   : [DoorBLE] TX 703|1|Q
+12-10 20:54:00.685  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:54:00.685  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:00.685  6739  7677 I Unity   : 
+12-10 20:54:00.782  6739  7677 I Unity   : [DoorBLE] RX 703|OK|706
+12-10 20:54:00.782  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:00.782  6739  7677 I Unity   : 
+12-10 20:54:00.796  6739  7677 I Unity   : [DoorBLE] TX 704|1|Q
+12-10 20:54:00.796  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:54:00.796  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:00.796  6739  7677 I Unity   : 
+12-10 20:54:00.799  6739  7762 I PxrMetric: FPS=72/72,MTP=26.05ms,AppSW=off,FrmEarly=0,FrmLate=0,FrmCpu=1.12ms,FrmGpu=4.14ms,FrmTime=5.29ms,ATWGPU=3.05ms,VsyncDelay=1,GPU=46%/350Mhz,GPUTemp=45.6C,LayerCnt=2,Pkg=com.suzume.portal.dec1212,FrmId=6019
+12-10 20:54:00.837  6739  7677 I Unity   : [DoorBLE] RX 704|OK|706
+12-10 20:54:00.837  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:00.837  6739  7677 I Unity   : 
+12-10 20:54:00.907  6739  7677 I Unity   : [DoorBLE] TX 705|1|Q
+12-10 20:54:00.907  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:54:00.907  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:00.907  6739  7677 I Unity   : 
+12-10 20:54:00.962  6739  7677 I Unity   : [DoorBLE] RX 705|OK|706
+12-10 20:54:00.962  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:00.962  6739  7677 I Unity   : 
+12-10 20:54:01.018  6739  7677 I Unity   : [DoorBLE] TX 706|1|Q
+12-10 20:54:01.018  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:54:01.018  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:01.018  6739  7677 I Unity   : 
+12-10 20:54:01.115  6739  7677 I Unity   : [DoorBLE] RX 706|OK|706
+12-10 20:54:01.115  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:01.115  6739  7677 I Unity   : 
+12-10 20:54:01.128  6739  7740 W APxrRuntime: PXRSDK_PM ENGINE FPS: 72, 221663523401
+12-10 20:54:01.129  6739  7677 I Unity   : [DoorBLE] TX 707|1|Q
+12-10 20:54:01.129  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:54:01.129  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:01.129  6739  7677 I Unity   : 
+12-10 20:54:01.170  6739  7677 I Unity   : [DoorBLE] RX 707|OK|706
+12-10 20:54:01.170  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:01.170  6739  7677 I Unity   : 
+12-10 20:54:01.240  6739  7677 I Unity   : [DoorBLE] TX 708|1|Q
+12-10 20:54:01.240  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:54:01.240  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:01.240  6739  7677 I Unity   : 
+12-10 20:54:01.296  6739  7677 I Unity   : [DoorBLE] RX 708|OK|706
+12-10 20:54:01.296  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:01.296  6739  7677 I Unity   : 
+12-10 20:54:01.351  6739  7677 I Unity   : [DoorBLE] TX 709|1|Q
+12-10 20:54:01.351  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:54:01.351  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:01.351  6739  7677 I Unity   : 
+12-10 20:54:01.407  6739  7677 I Unity   : [DoorBLE] RX 709|OK|706
+12-10 20:54:01.407  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:01.407  6739  7677 I Unity   : 
+12-10 20:54:01.462  6739  7677 I Unity   : [DoorBLE] TX 710|1|Q
+12-10 20:54:01.462  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:54:01.462  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:01.462  6739  7677 I Unity   : 
+12-10 20:54:01.532  6739  7677 I Unity   : [DoorBLE] RX 710|OK|706
+12-10 20:54:01.532  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:01.532  6739  7677 I Unity   : 
+12-10 20:54:01.573  6739  7677 I Unity   : [DoorBLE] TX 711|1|Q
+12-10 20:54:01.573  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:54:01.573  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:01.573  6739  7677 I Unity   : 
+12-10 20:54:01.657  6739  7677 I Unity   : [DoorBLE] RX 711|OK|706
+12-10 20:54:01.657  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:01.657  6739  7677 I Unity   : 
+12-10 20:54:01.685  6739  7677 I Unity   : [DoorBLE] TX 712|1|Q
+12-10 20:54:01.685  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:54:01.685  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:01.685  6739  7677 I Unity   : 
+12-10 20:54:01.768  6739  7677 I Unity   : [DoorBLE] RX 712|OK|706
+12-10 20:54:01.768  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:01.768  6739  7677 I Unity   : 
+12-10 20:54:01.796  6739  7677 I Unity   : [DoorBLE] TX 713|1|Q
+12-10 20:54:01.796  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:54:01.796  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:01.796  6739  7677 I Unity   : 
+12-10 20:54:01.812  6739  7762 I PxrMetric: FPS=72/72,MTP=26.14ms,AppSW=off,FrmEarly=0,FrmLate=0,FrmCpu=1.08ms,FrmGpu=4.13ms,FrmTime=5.24ms,ATWGPU=3.05ms,VsyncDelay=1,GPU=47%/350Mhz,GPUTemp=45.6C,LayerCnt=2,Pkg=com.suzume.portal.dec1212,FrmId=6092
+12-10 20:54:01.893  6739  7677 I Unity   : [DoorBLE] RX 713|OK|706
+12-10 20:54:01.893  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:01.893  6739  7677 I Unity   : 
+12-10 20:54:01.906  6739  7677 I Unity   : [DoorBLE] TX 714|1|Q
+12-10 20:54:01.906  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:54:01.906  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:01.906  6739  7677 I Unity   : 
+12-10 20:54:01.948  6739  7677 I Unity   : [DoorBLE] RX 714|OK|705
+12-10 20:54:01.948  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:01.948  6739  7677 I Unity   : 
+12-10 20:54:02.018  6739  7677 I Unity   : [DoorBLE] TX 715|1|Q
+12-10 20:54:02.018  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:54:02.018  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:02.018  6739  7677 I Unity   : 
+12-10 20:54:02.073  6739  7677 I Unity   : [DoorBLE] RX 715|OK|706
+12-10 20:54:02.073  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:02.073  6739  7677 I Unity   : 
+12-10 20:54:02.129  6739  7677 I Unity   : [DoorBLE] TX 716|1|Q
+12-10 20:54:02.129  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:54:02.129  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:02.129  6739  7677 I Unity   : 
+12-10 20:54:02.142  6739  7740 W APxrRuntime: PXRSDK_PM ENGINE FPS: 72, 222677258818
+12-10 20:54:02.184  6739  7677 I Unity   : [DoorBLE] RX 716|OK|706
+12-10 20:54:02.184  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:02.184  6739  7677 I Unity   : 
+12-10 20:54:02.241  6739  7677 I Unity   : [DoorBLE] TX 717|1|Q
+12-10 20:54:02.241  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:54:02.241  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:02.241  6739  7677 I Unity   : 
+12-10 20:54:02.309  6739  7677 I Unity   : [DoorBLE] RX 717|OK|706
+12-10 20:54:02.309  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:02.309  6739  7677 I Unity   : 
+12-10 20:54:02.351  6739  7677 I Unity   : [DoorBLE] TX 718|1|Q
+12-10 20:54:02.351  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:54:02.351  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:02.351  6739  7677 I Unity   : 
+12-10 20:54:02.378  6739  7677 E SensorClient: Client_edition: 20260707A
+12-10 20:54:02.378  6739  7677 E SensorClient: Controller_Client_info ,pret:227.019079,imut:202.526158,P:0.549409,0.324931,-0.276680,Q:0.994600,0.046473,0.076763,-0.052146,type:0,no_predict:0
+12-10 20:54:02.434  6739  7677 I Unity   : [DoorBLE] RX 718|OK|706
+12-10 20:54:02.434  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:02.434  6739  7677 I Unity   : 
+12-10 20:54:02.462  6739  7677 I Unity   : [DoorBLE] TX 719|1|Q
+12-10 20:54:02.462  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:54:02.462  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:02.462  6739  7677 I Unity   : 
+12-10 20:54:02.546  6739  7677 I Unity   : [DoorBLE] RX 719|OK|706
+12-10 20:54:02.546  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:02.546  6739  7677 I Unity   : 
+12-10 20:54:02.574  6739  7677 I Unity   : [DoorBLE] TX 720|1|Q
+12-10 20:54:02.574  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:54:02.574  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:02.574  6739  7677 I Unity   : 
+12-10 20:54:02.671  6739  7677 I Unity   : [DoorBLE] RX 720|OK|706
+12-10 20:54:02.671  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:02.671  6739  7677 I Unity   : 
+12-10 20:54:02.672  6739  7677 I Unity   : [WorldTracking] time=86.91 origin=Floor state=15 positionBindings=1 rotationBindings=1 raw=(0.02448, 0.86137, -0.11061) cameraLocal=(0.02448, 0.86137, -0.11061) positionErrorMm=0.000 rotationErrorDeg=0.000 cameraWorld=(-0.02448, 0.86137, 2.51061) cameraRotation=(0.87204, -0.08527, 0.11621, 0.46772) stereo=True eyeSeparationMm=71.83 eyeCenterErrorMm=0.00 panelWorld=(0.13244, -0.18405, 1.83666) panelHeadChild=False dragging=False portalWorld=(0.00000, 0.00000, 0.00000) portalHeadChild=False doorState=ready follow=False modelStepMm=0.000 anchorDifferenceMm=0.000 anchorDifferenceDeg=0.000 frameMeanMs=13.89 frameMaxMs=15.00 beforeRenderInputs=144 renderSamples=144 renderPoseErrorMm=0.000
+12-10 20:54:02.672  6739  7677 I Unity   : PortalWorldTracking:LateUpdate()
+12-10 20:54:02.672  6739  7677 I Unity   : 
+12-10 20:54:02.685  6739  7677 I Unity   : [DoorBLE] TX 721|1|Q
+12-10 20:54:02.685  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:54:02.685  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:02.685  6739  7677 I Unity   : 
+12-10 20:54:02.726  6739  7677 I Unity   : [DoorBLE] RX 721|OK|706
+12-10 20:54:02.726  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:02.726  6739  7677 I Unity   : 
+12-10 20:54:02.796  6739  7677 I Unity   : [DoorBLE] TX 722|1|Q
+12-10 20:54:02.796  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:54:02.796  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:02.796  6739  7677 I Unity   : 
+12-10 20:54:02.826  6739  7762 I PxrMetric: FPS=72/72,MTP=26.17ms,AppSW=off,FrmEarly=0,FrmLate=0,FrmCpu=1.09ms,FrmGpu=4.13ms,FrmTime=5.24ms,ATWGPU=3.04ms,VsyncDelay=1,GPU=47%/350Mhz,GPUTemp=45.6C,LayerCnt=2,Pkg=com.suzume.portal.dec1212,FrmId=6165
+12-10 20:54:02.851  6739  7677 I Unity   : [DoorBLE] RX 722|OK|706
+12-10 20:54:02.851  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:02.851  6739  7677 I Unity   : 
+12-10 20:54:02.907  6739  7677 I Unity   : [DoorBLE] TX 723|1|Q
+12-10 20:54:02.907  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:54:02.907  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:02.907  6739  7677 I Unity   : 
+12-10 20:54:02.976  6739  7677 I Unity   : [DoorBLE] RX 723|OK|706
+12-10 20:54:02.976  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:02.976  6739  7677 I Unity   : 
+12-10 20:54:03.018  6739  7677 I Unity   : [DoorBLE] TX 724|1|Q
+12-10 20:54:03.018  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:54:03.018  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:03.018  6739  7677 I Unity   : 
+12-10 20:54:03.087  6739  7677 I Unity   : [DoorBLE] RX 724|OK|706
+12-10 20:54:03.087  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:03.087  6739  7677 I Unity   : 
+12-10 20:54:03.129  6739  7677 I Unity   : [DoorBLE] TX 725|1|Q
+12-10 20:54:03.129  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:54:03.129  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:03.129  6739  7677 I Unity   : 
+12-10 20:54:03.155  6739  7740 W APxrRuntime: PXRSDK_PM ENGINE FPS: 72, 223691012515
+12-10 20:54:03.213  6739  7677 I Unity   : [DoorBLE] RX 725|OK|706
+12-10 20:54:03.213  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:03.213  6739  7677 I Unity   : 
+12-10 20:54:03.240  6739  7677 I Unity   : [DoorBLE] TX 726|1|Q
+12-10 20:54:03.240  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:54:03.240  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:03.240  6739  7677 I Unity   : 
+12-10 20:54:03.337  6739  7677 I Unity   : [DoorBLE] RX 726|OK|706
+12-10 20:54:03.337  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:03.337  6739  7677 I Unity   : 
+12-10 20:54:03.351  6739  7677 I Unity   : [DoorBLE] TX 727|1|Q
+12-10 20:54:03.351  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:54:03.351  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:03.351  6739  7677 I Unity   : 
+12-10 20:54:03.448  6739  7677 I Unity   : [DoorBLE] RX 727|OK|706
+12-10 20:54:03.448  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:03.448  6739  7677 I Unity   : 
+12-10 20:54:03.462  6739  7677 I Unity   : [DoorBLE] TX 728|1|Q
+12-10 20:54:03.462  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:54:03.462  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:03.462  6739  7677 I Unity   : 
+12-10 20:54:03.518  6739  7677 I Unity   : [DoorBLE] RX 728|OK|706
+12-10 20:54:03.518  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:03.518  6739  7677 I Unity   : 
+12-10 20:54:03.573  6739  7677 I Unity   : [DoorBLE] TX 729|1|Q
+12-10 20:54:03.573  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:54:03.573  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:03.573  6739  7677 I Unity   : 
+12-10 20:54:03.629  6739  7677 I Unity   : [DoorBLE] RX 729|OK|706
+12-10 20:54:03.629  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:03.629  6739  7677 I Unity   : 
+12-10 20:54:03.684  6739  7677 I Unity   : [DoorBLE] TX 730|1|Q
+12-10 20:54:03.684  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:54:03.684  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:03.684  6739  7677 I Unity   : 
+12-10 20:54:03.754  6739  7677 I Unity   : [DoorBLE] RX 730|OK|706
+12-10 20:54:03.754  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:03.754  6739  7677 I Unity   : 
+12-10 20:54:03.796  6739  7677 I Unity   : [DoorBLE] TX 731|1|Q
+12-10 20:54:03.796  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:54:03.796  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:03.796  6739  7677 I Unity   : 
+12-10 20:54:03.840  6739  7762 I PxrMetric: FPS=72/72,MTP=26.14ms,AppSW=off,FrmEarly=0,FrmLate=0,FrmCpu=1.06ms,FrmGpu=4.14ms,FrmTime=5.22ms,ATWGPU=3.04ms,VsyncDelay=1,GPU=47%/350Mhz,GPUTemp=45.3C,LayerCnt=2,Pkg=com.suzume.portal.dec1212,FrmId=6238
+12-10 20:54:03.865  6739  7677 I Unity   : [DoorBLE] RX 731|OK|706
+12-10 20:54:03.865  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:03.865  6739  7677 I Unity   : 
+12-10 20:54:03.907  6739  7677 I Unity   : [DoorBLE] TX 732|1|Q
+12-10 20:54:03.907  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:54:03.907  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:03.907  6739  7677 I Unity   : 
+12-10 20:54:03.990  6739  7677 I Unity   : [DoorBLE] RX 732|OK|706
+12-10 20:54:03.990  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:03.990  6739  7677 I Unity   : 
+12-10 20:54:04.018  6739  7677 I Unity   : [DoorBLE] TX 733|1|Q
+12-10 20:54:04.018  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:54:04.018  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:04.018  6739  7677 I Unity   : 
+12-10 20:54:04.114  6739  7677 E SensorClient: Client_edition: 20260707A
+12-10 20:54:04.114  6739  7677 E SensorClient: Controller_Client_info ,pret:228.755071,imut:202.526158,P:0.549409,0.324931,-0.276680,Q:0.994600,0.046473,0.076763,-0.052146,type:0,no_predict:0
+12-10 20:54:04.115  6739  7677 I Unity   : [DoorBLE] RX 733|OK|706
+12-10 20:54:04.115  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:04.115  6739  7677 I Unity   : 
+12-10 20:54:04.129  6739  7677 I Unity   : [DoorBLE] TX 734|1|Q
+12-10 20:54:04.129  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:54:04.129  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:04.129  6739  7677 I Unity   : 
+12-10 20:54:04.169  6739  7740 W APxrRuntime: PXRSDK_PM ENGINE FPS: 72, 224704953400
+12-10 20:54:04.170  6739  7677 I Unity   : [DoorBLE] RX 734|OK|706
+12-10 20:54:04.170  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:04.170  6739  7677 I Unity   : 
+12-10 20:54:04.241  6739  7677 I Unity   : [DoorBLE] TX 735|1|Q
+12-10 20:54:04.241  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:54:04.241  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:04.241  6739  7677 I Unity   : 
+12-10 20:54:04.295  6739  7677 I Unity   : [DoorBLE] RX 735|OK|706
+12-10 20:54:04.295  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:04.295  6739  7677 I Unity   : 
+12-10 20:54:04.351  6739  7677 I Unity   : [DoorBLE] TX 736|1|Q
+12-10 20:54:04.351  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:54:04.351  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:04.351  6739  7677 I Unity   : 
+12-10 20:54:04.406  6739  7677 I Unity   : [DoorBLE] RX 736|OK|706
+12-10 20:54:04.406  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:04.406  6739  7677 I Unity   : 
+12-10 20:54:04.463  6739  7677 I Unity   : [DoorBLE] TX 737|1|Q
+12-10 20:54:04.463  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:54:04.463  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:04.463  6739  7677 I Unity   : 
+12-10 20:54:04.532  6739  7677 I Unity   : [DoorBLE] RX 737|OK|706
+12-10 20:54:04.532  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:04.532  6739  7677 I Unity   : 
+12-10 20:54:04.573  6739  7677 I Unity   : [DoorBLE] TX 738|1|Q
+12-10 20:54:04.573  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:54:04.573  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:04.573  6739  7677 I Unity   : 
+12-10 20:54:04.656  6739  7677 I Unity   : [DoorBLE] RX 738|OK|706
+12-10 20:54:04.656  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:04.656  6739  7677 I Unity   : 
+12-10 20:54:04.685  6739  7677 I Unity   : [DoorBLE] TX 739|1|Q
+12-10 20:54:04.685  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:54:04.685  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:04.685  6739  7677 I Unity   : 
+12-10 20:54:04.685  6739  7677 I Unity   : [WorldTracking] time=88.92 origin=Floor state=15 positionBindings=1 rotationBindings=1 raw=(0.02456, 0.86114, -0.11063) cameraLocal=(0.02456, 0.86114, -0.11063) positionErrorMm=0.000 rotationErrorDeg=0.000 cameraWorld=(-0.02456, 0.86114, 2.51063) cameraRotation=(0.87209, -0.08527, 0.11618, 0.46764) stereo=True eyeSeparationMm=71.83 eyeCenterErrorMm=0.02 panelWorld=(0.13244, -0.18405, 1.83666) panelHeadChild=False dragging=False portalWorld=(0.00000, 0.00000, 0.00000) portalHeadChild=False doorState=ready follow=False modelStepMm=0.000 anchorDifferenceMm=0.000 anchorDifferenceDeg=0.000 frameMeanMs=13.89 frameMaxMs=14.79 beforeRenderInputs=145 renderSamples=145 renderPoseErrorMm=0.000
+12-10 20:54:04.685  6739  7677 I Unity   : PortalWorldTracking:LateUpdate()
+12-10 20:54:04.685  6739  7677 I Unity   : 
+12-10 20:54:04.768  6739  7677 I Unity   : [DoorBLE] RX 739|OK|706
+12-10 20:54:04.768  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:04.768  6739  7677 I Unity   : 
+12-10 20:54:04.796  6739  7677 I Unity   : [DoorBLE] TX 740|1|Q
+12-10 20:54:04.796  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:54:04.796  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:04.796  6739  7677 I Unity   : 
+12-10 20:54:04.854  6739  7762 I PxrMetric: FPS=72/72,MTP=26.21ms,AppSW=off,FrmEarly=0,FrmLate=0,FrmCpu=1.09ms,FrmGpu=4.14ms,FrmTime=5.25ms,ATWGPU=3.04ms,VsyncDelay=1,GPU=46%/350Mhz,GPUTemp=45.6C,LayerCnt=2,Pkg=com.suzume.portal.dec1212,FrmId=6311
+12-10 20:54:04.892  6739  7677 I Unity   : [DoorBLE] RX 740|OK|706
+12-10 20:54:04.892  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:04.892  6739  7677 I Unity   : 
+12-10 20:54:04.907  6739  7677 I Unity   : [DoorBLE] TX 741|1|Q
+12-10 20:54:04.907  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:54:04.907  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:04.907  6739  7677 I Unity   : 
+12-10 20:54:04.962  6739  7677 I Unity   : [DoorBLE] RX 741|OK|706
+12-10 20:54:04.962  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:04.962  6739  7677 I Unity   : 
+12-10 20:54:05.018  6739  7677 I Unity   : [DoorBLE] TX 742|1|Q
+12-10 20:54:05.018  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:54:05.018  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:05.018  6739  7677 I Unity   : 
+12-10 20:54:05.073  6739  7677 I Unity   : [DoorBLE] RX 742|OK|706
+12-10 20:54:05.073  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:05.073  6739  7677 I Unity   : 
+12-10 20:54:05.129  6739  7677 I Unity   : [DoorBLE] TX 743|1|Q
+12-10 20:54:05.129  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:54:05.129  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:05.129  6739  7677 I Unity   : 
+12-10 20:54:05.183  6739  7740 W APxrRuntime: PXRSDK_PM ENGINE FPS: 72, 225718683921
+12-10 20:54:05.198  6739  7677 I Unity   : [DoorBLE] RX 743|OK|706
+12-10 20:54:05.198  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:05.198  6739  7677 I Unity   : 
+12-10 20:54:05.240  6739  7677 I Unity   : [DoorBLE] TX 744|1|Q
+12-10 20:54:05.240  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:54:05.240  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:05.240  6739  7677 I Unity   : 
+12-10 20:54:05.309  6739  7677 I Unity   : [DoorBLE] RX 744|OK|706
+12-10 20:54:05.309  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:05.309  6739  7677 I Unity   : 
+12-10 20:54:05.351  6739  7677 I Unity   : [DoorBLE] TX 745|1|Q
+12-10 20:54:05.351  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:54:05.351  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:05.351  6739  7677 I Unity   : 
+12-10 20:54:05.434  6739  7677 I Unity   : [DoorBLE] RX 745|OK|706
+12-10 20:54:05.434  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:05.434  6739  7677 I Unity   : 
+12-10 20:54:05.462  6739  7677 I Unity   : [DoorBLE] TX 746|1|Q
+12-10 20:54:05.462  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:54:05.462  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:05.462  6739  7677 I Unity   : 
+12-10 20:54:05.545  6739  7677 I Unity   : [DoorBLE] RX 746|OK|706
+12-10 20:54:05.545  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:05.545  6739  7677 I Unity   : 
+12-10 20:54:05.573  6739  7677 I Unity   : [DoorBLE] TX 747|1|Q
+12-10 20:54:05.573  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:54:05.573  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:05.573  6739  7677 I Unity   : 
+12-10 20:54:05.670  6739  7677 I Unity   : [DoorBLE] RX 747|OK|706
+12-10 20:54:05.670  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:05.670  6739  7677 I Unity   : 
+12-10 20:54:05.684  6739  7677 I Unity   : [DoorBLE] TX 748|1|Q
+12-10 20:54:05.684  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:54:05.684  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:05.684  6739  7677 I Unity   : 
+12-10 20:54:05.726  6739  7677 I Unity   : [DoorBLE] RX 748|OK|706
+12-10 20:54:05.726  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:05.726  6739  7677 I Unity   : 
+12-10 20:54:05.796  6739  7677 I Unity   : [DoorBLE] TX 749|1|Q
+12-10 20:54:05.796  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:54:05.796  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:05.796  6739  7677 I Unity   : 
+12-10 20:54:05.850  6739  7677 E SensorClient: Client_edition: 20260707A
+12-10 20:54:05.850  6739  7677 E SensorClient: Controller_Client_info ,pret:230.491063,imut:202.526158,P:0.549409,0.324931,-0.276680,Q:0.994600,0.046473,0.076763,-0.052146,type:0,no_predict:0
+12-10 20:54:05.851  6739  7677 I Unity   : [DoorBLE] RX 749|OK|706
+12-10 20:54:05.851  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:05.851  6739  7677 I Unity   : 
+12-10 20:54:05.854  6739  7762 I PxrMetric: FPS=72/72,MTP=26.15ms,AppSW=off,FrmEarly=0,FrmLate=0,FrmCpu=1.08ms,FrmGpu=4.13ms,FrmTime=5.23ms,ATWGPU=3.04ms,VsyncDelay=1,GPU=46%/350Mhz,GPUTemp=45.6C,LayerCnt=2,Pkg=com.suzume.portal.dec1212,FrmId=6383
+12-10 20:54:05.907  6739  7677 I Unity   : [DoorBLE] TX 750|1|Q
+12-10 20:54:05.907  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:54:05.907  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:05.907  6739  7677 I Unity   : 
+12-10 20:54:05.976  6739  7677 I Unity   : [DoorBLE] RX 750|OK|706
+12-10 20:54:05.976  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:05.976  6739  7677 I Unity   : 
+12-10 20:54:06.018  6739  7677 I Unity   : [DoorBLE] TX 751|1|Q
+12-10 20:54:06.018  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:54:06.018  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:06.018  6739  7677 I Unity   : 
+12-10 20:54:06.087  6739  7677 I Unity   : [DoorBLE] RX 751|OK|706
+12-10 20:54:06.087  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:06.087  6739  7677 I Unity   : 
+12-10 20:54:06.129  6739  7677 I Unity   : [DoorBLE] TX 752|1|Q
+12-10 20:54:06.129  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:54:06.129  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:06.129  6739  7677 I Unity   : 
+12-10 20:54:06.197  6739  7740 W APxrRuntime: PXRSDK_PM ENGINE FPS: 72, 226732573868
+12-10 20:54:06.213  6739  7677 I Unity   : [DoorBLE] RX 752|OK|706
+12-10 20:54:06.213  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:06.213  6739  7677 I Unity   : 
+12-10 20:54:06.240  6739  7677 I Unity   : [DoorBLE] TX 753|1|Q
+12-10 20:54:06.240  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:54:06.240  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:06.240  6739  7677 I Unity   : 
+12-10 20:54:06.337  6739  7677 I Unity   : [DoorBLE] RX 753|OK|706
+12-10 20:54:06.337  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:06.337  6739  7677 I Unity   : 
+12-10 20:54:06.351  6739  7677 I Unity   : [DoorBLE] TX 754|1|Q
+12-10 20:54:06.351  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:54:06.351  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:06.351  6739  7677 I Unity   : 
+12-10 20:54:06.448  6739  7677 I Unity   : [DoorBLE] RX 754|OK|706
+12-10 20:54:06.448  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:06.448  6739  7677 I Unity   : 
+12-10 20:54:06.462  6739  7677 I Unity   : [DoorBLE] TX 755|1|Q
+12-10 20:54:06.462  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:54:06.462  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:06.462  6739  7677 I Unity   : 
+12-10 20:54:06.517  6739  7677 I Unity   : [DoorBLE] RX 755|OK|706
+12-10 20:54:06.517  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:06.517  6739  7677 I Unity   : 
+12-10 20:54:06.573  6739  7677 I Unity   : [DoorBLE] TX 756|1|Q
+12-10 20:54:06.573  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:54:06.573  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:06.573  6739  7677 I Unity   : 
+12-10 20:54:06.643  6739  7677 I Unity   : [DoorBLE] RX 756|OK|706
+12-10 20:54:06.643  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:06.643  6739  7677 I Unity   : 
+12-10 20:54:06.684  6739  7677 I Unity   : [DoorBLE] TX 757|1|Q
+12-10 20:54:06.684  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:54:06.684  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:06.684  6739  7677 I Unity   : 
+12-10 20:54:06.699  6739  7677 I Unity   : [WorldTracking] time=90.94 origin=Floor state=15 positionBindings=1 rotationBindings=1 raw=(0.02475, 0.86123, -0.11077) cameraLocal=(0.02475, 0.86123, -0.11077) positionErrorMm=0.000 rotationErrorDeg=0.000 cameraWorld=(-0.02475, 0.86123, 2.51077) cameraRotation=(0.87206, -0.08529, 0.11624, 0.46767) stereo=True eyeSeparationMm=71.83 eyeCenterErrorMm=0.00 panelWorld=(0.13244, -0.18405, 1.83666) panelHeadChild=False dragging=False portalWorld=(0.00000, 0.00000, 0.00000) portalHeadChild=False doorState=ready follow=False modelStepMm=0.000 anchorDifferenceMm=0.000 anchorDifferenceDeg=0.000 frameMeanMs=13.89 frameMaxMs=14.96 beforeRenderInputs=145 renderSamples=145 renderPoseErrorMm=0.000
+12-10 20:54:06.699  6739  7677 I Unity   : PortalWorldTracking:LateUpdate()
+12-10 20:54:06.699  6739  7677 I Unity   : 
+12-10 20:54:06.753  6739  7677 I Unity   : [DoorBLE] RX 757|OK|706
+12-10 20:54:06.753  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:06.753  6739  7677 I Unity   : 
+12-10 20:54:06.795  6739  7677 I Unity   : [DoorBLE] TX 758|1|Q
+12-10 20:54:06.795  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:54:06.795  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:06.795  6739  7677 I Unity   : 
+12-10 20:54:06.868  6739  7762 I PxrMetric: FPS=72/72,MTP=26.02ms,AppSW=off,FrmEarly=0,FrmLate=0,FrmCpu=1.07ms,FrmGpu=4.14ms,FrmTime=5.23ms,ATWGPU=3.05ms,VsyncDelay=1,GPU=47%/350Mhz,GPUTemp=45.3C,LayerCnt=2,Pkg=com.suzume.portal.dec1212,FrmId=6456
+12-10 20:54:06.879  6739  7677 I Unity   : [DoorBLE] RX 758|OK|706
+12-10 20:54:06.879  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:06.879  6739  7677 I Unity   : 
+12-10 20:54:06.906  6739  7677 I Unity   : [DoorBLE] TX 759|1|Q
+12-10 20:54:06.906  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:54:06.906  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:06.906  6739  7677 I Unity   : 
+12-10 20:54:06.990  6739  7677 I Unity   : [DoorBLE] RX 759|OK|706
+12-10 20:54:06.990  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:06.990  6739  7677 I Unity   : 
+12-10 20:54:07.018  6739  7677 I Unity   : [DoorBLE] TX 760|1|Q
+12-10 20:54:07.018  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:54:07.018  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:07.018  6739  7677 I Unity   : 
+12-10 20:54:07.114  6739  7677 I Unity   : [DoorBLE] RX 760|OK|706
+12-10 20:54:07.114  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:07.114  6739  7677 I Unity   : 
+12-10 20:54:07.129  6739  7677 I Unity   : [DoorBLE] TX 761|1|Q
+12-10 20:54:07.129  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:54:07.129  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:07.129  6739  7677 I Unity   : 
+12-10 20:54:07.170  6739  7677 I Unity   : [DoorBLE] RX 761|OK|706
+12-10 20:54:07.170  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:07.170  6739  7677 I Unity   : 
+12-10 20:54:07.211  6739  7740 W APxrRuntime: PXRSDK_PM ENGINE FPS: 72, 227746345066
+12-10 20:54:07.240  6739  7677 I Unity   : [DoorBLE] TX 762|1|Q
+12-10 20:54:07.240  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:54:07.240  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:07.240  6739  7677 I Unity   : 
+12-10 20:54:07.295  6739  7677 I Unity   : [DoorBLE] RX 762|OK|706
+12-10 20:54:07.295  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:07.295  6739  7677 I Unity   : 
+12-10 20:54:07.351  6739  7677 I Unity   : [DoorBLE] TX 763|1|Q
+12-10 20:54:07.351  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:54:07.351  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:07.351  6739  7677 I Unity   : 
+12-10 20:54:07.407  6739  7677 I Unity   : [DoorBLE] RX 763|OK|706
+12-10 20:54:07.407  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:07.407  6739  7677 I Unity   : 
+12-10 20:54:07.462  6739  7677 I Unity   : [DoorBLE] TX 764|1|Q
+12-10 20:54:07.462  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:54:07.462  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:07.462  6739  7677 I Unity   : 
+12-10 20:54:07.531  6739  7677 I Unity   : [DoorBLE] RX 764|OK|706
+12-10 20:54:07.531  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:07.531  6739  7677 I Unity   : 
+12-10 20:54:07.573  6739  7677 I Unity   : [DoorBLE] TX 765|1|Q
+12-10 20:54:07.573  6739  7677 I Unity   : PicoDoorBleLink:Transmit(String)
+12-10 20:54:07.573  6739  7677 I Unity   : PicoDoorBleLink:Update()
+12-10 20:54:07.573  6739  7677 I Unity   : 
+12-10 20:54:07.586  6739  7677 E SensorClient: Client_edition: 20260707A
+12-10 20:54:07.586  6739  7677 E SensorClient: Controller_Client_info ,pret:232.227055,imut:202.526158,P:0.549409,0.324931,-0.276680,Q:0.994600,0.046473,0.076763,-0.052146,type:0,no_predict:0

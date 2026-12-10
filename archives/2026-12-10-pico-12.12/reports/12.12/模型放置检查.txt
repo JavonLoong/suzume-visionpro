@@ -1,0 +1,60 @@
+PASS real UI action creates an editable model without BLE or recognition
+PASS placement hides the central settings panel
+PASS placement has independent full-model display
+PASS preview does not invent an angle or a verified door
+PASS physical door mask cannot hide the preview
+PASS preview disables aperture stencil writer
+PASS preview includes PrintedLandscape
+PASS PrintedLandscape has visible renderers
+PASS preview includes DoorAssembly
+PASS DoorAssembly has visible renderers
+PASS preview includes RigidHingeCompensation_v32
+PASS RigidHingeCompensation_v32 has visible renderers
+PASS placement does not substitute the flower world for the printed landscape
+PASS printed assembly contains Base_
+PASS printed assembly contains Building_
+PASS printed assembly contains Steel_
+PASS printed assembly contains Water_
+PASS printed assembly contains Leaves_
+PASS printed assembly contains Trunk_
+PASS all 32 printed parts, 50 tree parts and water are included
+PASS preview shows one complete door leaf without overlapping duplicate
+PASS printed base retains the known 500 mm diameter
+PASS real rendered view changes by 1359815 pixels after placement
+PASS move rotation and scale operate during unobstructed preview
+PASS whole-model transform includes PortalMask
+PASS whole-model transform includes DoorAssembly
+PASS whole-model transform includes RigidHingeCompensation_v32
+PASS whole-model transform includes DreamWorld
+PASS whole-model transform includes SuzumeCharacter
+PASS whole-model transform includes OutsideReferenceFloor
+PASS whole-model transform includes PrintedLandscape
+PASS lock completes without physical anchor hardware
+PASS lock restores normal door masking
+PASS locking keeps the complete landscape visible
+PASS door angle rotates the independent leaf
+PASS door angle does not move water trees or ring
+PASS preview preserves original display configuration
+PASS saved model can be adjusted again
+PASS placement has independent full-model display
+PASS preview does not invent an angle or a verified door
+PASS physical door mask cannot hide the preview
+PASS preview disables aperture stencil writer
+PASS preview includes PrintedLandscape
+PASS PrintedLandscape has visible renderers
+PASS preview includes DoorAssembly
+PASS DoorAssembly has visible renderers
+PASS preview includes RigidHingeCompensation_v32
+PASS RigidHingeCompensation_v32 has visible renderers
+PASS placement does not substitute the flower world for the printed landscape
+PASS printed assembly contains Base_
+PASS printed assembly contains Building_
+PASS printed assembly contains Steel_
+PASS printed assembly contains Water_
+PASS printed assembly contains Leaves_
+PASS printed assembly contains Trunk_
+PASS all 32 printed parts, 50 tree parts and water are included
+PASS preview shows one complete door leaf without overlapping duplicate
+PASS existing controller navigation and motor exclusion regression
+PASS world lock, follow, back-side adjustment and pending anchor regression
+PASS motor protocol snapshot regression

@@ -1,0 +1,598 @@
+{
+  "assets": [
+    {
+      "name": "tree_small_02",
+      "source": "https://polyhaven.com/a/tree_small_02",
+      "license": "CC0",
+      "parts": [
+        {
+          "mesh": "tree_small_02_0",
+          "sourceTriangles": 94814,
+          "triangles": 6498,
+          "alpha": false,
+          "diffuse": "tree_small_02_branch_diff_1k",
+          "normal": "tree_small_02_branch_nor_gl_1k",
+          "arm": "tree_small_02_branch_arm_1k"
+        },
+        {
+          "mesh": "tree_small_02_1",
+          "sourceTriangles": 1939380,
+          "triangles": 60500,
+          "alpha": true,
+          "diffuse": "tree_small_02_leaves_diff_1k",
+          "normal": "tree_small_02_leaves_nor_gl_1k",
+          "arm": "tree_small_02_leaves_arm_1k",
+          "conversion": "per-leaf planar approximation; preserve every connected leaf and original UV"
+        },
+        {
+          "mesh": "tree_small_02_2",
+          "sourceTriangles": 28293,
+          "triangles": 4000,
+          "alpha": false,
+          "diffuse": "tree_small_02_diff_1k",
+          "normal": "tree_small_02_nor_gl_1k",
+          "arm": "tree_small_02_arm_1k"
+        }
+      ],
+      "height": 4.556740965694189,
+      "width": 2.916700005531311,
+      "minZ": -0.02410384640097618
+    },
+    {
+      "name": "island_tree_02",
+      "source": "https://polyhaven.com/a/island_tree_02",
+      "license": "CC0",
+      "parts": [
+        {
+          "mesh": "island_tree_02_0",
+          "sourceTriangles": 27297,
+          "triangles": 4000,
+          "alpha": false,
+          "diffuse": "island_tree_02_diff_1k",
+          "normal": "island_tree_02_nor_gl_1k",
+          "arm": "island_tree_02_arm_1k"
+        },
+        {
+          "mesh": "island_tree_02_1",
+          "sourceTriangles": 714744,
+          "triangles": 59562,
+          "alpha": true,
+          "diffuse": "island_tree_02_leaves_diff_1k",
+          "normal": "island_tree_02_leaves_nor_gl_1k",
+          "arm": "island_tree_02_leaves_arm_1k",
+          "conversion": "per-leaf planar approximation; preserve every connected leaf and original UV"
+        },
+        {
+          "mesh": "island_tree_02_2",
+          "sourceTriangles": 330171,
+          "triangles": 6500,
+          "alpha": false,
+          "diffuse": "island_tree_02_branches_diff_1k",
+          "normal": "island_tree_02_branches_nor_gl_1k",
+          "arm": "island_tree_02_branches_arm_1k"
+        }
+      ],
+      "height": 3.4066057968884706,
+      "width": 4.207745313644409,
+      "minZ": -0.017011718824505806
+    },
+    {
+      "name": "fern_02",
+      "source": "https://polyhaven.com/a/fern_02",
+      "license": "CC0",
+      "parts": [
+        {
+          "mesh": "fern_02_0",
+          "sourceTriangles": 2384,
+          "triangles": 2384,
+          "alpha": true,
+          "diffuse": "fern_02_diff_1k",
+          "normal": "fern_02_nor_gl_1k",
+          "arm": "fern_02_arm_1k"
+        },
+        {
+          "mesh": "fern_02_1",
+          "sourceTriangles": 2248,
+          "triangles": 2248,
+          "alpha": true,
+          "diffuse": "fern_02_diff_1k",
+          "normal": "fern_02_nor_gl_1k",
+          "arm": "fern_02_arm_1k"
+        },
+        {
+          "mesh": "fern_02_2",
+          "sourceTriangles": 784,
+          "triangles": 784,
+          "alpha": true,
+          "diffuse": "fern_02_diff_1k",
+          "normal": "fern_02_nor_gl_1k",
+          "arm": "fern_02_arm_1k"
+        },
+        {
+          "mesh": "fern_02_3",
+          "sourceTriangles": 816,
+          "triangles": 816,
+          "alpha": true,
+          "diffuse": "fern_02_diff_1k",
+          "normal": "fern_02_nor_gl_1k",
+          "arm": "fern_02_arm_1k"
+        }
+      ],
+      "height": 0.4276947118341923,
+      "width": 1.9725297689437866,
+      "minZ": -0.030510280281305313
+    },
+    {
+      "name": "rock_moss_set_01",
+      "source": "https://polyhaven.com/a/rock_moss_set_01",
+      "license": "CC0",
+      "parts": [
+        {
+          "mesh": "rock_moss_set_01_0",
+          "sourceTriangles": 11000,
+          "triangles": 1799,
+          "alpha": false,
+          "diffuse": "rock_moss_set_01_diff_1k",
+          "normal": "rock_moss_set_01_nor_gl_1k",
+          "arm": "rock_moss_set_01_rough_1k"
+        },
+        {
+          "mesh": "rock_moss_set_01_1",
+          "sourceTriangles": 10996,
+          "triangles": 1800,
+          "alpha": false,
+          "diffuse": "rock_moss_set_01_diff_1k",
+          "normal": "rock_moss_set_01_nor_gl_1k",
+          "arm": "rock_moss_set_01_rough_1k"
+        },
+        {
+          "mesh": "rock_moss_set_01_2",
+          "sourceTriangles": 5000,
+          "triangles": 1799,
+          "alpha": false,
+          "diffuse": "rock_moss_set_01_diff_1k",
+          "normal": "rock_moss_set_01_nor_gl_1k",
+          "arm": "rock_moss_set_01_rough_1k"
+        },
+        {
+          "mesh": "rock_moss_set_01_3",
+          "sourceTriangles": 10589,
+          "triangles": 1800,
+          "alpha": false,
+          "diffuse": "rock_moss_set_01_diff_1k",
+          "normal": "rock_moss_set_01_nor_gl_1k",
+          "arm": "rock_moss_set_01_rough_1k"
+        },
+        {
+          "mesh": "rock_moss_set_01_4",
+          "sourceTriangles": 16548,
+          "triangles": 1800,
+          "alpha": false,
+          "diffuse": "rock_moss_set_01_diff_1k",
+          "normal": "rock_moss_set_01_nor_gl_1k",
+          "arm": "rock_moss_set_01_rough_1k"
+        },
+        {
+          "mesh": "rock_moss_set_01_5",
+          "sourceTriangles": 8994,
+          "triangles": 1800,
+          "alpha": false,
+          "diffuse": "rock_moss_set_01_diff_1k",
+          "normal": "rock_moss_set_01_nor_gl_1k",
+          "arm": "rock_moss_set_01_rough_1k"
+        }
+      ],
+      "height": 1.768319845199585,
+      "width": 8.004603862762451,
+      "minZ": -0.6609705686569214
+    },
+    {
+      "name": "painted_wooden_bench",
+      "source": "https://polyhaven.com/a/painted_wooden_bench",
+      "license": "CC0",
+      "parts": [
+        {
+          "mesh": "painted_wooden_bench_0",
+          "sourceTriangles": 630,
+          "triangles": 630,
+          "alpha": false,
+          "diffuse": "painted_wooden_bench_diff_1k",
+          "normal": "painted_wooden_bench_nor_gl_1k",
+          "arm": "painted_wooden_bench_arm_1k"
+        }
+      ],
+      "height": 0.8892914750613272,
+      "width": 1.1649435758590698,
+      "minZ": -0.0004994967021048069
+    },
+    {
+      "name": "painted_wooden_chair_02",
+      "source": "https://polyhaven.com/a/painted_wooden_chair_02",
+      "license": "CC0",
+      "parts": [
+        {
+          "mesh": "painted_wooden_chair_02_0",
+          "sourceTriangles": 1246,
+          "triangles": 1246,
+          "alpha": false,
+          "diffuse": "painted_wooden_chair_02_diff_1k",
+          "normal": "painted_wooden_chair_02_nor_gl_1k",
+          "arm": "painted_wooden_chair_02_arm_1k"
+        }
+      ],
+      "height": 1.2637710904044432,
+      "width": 0.6393896341323853,
+      "minZ": -3.3275536992505295e-08
+    },
+    {
+      "name": "book_encyclopedia_set_01",
+      "source": "https://polyhaven.com/a/book_encyclopedia_set_01",
+      "license": "CC0",
+      "parts": [
+        {
+          "mesh": "book_encyclopedia_set_01_0",
+          "sourceTriangles": 2260,
+          "triangles": 1800,
+          "alpha": false,
+          "diffuse": "book_encyclopedia_set_01_cover_diff_1k",
+          "normal": "book_encyclopedia_set_01_cover_nor_gl_1k",
+          "arm": "book_encyclopedia_set_01_cover_arm_1k"
+        },
+        {
+          "mesh": "book_encyclopedia_set_01_1",
+          "sourceTriangles": 1132,
+          "triangles": 1132,
+          "alpha": false,
+          "diffuse": "book_encyclopedia_set_01_paper_diff_1k",
+          "normal": "book_encyclopedia_set_01_paper_nor_gl_1k",
+          "arm": "book_encyclopedia_set_01_paper_roughness_1k"
+        },
+        {
+          "mesh": "book_encyclopedia_set_01_2",
+          "sourceTriangles": 2260,
+          "triangles": 1800,
+          "alpha": false,
+          "diffuse": "book_encyclopedia_set_01_cover_diff_1k",
+          "normal": "book_encyclopedia_set_01_cover_nor_gl_1k",
+          "arm": "book_encyclopedia_set_01_cover_arm_1k"
+        },
+        {
+          "mesh": "book_encyclopedia_set_01_3",
+          "sourceTriangles": 1104,
+          "triangles": 1104,
+          "alpha": false,
+          "diffuse": "book_encyclopedia_set_01_paper_diff_1k",
+          "normal": "book_encyclopedia_set_01_paper_nor_gl_1k",
+          "arm": "book_encyclopedia_set_01_paper_roughness_1k"
+        },
+        {
+          "mesh": "book_encyclopedia_set_01_4",
+          "sourceTriangles": 2260,
+          "triangles": 1800,
+          "alpha": false,
+          "diffuse": "book_encyclopedia_set_01_cover_diff_1k",
+          "normal": "book_encyclopedia_set_01_cover_nor_gl_1k",
+          "arm": "book_encyclopedia_set_01_cover_arm_1k"
+        },
+        {
+          "mesh": "book_encyclopedia_set_01_5",
+          "sourceTriangles": 1104,
+          "triangles": 1104,
+          "alpha": false,
+          "diffuse": "book_encyclopedia_set_01_paper_diff_1k",
+          "normal": "book_encyclopedia_set_01_paper_nor_gl_1k",
+          "arm": "book_encyclopedia_set_01_paper_roughness_1k"
+        },
+        {
+          "mesh": "book_encyclopedia_set_01_6",
+          "sourceTriangles": 2260,
+          "triangles": 1800,
+          "alpha": false,
+          "diffuse": "book_encyclopedia_set_01_cover_diff_1k",
+          "normal": "book_encyclopedia_set_01_cover_nor_gl_1k",
+          "arm": "book_encyclopedia_set_01_cover_arm_1k"
+        },
+        {
+          "mesh": "book_encyclopedia_set_01_7",
+          "sourceTriangles": 1104,
+          "triangles": 1104,
+          "alpha": false,
+          "diffuse": "book_encyclopedia_set_01_paper_diff_1k",
+          "normal": "book_encyclopedia_set_01_paper_nor_gl_1k",
+          "arm": "book_encyclopedia_set_01_paper_roughness_1k"
+        },
+        {
+          "mesh": "book_encyclopedia_set_01_8",
+          "sourceTriangles": 2258,
+          "triangles": 1800,
+          "alpha": false,
+          "diffuse": "book_encyclopedia_set_01_cover_diff_1k",
+          "normal": "book_encyclopedia_set_01_cover_nor_gl_1k",
+          "arm": "book_encyclopedia_set_01_cover_arm_1k"
+        },
+        {
+          "mesh": "book_encyclopedia_set_01_9",
+          "sourceTriangles": 1104,
+          "triangles": 1104,
+          "alpha": false,
+          "diffuse": "book_encyclopedia_set_01_paper_diff_1k",
+          "normal": "book_encyclopedia_set_01_paper_nor_gl_1k",
+          "arm": "book_encyclopedia_set_01_paper_roughness_1k"
+        },
+        {
+          "mesh": "book_encyclopedia_set_01_10",
+          "sourceTriangles": 2260,
+          "triangles": 1800,
+          "alpha": false,
+          "diffuse": "book_encyclopedia_set_01_cover_diff_1k",
+          "normal": "book_encyclopedia_set_01_cover_nor_gl_1k",
+          "arm": "book_encyclopedia_set_01_cover_arm_1k"
+        },
+        {
+          "mesh": "book_encyclopedia_set_01_11",
+          "sourceTriangles": 1104,
+          "triangles": 1104,
+          "alpha": false,
+          "diffuse": "book_encyclopedia_set_01_paper_diff_1k",
+          "normal": "book_encyclopedia_set_01_paper_nor_gl_1k",
+          "arm": "book_encyclopedia_set_01_paper_roughness_1k"
+        },
+        {
+          "mesh": "book_encyclopedia_set_01_12",
+          "sourceTriangles": 2260,
+          "triangles": 1800,
+          "alpha": false,
+          "diffuse": "book_encyclopedia_set_01_cover_diff_1k",
+          "normal": "book_encyclopedia_set_01_cover_nor_gl_1k",
+          "arm": "book_encyclopedia_set_01_cover_arm_1k"
+        },
+        {
+          "mesh": "book_encyclopedia_set_01_13",
+          "sourceTriangles": 1104,
+          "triangles": 1104,
+          "alpha": false,
+          "diffuse": "book_encyclopedia_set_01_paper_diff_1k",
+          "normal": "book_encyclopedia_set_01_paper_nor_gl_1k",
+          "arm": "book_encyclopedia_set_01_paper_roughness_1k"
+        },
+        {
+          "mesh": "book_encyclopedia_set_01_14",
+          "sourceTriangles": 2260,
+          "triangles": 1800,
+          "alpha": false,
+          "diffuse": "book_encyclopedia_set_01_cover_diff_1k",
+          "normal": "book_encyclopedia_set_01_cover_nor_gl_1k",
+          "arm": "book_encyclopedia_set_01_cover_arm_1k"
+        },
+        {
+          "mesh": "book_encyclopedia_set_01_15",
+          "sourceTriangles": 1104,
+          "triangles": 1104,
+          "alpha": false,
+          "diffuse": "book_encyclopedia_set_01_paper_diff_1k",
+          "normal": "book_encyclopedia_set_01_paper_nor_gl_1k",
+          "arm": "book_encyclopedia_set_01_paper_roughness_1k"
+        },
+        {
+          "mesh": "book_encyclopedia_set_01_16",
+          "sourceTriangles": 2260,
+          "triangles": 1800,
+          "alpha": false,
+          "diffuse": "book_encyclopedia_set_01_cover_diff_1k",
+          "normal": "book_encyclopedia_set_01_cover_nor_gl_1k",
+          "arm": "book_encyclopedia_set_01_cover_arm_1k"
+        },
+        {
+          "mesh": "book_encyclopedia_set_01_17",
+          "sourceTriangles": 1104,
+          "triangles": 1104,
+          "alpha": false,
+          "diffuse": "book_encyclopedia_set_01_paper_diff_1k",
+          "normal": "book_encyclopedia_set_01_paper_nor_gl_1k",
+          "arm": "book_encyclopedia_set_01_paper_roughness_1k"
+        },
+        {
+          "mesh": "book_encyclopedia_set_01_18",
+          "sourceTriangles": 2260,
+          "triangles": 1800,
+          "alpha": false,
+          "diffuse": "book_encyclopedia_set_01_cover_diff_1k",
+          "normal": "book_encyclopedia_set_01_cover_nor_gl_1k",
+          "arm": "book_encyclopedia_set_01_cover_arm_1k"
+        },
+        {
+          "mesh": "book_encyclopedia_set_01_19",
+          "sourceTriangles": 1104,
+          "triangles": 1104,
+          "alpha": false,
+          "diffuse": "book_encyclopedia_set_01_paper_diff_1k",
+          "normal": "book_encyclopedia_set_01_paper_nor_gl_1k",
+          "arm": "book_encyclopedia_set_01_paper_roughness_1k"
+        },
+        {
+          "mesh": "book_encyclopedia_set_01_20",
+          "sourceTriangles": 2260,
+          "triangles": 1800,
+          "alpha": false,
+          "diffuse": "book_encyclopedia_set_01_cover_diff_1k",
+          "normal": "book_encyclopedia_set_01_cover_nor_gl_1k",
+          "arm": "book_encyclopedia_set_01_cover_arm_1k"
+        },
+        {
+          "mesh": "book_encyclopedia_set_01_21",
+          "sourceTriangles": 1104,
+          "triangles": 1104,
+          "alpha": false,
+          "diffuse": "book_encyclopedia_set_01_paper_diff_1k",
+          "normal": "book_encyclopedia_set_01_paper_nor_gl_1k",
+          "arm": "book_encyclopedia_set_01_paper_roughness_1k"
+        },
+        {
+          "mesh": "book_encyclopedia_set_01_22",
+          "sourceTriangles": 2260,
+          "triangles": 1800,
+          "alpha": false,
+          "diffuse": "book_encyclopedia_set_01_cover_diff_1k",
+          "normal": "book_encyclopedia_set_01_cover_nor_gl_1k",
+          "arm": "book_encyclopedia_set_01_cover_arm_1k"
+        },
+        {
+          "mesh": "book_encyclopedia_set_01_23",
+          "sourceTriangles": 1104,
+          "triangles": 1104,
+          "alpha": false,
+          "diffuse": "book_encyclopedia_set_01_paper_diff_1k",
+          "normal": "book_encyclopedia_set_01_paper_nor_gl_1k",
+          "arm": "book_encyclopedia_set_01_paper_roughness_1k"
+        },
+        {
+          "mesh": "book_encyclopedia_set_01_24",
+          "sourceTriangles": 2260,
+          "triangles": 1800,
+          "alpha": false,
+          "diffuse": "book_encyclopedia_set_01_cover_diff_1k",
+          "normal": "book_encyclopedia_set_01_cover_nor_gl_1k",
+          "arm": "book_encyclopedia_set_01_cover_arm_1k"
+        },
+        {
+          "mesh": "book_encyclopedia_set_01_25",
+          "sourceTriangles": 1104,
+          "triangles": 1104,
+          "alpha": false,
+          "diffuse": "book_encyclopedia_set_01_paper_diff_1k",
+          "normal": "book_encyclopedia_set_01_paper_nor_gl_1k",
+          "arm": "book_encyclopedia_set_01_paper_roughness_1k"
+        },
+        {
+          "mesh": "book_encyclopedia_set_01_26",
+          "sourceTriangles": 2260,
+          "triangles": 1800,
+          "alpha": false,
+          "diffuse": "book_encyclopedia_set_01_cover_diff_1k",
+          "normal": "book_encyclopedia_set_01_cover_nor_gl_1k",
+          "arm": "book_encyclopedia_set_01_cover_arm_1k"
+        },
+        {
+          "mesh": "book_encyclopedia_set_01_27",
+          "sourceTriangles": 1104,
+          "triangles": 1104,
+          "alpha": false,
+          "diffuse": "book_encyclopedia_set_01_paper_diff_1k",
+          "normal": "book_encyclopedia_set_01_paper_nor_gl_1k",
+          "arm": "book_encyclopedia_set_01_paper_roughness_1k"
+        },
+        {
+          "mesh": "book_encyclopedia_set_01_28",
+          "sourceTriangles": 2260,
+          "triangles": 1800,
+          "alpha": false,
+          "diffuse": "book_encyclopedia_set_01_cover_diff_1k",
+          "normal": "book_encyclopedia_set_01_cover_nor_gl_1k",
+          "arm": "book_encyclopedia_set_01_cover_arm_1k"
+        },
+        {
+          "mesh": "book_encyclopedia_set_01_29",
+          "sourceTriangles": 1104,
+          "triangles": 1104,
+          "alpha": false,
+          "diffuse": "book_encyclopedia_set_01_paper_diff_1k",
+          "normal": "book_encyclopedia_set_01_paper_nor_gl_1k",
+          "arm": "book_encyclopedia_set_01_paper_roughness_1k"
+        },
+        {
+          "mesh": "book_encyclopedia_set_01_30",
+          "sourceTriangles": 2260,
+          "triangles": 1800,
+          "alpha": false,
+          "diffuse": "book_encyclopedia_set_01_cover_diff_1k",
+          "normal": "book_encyclopedia_set_01_cover_nor_gl_1k",
+          "arm": "book_encyclopedia_set_01_cover_arm_1k"
+        },
+        {
+          "mesh": "book_encyclopedia_set_01_31",
+          "sourceTriangles": 1104,
+          "triangles": 1104,
+          "alpha": false,
+          "diffuse": "book_encyclopedia_set_01_paper_diff_1k",
+          "normal": "book_encyclopedia_set_01_paper_nor_gl_1k",
+          "arm": "book_encyclopedia_set_01_paper_roughness_1k"
+        },
+        {
+          "mesh": "book_encyclopedia_set_01_32",
+          "sourceTriangles": 2260,
+          "triangles": 1800,
+          "alpha": false,
+          "diffuse": "book_encyclopedia_set_01_cover_diff_1k",
+          "normal": "book_encyclopedia_set_01_cover_nor_gl_1k",
+          "arm": "book_encyclopedia_set_01_cover_arm_1k"
+        },
+        {
+          "mesh": "book_encyclopedia_set_01_33",
+          "sourceTriangles": 1104,
+          "triangles": 1104,
+          "alpha": false,
+          "diffuse": "book_encyclopedia_set_01_paper_diff_1k",
+          "normal": "book_encyclopedia_set_01_paper_nor_gl_1k",
+          "arm": "book_encyclopedia_set_01_paper_roughness_1k"
+        },
+        {
+          "mesh": "book_encyclopedia_set_01_34",
+          "sourceTriangles": 2260,
+          "triangles": 1800,
+          "alpha": false,
+          "diffuse": "book_encyclopedia_set_01_cover_diff_1k",
+          "normal": "book_encyclopedia_set_01_cover_nor_gl_1k",
+          "arm": "book_encyclopedia_set_01_cover_arm_1k"
+        },
+        {
+          "mesh": "book_encyclopedia_set_01_35",
+          "sourceTriangles": 1104,
+          "triangles": 1104,
+          "alpha": false,
+          "diffuse": "book_encyclopedia_set_01_paper_diff_1k",
+          "normal": "book_encyclopedia_set_01_paper_nor_gl_1k",
+          "arm": "book_encyclopedia_set_01_paper_roughness_1k"
+        },
+        {
+          "mesh": "book_encyclopedia_set_01_36",
+          "sourceTriangles": 2260,
+          "triangles": 1800,
+          "alpha": false,
+          "diffuse": "book_encyclopedia_set_01_cover_diff_1k",
+          "normal": "book_encyclopedia_set_01_cover_nor_gl_1k",
+          "arm": "book_encyclopedia_set_01_cover_arm_1k"
+        },
+        {
+          "mesh": "book_encyclopedia_set_01_37",
+          "sourceTriangles": 1104,
+          "triangles": 1104,
+          "alpha": false,
+          "diffuse": "book_encyclopedia_set_01_paper_diff_1k",
+          "normal": "book_encyclopedia_set_01_paper_nor_gl_1k",
+          "arm": "book_encyclopedia_set_01_paper_roughness_1k"
+        },
+        {
+          "mesh": "book_encyclopedia_set_01_38",
+          "sourceTriangles": 2260,
+          "triangles": 1800,
+          "alpha": false,
+          "diffuse": "book_encyclopedia_set_01_cover_diff_1k",
+          "normal": "book_encyclopedia_set_01_cover_nor_gl_1k",
+          "arm": "book_encyclopedia_set_01_cover_arm_1k"
+        },
+        {
+          "mesh": "book_encyclopedia_set_01_39",
+          "sourceTriangles": 1104,
+          "triangles": 1104,
+          "alpha": false,
+          "diffuse": "book_encyclopedia_set_01_paper_diff_1k",
+          "normal": "book_encyclopedia_set_01_paper_nor_gl_1k",
+          "arm": "book_encyclopedia_set_01_paper_roughness_1k"
+        }
+      ],
+      "height": 0.23741818653931634,
+      "width": 0.5512974057346582,
+      "minZ": -1.1795664001112982e-08
+    }
+  ]
+}

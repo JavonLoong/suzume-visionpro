@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-10",
+  "timezone": "Asia/Taipei",
+  "files": 3993,
+  "original_bytes": 2180301383,
+  "unique_objects": 3940,
+  "unique_bytes": 1727566595,
+  "parts": 5,
+  "roots": {
+    "Unity工程12.12": 3905,
+    "交付资料12.12": 88
+  },
+  "excluded_entries": 3,
+  "scope": "Only the active PICO 12.12 Unity project and its matching 12.12 deliverables; prior projects and other video/print/training archives are not part of this stopped task."
+}

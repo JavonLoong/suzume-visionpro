@@ -1,0 +1,129 @@
+PASS first read defines session zero mode 1
+PASS connect never moves
+PASS same location can be zeroed repeatedly
+PASS bridge accepts A envelope
+PASS L follows arm
+PASS never sends illegal position command
+PASS 100 degree CCW target mode 1
+PASS first read defines session zero mode 2
+PASS connect never moves
+PASS same location can be zeroed repeatedly
+PASS bridge accepts A envelope
+PASS L follows arm
+PASS never sends illegal position command
+PASS 100 degree CCW target mode 2
+PASS first read defines session zero mode 3
+PASS connect never moves
+PASS same location can be zeroed repeatedly
+PASS bridge accepts A envelope
+PASS L follows arm
+PASS never sends illegal position command
+PASS 180 degree mode keeps feedback and reports limited travel
+PASS first read defines session zero mode 4
+PASS connect never moves
+PASS same location can be zeroed repeatedly
+PASS bridge accepts A envelope
+PASS L follows arm
+PASS never sends illegal position command
+PASS 180 degree mode keeps feedback and reports limited travel
+PASS bridge accepts A envelope
+PASS L follows arm
+PASS never sends illegal position command
+PASS bridge accepts A envelope
+PASS L follows arm
+PASS never sends illegal position command
+PASS reported 1056 zero never changes to unverified motor mode
+PASS reported zero reaches bounded target and unlocks controls
+PASS limited angle comes from actual coordinate range
+PASS bridge accepts A envelope
+PASS L follows arm
+PASS never sends illegal position command
+PASS limited opening can return by position feedback
+PASS close works beyond old 120 degree offset
+PASS coordinate edge never triggers blind fallback 1
+PASS range error leaves feedback and controls available
+PASS return at edge stays in position mode
+PASS coordinate edge never triggers blind fallback 2
+PASS range error leaves feedback and controls available
+PASS return at edge stays in position mode
+PASS coordinate edge never triggers blind fallback 3
+PASS range error leaves feedback and controls available
+PASS return at edge stays in position mode
+PASS coordinate edge never triggers blind fallback 4
+PASS range error leaves feedback and controls available
+PASS return at edge stays in position mode
+PASS bridge accepts A envelope
+PASS L follows arm
+PASS never sends illegal position command
+PASS force A uses fresh current position, not zero
+PASS constant motor value cannot become angle zero
+PASS old motor mode requires explicit recovery
+PASS explicit recovery starts without replaying opening
+PASS mode changes only after stop
+PASS recovery uses fresh Q after verified mode readback
+PASS recovery sends no motion target or arm
+PASS bridge accepts A envelope
+PASS L follows arm
+PASS never sends illegal position command
+PASS explicit subsequent open uses position command
+PASS disconnect discards session zero
+PASS reconnect uses new current position
+PASS missing reply is fault, never fabricated movement
+PASS bridge accepts A envelope
+PASS L follows arm
+PASS never sends illegal position command
+PASS stalled servo never reports successful opening
+PASS lost recovery reply clears busy without moving
+PASS wrong recovered mode cannot enable angle controls
+PASS held A on connection does not fire
+PASS one A press produces one request
+PASS tracking recovery requires release before A
+PASS open works without physical calibration component or old saved baseline
+PASS bridge accepts A envelope
+PASS L follows arm
+PASS never sends illegal position command
+PASS Y close accepted
+PASS bridge accepts A envelope
+PASS L follows arm
+PASS never sends illegal position command
+PASS bridge accepts A envelope
+PASS L follows arm
+PASS never sends illegal position command
+PASS A is independent from visual placement and held key does not repeat
+PASS Y interrupts active opening
+PASS bridge accepts A envelope
+PASS L follows arm
+PASS never sends illegal position command
+PASS queued Y returns to session zero
+PASS bridge accepts A envelope
+PASS L follows arm
+PASS never sends illegal position command
+PASS stop cancels queued return without replay
+PASS small test accepts starting mode/position 1/1500
+PASS bridge accepts A envelope
+PASS L follows arm
+PASS never sends illegal position command
+PASS bridge accepts A envelope
+PASS L follows arm
+PASS never sends illegal position command
+PASS bridge accepts A envelope
+PASS L follows arm
+PASS never sends illegal position command
+PASS position-mode +/-10 sequence returns to original point
+PASS +10,-10,0 are all measured from the same start
+PASS small test cannot silently switch mode at unsupported position
+PASS small test cannot silently switch mode at unsupported position
+PASS old mode always leaves return, connection, recovery and stop available
+PASS unknown angle disables only dependent actions
+PASS recovery button dispatches recovery
+PASS mode changes only after stop
+PASS angle recovery re-enables motion controls
+PASS panel recovery never opens automatically
+PASS open button accepts after recovery
+PASS bridge accepts A envelope
+PASS L follows arm
+PASS never sends illegal position command
+PASS moving preserves stop and return
+PASS stop button dispatches while moving
+PASS stop receipt unlocks open button
+OFFLINE ONLY: no physical servo/headset tested; timed mode cannot verify degrees or exact zero.

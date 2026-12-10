@@ -1,0 +1,20 @@
+--------- beginning of system
+12-10 19:20:21.152 16970 19321 I ActivityThread: onBindApplication, processName: com.suzume.portal.dec1212, displayId: -1, initDensityDpi: 640
+12-10 19:20:21.156 16970 16970 I LoadedApk: add sharememory/verifytool jar
+12-10 19:20:21.173 16970 16970 I SysMonitorFwBridge: sISysMonitorFwFactory = android.app.SysMonitorFwFactoryImpl@846fc5
+12-10 19:20:21.227 16970 16970 I ActivityThread: updateApplicationDisplay from: -1 to: 0
+12-10 19:20:21.237 16970 16970 E SYS_DEFAULT_LOG: class android.app.ISysMonitorFwFactory$8|IRecoverActions|setCurActivity|SYS_DEFAULT_FUN_CONTENT
+12-10 19:20:21.237 16970 16970 E SYS_DEFAULT_LOG: class android.app.ISysMonitorFwFactory$8|IRecoverActions|setCurActivity|SYS_DEFAULT_FUN_CONTENT
+12-10 19:20:21.263 16970 16970 E SYS_DEFAULT_LOG: class android.app.ISysMonitorFwFactory$8|IRecoverActions|setCurActivity|SYS_DEFAULT_FUN_CONTENT
+12-10 19:20:21.289 16970 16970 I ViewRootImplExt: setScaleInfo, ViewRootImpl[com.suzume.portal.dec1212/com.unity3d.player.UnityPlayerActivity] scaleChanged=false, byServer=false, isHwui=false
+12-10 19:20:21.322 16970 16970 I ViewRootImplExt: setScaleInfo, ViewRootImpl[com.suzume.portal.dec1212/com.unity3d.player.UnityPlayerActivity] scaleChanged=false, byServer=false, isHwui=false
+12-10 19:20:21.334 16970 16970 I ViewRootImplExt: setScaleInfo, ViewRootImpl[com.suzume.portal.dec1212/com.unity3d.player.UnityPlayerActivity] scaleChanged=false, byServer=false, isHwui=false
+12-10 19:20:22.003 16970 16970 I ViewRootImplExt: setScaleInfo, ViewRootImpl[com.suzume.portal.dec1212/com.unity3d.player.UnityPlayerActivity] scaleChanged=false, byServer=false, isHwui=false
+12-10 19:20:22.221 16970 16970 I ViewRootImplExt: setScaleInfo, ViewRootImpl[com.suzume.portal.dec1212/com.unity3d.player.UnityPlayerActivity] scaleChanged=false, byServer=false, isHwui=false
+12-10 19:20:26.734 16970 16970 I ViewRootImplExt: setScaleInfo, ViewRootImpl[com.suzume.portal.dec1212/com.unity3d.player.UnityPlayerActivity] scaleChanged=false, byServer=false, isHwui=false
+12-10 19:20:41.194 16970 19313 I AnrLogger: [FEAT_ANRMONITOR][20] dump, realtime: 1796901641194, systemtime: 10191962
+12-10 19:20:44.366 16970 16970 I ViewRootImplExt: onInputEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_RCONTROLLER_HOME, scanCode=714, metaState=0, flags=0x8, repeatCount=0, eventTime=10195130220000, downTime=10195130220000, deviceId=7, source=0x701, displayId=-1 }
+12-10 19:20:44.500 16970 16970 I ViewRootImplExt: onInputEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_RCONTROLLER_HOME, scanCode=714, metaState=0, flags=0x8, repeatCount=0, eventTime=10195263366000, downTime=10195130220000, deviceId=7, source=0x701, displayId=-1 }
+12-10 19:20:47.155 16970 16970 I ViewRootImplExt: onInputEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_RCONTROLLER_HOME, scanCode=714, metaState=0, flags=0x8, repeatCount=0, eventTime=10197919355000, downTime=10197919355000, deviceId=7, source=0x701, displayId=-1 }
+12-10 19:20:47.277 16970 16970 I ViewRootImplExt: onInputEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_RCONTROLLER_HOME, scanCode=714, metaState=0, flags=0x8, repeatCount=0, eventTime=10198041520000, downTime=10197919355000, deviceId=7, source=0x701, displayId=-1 }
+12-10 19:20:48.978 16970 19313 I AnrLogger: [FEAT_ANRMONITOR][20] dump, realtime: 1796901648978, systemtime: 10199746

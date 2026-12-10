@@ -1,0 +1,199 @@
+using System;
+using System.Runtime.InteropServices;
+using System.Threading;
+using System.Threading.Tasks;
+using Unity.XR.PXR;
+using UnityEngine;
+
+public sealed class DoorCameraRound75CandidateCapture : IDisposable
+{
+    const string Permission = "android.permission.CAMERA";
+    readonly XrCameraIdPICO _id;
+    readonly CancellationTokenSource _lifetime = new CancellationTokenSource();
+    bool _device, _session, _capturing;
+    long _lastCapture;
+    byte[] _rgba;
+    Matrix4x4 _headToCamera = Matrix4x4.identity;
+    float _fx, _fy, _cx, _cy;
+    EnterpriseDoorCamera _enterprise;
+    string _poseStatus;
+
+    public bool IsRunning => _enterprise != null ? _enterprise.IsRunning : _capturing;
+    public int Width { get; private set; }
+    public int Height { get; private set; }
+    public string Failure { get; private set; }
+
+    public DoorCameraRound75CandidateCapture(XrCameraIdPICO id = XrCameraIdPICO.XR_CAMERA_ID_RGB_LEFT_PICO) { _id = id; }
+
+    public static bool HasPermission => UnityEngine.Android.Permission.HasUserAuthorizedPermission(Permission);
+    public static void RequestPermission() => UnityEngine.Android.Permission.RequestUserPermission(Permission);
+
+    public async Task<bool> StartAsync(int preferredWidth = 2048)
+    {
+        try
+        {
+            var available = PXR_CameraImage.GetAvailableCameras(out var cameras);
+            if (available != PxrResult.SUCCESS || cameras == null || Array.IndexOf(cameras, _id) < 0)
+            {
+                Debug.LogWarning("[DoorCamera] OpenXR enumeration=" + available + "; checking enterprise camera compatibility");
+                if (!EnterpriseDoorCamera.IsSupportedDevice()) return Fail("camera API unavailable on this device/system");
+                _enterprise = new EnterpriseDoorCamera();
+                if (!await _enterprise.StartAsync(_lifetime.Token)) return Fail(_enterprise.Failure);
+                Width = _enterprise.Width; Height = _enterprise.Height;
+                return true;
+            }
+            if (PXR_CameraImage.GetCameraImageResolutionCapability(_id, out var resolutions) != PxrResult.SUCCESS || resolutions.Length == 0)
+                return Fail("no resolution list");
+            // The door is only a few centimetres tall, so take the resolution closest to the preferred width.
+            var chosen = resolutions[0];
+            foreach (var r in resolutions)
+                if (Math.Abs(r.width - preferredWidth) < Math.Abs(chosen.width - preferredWidth)) chosen = r;
+            var result = await PXR_CameraImage.CreateCameraDeviceAsync(_id, _lifetime.Token);
+            if (result != PxrResult.SUCCESS) return Fail("create device " + result);
+            _device = true;
+            result = await PXR_CameraImage.CreateCameraCaptureSessionAsync(_id, chosen.width, chosen.height,
+                XrCameraImageFpsPICO.XR_CAMERA_IMAGE_FPS_30_PICO, XrCameraImageFormatPICO.XR_CAMERA_IMAGE_FORMAT_RGBA_8888_PICO,
+                XrCameraDataTransferTypePICO.XR_CAMERA_DATA_TRANSFER_TYPE_RAW_BUFFER_PICO, XrCameraModelPICO.XR_CAMERA_MODEL_PINHOLE_PICO, _lifetime.Token);
+            if (result != PxrResult.SUCCESS) return Fail("create session " + result);
+            _session = true;
+            if (PXR_CameraImage.GetCameraIntrinsics(_id, out var intrinsics) != PxrResult.SUCCESS) return Fail("intrinsics");
+            if (PXR_CameraImage.GetCameraExtrinsics(_id, out var extrinsics) != PxrResult.SUCCESS) return Fail("extrinsics");
+            _fx = intrinsics.focalLength.X; _fy = intrinsics.focalLength.Y; _cx = intrinsics.principalPoint.X; _cy = intrinsics.principalPoint.Y;
+            var pose = extrinsics.pose;
+            _headToCamera = Matrix4x4.TRS(new Vector3(pose.Position.X, pose.Position.Y, pose.Position.Z),
+                new Quaternion(pose.Orientation.X, pose.Orientation.Y, pose.Orientation.Z, pose.Orientation.W), Vector3.one);
+            result = PXR_CameraImage.BeginCameraCapture(_id);
+            if (result != PxrResult.SUCCESS) return Fail("begin capture " + result);
+            Width = chosen.width; Height = chosen.height; _capturing = true;
+            Debug.Log($"[DoorCamera] {_id} {Width}x{Height} f=({_fx:F1},{_fy:F1}) c=({_cx:F1},{_cy:F1}) fov=({intrinsics.fov.X:F1},{intrinsics.fov.Y:F1}) offset={_headToCamera.GetColumn(3)}");
+            return true;
+        }
+        catch (Exception e) { return Fail(e.Message); }
+    }
+
+    // Call on the main thread in the same frame as sampling Camera.main, BEFORE Task.Run.
+    public DoorCameraPoseSample SamplePose(Transform head, float time)
+    {
+        var headToWorld=Matrix4x4.TRS(head.position,head.rotation,Vector3.one);
+        if(_enterprise!=null)return _enterprise.SamplePose(headToWorld,time);
+        var sample=new DoorCameraPoseSample{headToWorld=headToWorld,time=time};
+        // TrackedPoseDriver writes the OpenXR centre-eye pose directly under this origin.
+        // Reject an unexpected camera hierarchy instead of guessing its tracking transform.
+        var origin=HeadsetBootstrap.Origin;
+        if(origin==null||head.parent!=origin){sample.exposure.reason="tracking_origin_missing";return sample;}
+        try{sample.exposure=DoorExposurePoseFeature.Sample(origin.localToWorldMatrix,time);}
+        catch(Exception e){sample.exposure.reason="exposure_sample_failed";LogPoseStatus(sample.exposure.reason+": "+e.Message);}
+        return sample;
+    }
+
+    // Called on Unity's main thread once the background copy has completed.
+    // A raw training photo is still usable when pose lookup fails; spatial placement is not.
+    public void CompleteFramePose(DoorCameraFrame frame)
+    {
+        if(_enterprise!=null)return; // Existing Enterprise timestamp/pose path remains intact.
+        frame.poseCorrected=false;frame.captureAge=float.NaN;
+        var origin=HeadsetBootstrap.Origin;
+        if(origin==null){frame.capturePoseStatus="tracking_origin_missing";return;}
+        try
+        {
+            bool paired=DoorExposurePoseFeature.Complete(frame.exposure,frame.nativeCaptureTime,origin.localToWorldMatrix,_headToCamera,
+                out var pose,out float time,out float age,out string reason);
+            frame.capturePoseStatus=reason;frame.captureAge=age;
+            if(paired){frame.cameraToWorld=pose;frame.time=time;frame.poseCorrected=true;}
+        }
+        catch(Exception e){frame.capturePoseStatus="exposure_lookup_exception";LogPoseStatus(frame.capturePoseStatus+": "+e.Message);}
+        LogPoseStatus(frame.capturePoseStatus);
+    }
+    void LogPoseStatus(string status)
+    {if(status==_poseStatus)return;_poseStatus=status;Debug.Log("[DoorCamera] exposure="+status);}
+    public static bool FrameContextCurrent(DoorCameraFrame frame)
+    {
+        if(frame==null)return false;
+        if(frame.nativeCaptureTime==0)return true; // Enterprise / recorded replay; existing guards apply.
+        var origin=HeadsetBootstrap.Origin;
+        return origin!=null&&DoorExposurePoseFeature.ContextCurrent(frame.exposure,origin.localToWorldMatrix);
+    }
+
+    // The snapshot is already paired; the copy and grey conversion may run on a worker.
+    public bool TryAcquire(DoorCameraPoseSample sample, DoorCameraFrame frame, bool color = false)
+    {
+        if (_enterprise != null)
+        {
+            frame.nativeCaptureTime=0;frame.exposure=default;
+            bool acquired=_enterprise.TryAcquire(sample,frame,color);
+            frame.capturePoseStatus=frame.poseCorrected?"enterprise_capture_pose_paired":"enterprise_pose_unverified";
+            return acquired;
+        }
+        if (!_capturing) return false;
+        if (DoorCameraRound75NativeFixture.AcquireCameraImage(_id, _lastCapture, out ulong image, out long captured) != PxrResult.SUCCESS) return false;
+        try
+        {
+            if (DoorCameraRound75NativeFixture.GetCameraImageData(_id, image, out var data) != PxrResult.SUCCESS || data.buffer == IntPtr.Zero) return false;
+            int width = (int)data.width, height = (int)data.height, stride = (int)data.stride, step = (int)data.pixelStride;
+            if (width <= 0 || height <= 0 || step < 3 || stride < width * step || data.bufferSize < (uint)(stride * (height - 1) + width * step)) return false;
+            if (_rgba == null || _rgba.Length < data.bufferSize) _rgba = new byte[data.bufferSize];
+            Marshal.Copy(data.buffer, _rgba, 0, (int)data.bufferSize);
+            CopyFramePixels(_rgba,width,height,stride,step,frame,color);
+            // Intrinsics are reported for the session size; rescale if the buffer differs.
+            float sx = width / (float)Width, sy = height / (float)Height;
+            frame.width = width; frame.height = height; frame.time = sample.time;
+            frame.fx = _fx * sx; frame.fy = _fy * sy; frame.cx = _cx * sx; frame.cy = _cy * sy;
+            frame.cameraToWorld = sample.headToWorld * _headToCamera;
+            frame.poseCorrected = false; frame.captureAge = float.NaN;
+            frame.nativeCaptureTime=captured;frame.exposure=sample.exposure;
+            frame.capturePoseStatus=sample.exposure.reason;
+            _lastCapture = captured;
+            return true;
+        }
+        finally { DoorCameraRound75NativeFixture.ReleaseCameraImage(_id, image); }
+    }
+
+    // Input shape is validated by TryAcquire before copying. Keep gray/color
+    // aligned to the same native frame; ignore input alpha as before.
+    static void CopyFramePixels(byte[] pixels,int width,int height,int stride,int step,DoorCameraFrame frame,bool color)
+    {
+        if(frame.gray==null||frame.gray.Length!=width*height)frame.gray=new byte[width*height];
+        if(color)
+        {
+            if(frame.rgba==null||frame.rgba.Length!=width*height*4)frame.rgba=new byte[width*height*4];
+            var gray=frame.gray;var rgba=frame.rgba;
+            for(int y=0;y<height;y++)
+            {
+                int source=y*stride,target=y*width,destination=target*4;
+                for(int x=0;x<width;x++,source+=step,target++,destination+=4)
+                {
+                    byte r=pixels[source],g=pixels[source+1],b=pixels[source+2];
+                    gray[target]=(byte)((r*77+g*150+b*29)>>8);
+                    rgba[destination]=r;rgba[destination+1]=g;rgba[destination+2]=b;rgba[destination+3]=255;
+                }
+            }
+        }
+        else
+        {
+            for (int y = 0; y < height; y++)
+            {
+                int source = y * stride, target = y * width;
+                for (int x = 0; x < width; x++, source += step)
+                    frame.gray[target + x] = (byte)((pixels[source] * 77 + pixels[source + 1] * 150 + pixels[source + 2] * 29) >> 8);
+            }
+
+        }
+    }
+
+    bool Fail(string reason)
+    {
+        Failure = reason;
+        Debug.LogWarning("[DoorCamera] unavailable: " + reason);
+        Release();
+        return false;
+    }
+    void Release()
+    {
+        _enterprise?.Dispose();
+        if (_capturing) PXR_CameraImage.EndCameraCapture(_id);
+        if (_session) PXR_CameraImage.DestroyCameraCaptureSession(_id);
+        if (_device) PXR_CameraImage.DestroyCameraDevice(_id);
+        _capturing = _session = _device = false;
+    }
+    public void Dispose() { _lifetime.Cancel(); Release(); }
+}

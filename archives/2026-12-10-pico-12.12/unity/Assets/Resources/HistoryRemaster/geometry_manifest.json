@@ -1,0 +1,87 @@
+{
+  "source": "new modeled geometry; historic gate reference from Tsinghua archive; surroundings interpretive",
+  "meshes": [
+    {
+      "mesh": "Ground",
+      "texture": "Ground_baked",
+      "triangles": 180,
+      "cutout": false,
+      "bake_seconds": 15.6
+    },
+    {
+      "mesh": "Path",
+      "texture": "Path_baked",
+      "triangles": 24,
+      "cutout": false,
+      "bake_seconds": 17.2
+    },
+    {
+      "mesh": "Grass",
+      "texture": null,
+      "triangles": 2536,
+      "cutout": false
+    },
+    {
+      "mesh": "Gate",
+      "texture": "Gate_baked",
+      "triangles": 4406,
+      "cutout": false,
+      "bake_seconds": 67.3
+    },
+    {
+      "mesh": "Hall",
+      "texture": "Hall_baked",
+      "triangles": 8281,
+      "cutout": false,
+      "bake_seconds": 15.3
+    },
+    {
+      "mesh": "Trees",
+      "texture": "Trees_baked",
+      "triangles": 1560,
+      "cutout": false,
+      "bake_seconds": 4.2
+    },
+    {
+      "mesh": "Leaves",
+      "texture": "elm_foliage",
+      "triangles": 1300,
+      "cutout": true
+    },
+    {
+      "mesh": "CampusProps",
+      "texture": "CampusProps_baked",
+      "triangles": 396,
+      "cutout": false,
+      "bake_seconds": 4.2
+    },
+    {
+      "mesh": "Classroom",
+      "texture": "Classroom_baked",
+      "triangles": 1269,
+      "cutout": false,
+      "bake_seconds": 15.4
+    },
+    {
+      "mesh": "ClassroomProps",
+      "texture": "ClassroomProps_baked",
+      "triangles": 1920,
+      "cutout": false,
+      "bake_seconds": 15.7
+    },
+    {
+      "mesh": "GatePlaque",
+      "texture": "GatePlaque",
+      "triangles": 2,
+      "cutout": false,
+      "note": "original UV label, no baking downsample"
+    },
+    {
+      "mesh": "ClassroomChalk",
+      "texture": "ClassroomChalk",
+      "triangles": 2,
+      "cutout": false,
+      "note": "original UV label, no baking downsample"
+    }
+  ]
+}

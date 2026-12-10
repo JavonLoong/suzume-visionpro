@@ -1,0 +1,303 @@
+using System;
+using System.IO;
+using UnityEngine;
+#if UNITY_ANDROID
+using UnityEngine.Android;
+#endif
+
+public sealed class PicoDoorBleLink : MonoBehaviour
+{
+    public static PicoDoorBleLink Instance { get; private set; }
+    public static bool Active => Instance!=null;
+    public string Status { get; private set; } = "disconnected";
+    public readonly ServoDeskProtocol Servo=new ServoDeskProtocol();
+    public DoorMotorControls Motor {get;private set;}
+    public bool IsServo {get;private set;}
+    public string DeviceAddress {get;private set;}="";
+    const string LastBoardKey="SuzumePortal.LastVerifiedBoard.V1";
+    public string LastConnectionError {get;private set;}="";
+    bool scanFallback,attemptedDirect;
+    float nextDiagnosticSample;
+    void RecordControl(string entry)
+    {
+        if(Application.isEditor)return;
+        try
+        {
+            string path=Path.Combine(Application.persistentDataPath,"door-control.log");
+            if(File.Exists(path)&&new FileInfo(path).Length>1048576){File.Copy(path,path+".previous",true);File.WriteAllText(path,"");}
+            File.AppendAllText(path,DateTime.UtcNow.ToString("O")+" "+entry+"\n");
+        }
+        catch(IOException){}
+        catch(UnauthorizedAccessException){}
+    }
+    public static string ConnectionProblem(string reason)
+    {
+        if(reason=="scan_timeout")return "未搜索到主控，请检查主控供电或是否被电脑占用";
+        if(reason=="connect_timeout")return "主控连接超时，正在重试";
+        if(reason=="bluetooth_off")return "头显蓝牙未开启";
+        if(reason=="permission")return "请允许蓝牙权限";
+        if(reason=="connecting")return "正在连接主控";
+        if(reason=="scanning")return "正在搜索主控";
+        if(reason=="paused")return "应用已暂停，回到应用后自动重连";
+        if(reason.StartsWith("disconnected"))return "蓝牙连接中断，正在重连";
+        return string.IsNullOrEmpty(reason)?"正在连接主控":"主控通信中断，正在重连（"+reason+"）";
+    }
+    string queuedWrite;
+    public bool CanAct => !IsServo && protocol.CanAct && !writeInFlight && foreground && !paused;
+    public bool CanServoStart=>IsServo&&Servo.CanStart&&Servo.TelemetryFresh(Time.unscaledTime)&&foreground&&!paused;
+    public bool MainDoorReady=>foreground&&!paused&&(IsServo?Servo.TelemetryFresh(Time.unscaledTime):CanAct);
+    public char LastDoorRequest {get;private set;}
+    bool closeQueued,forceQueued;float closeQueueDeadline;
+    public string DoorActionMessage {get;private set;}="";
+    public void ClearDoorFeedback(){LastDoorRequest='\0';DoorActionMessage="";}
+    public float AvailableOpenDegrees=>IsServo?ServoDeskProtocol.AvailableOpenDegrees(Servo.Mode,Servo.ZeroPosition,DoorMotionSettings.Clockwise):DoorMotionSettings.Angle;
+    public string OpenDoorProblem
+    {
+        get
+        {
+            if(!MainDoorReady)return "主控未就绪，请检查连接";
+            if(IsServo&&!Servo.HasPositionFeedback)return "请点“恢复角度”，恢复后再开门";
+            if(IsServo&&!Servo.HasSessionZero)return "请关门后点“设零位”，再开门";
+            if(IsServo&&Servo.Busy)return "正在执行动作；可点保底开门重新开始，或回零";
+            return "";
+        }
+    }
+    public string MainDoorFeedback
+    {
+        get
+        {
+            if(Servo.Status=="restoring_position")return "正在恢复角度控制…";
+            if(Servo.Status=="position_restored")return "角度控制已恢复";
+            if(IsServo&&Servo.Ready&&!Servo.HasPositionFeedback)return "请点“恢复角度”，恢复后再开门";
+            if(LastDoorRequest=='\0')return "";
+            if(Servo.Status=="range")return "已到当前行程边界，可回零";
+            if(Servo.Status=="limited")return "已到当前行程上限，未达到 100°";
+            if(Servo.Status=="stopped")return "已发送停止，可重新操作";
+            if(Servo.LastMotionUnverified)return Servo.Busy?"连续转动保底 · 到时自动停止\n此模式不回真实角度":"保底动作已停止 · 角度未验证\n返回零位只能按累计时间反转";
+            if(Servo.Status=="missed")return Math.Abs(Servo.FeedbackAngle)<.5f?"未检测到转动，已发送停止":"已发送停止，与目标还差约 "+Servo.Difference.ToString("0.0")+"°";
+            if(Servo.Status=="opened")return "已收到开门到位反馈";
+            if(Servo.Status=="closed")return "已收到返回本次零位的反馈";
+            return DoorActionMessage;
+        }
+    }
+    public string DoorDebugState
+    {get{return " mode="+Servo.Mode+" position="+Servo.Position+" sessionZero="+Servo.ZeroPosition+" hasZero="+HasDoorZero+" angleFeedback="+Servo.HasPositionFeedback+" unverified="+Servo.LastMotionUnverified+" timedOffsetSeconds="+Servo.TimedOffsetSeconds+" busy="+Servo.Busy+" ready="+MainDoorReady+" canStart="+Servo.CanStart+" status="+Servo.Status+" limited="+Servo.RangeLimited+" available="+AvailableOpenDegrees+" closeQueued="+closeQueued+" forceQueued="+forceQueued;}}
+    public bool RequestMainDoor(char command)
+    {
+        if(command!='O'&&command!='C')return false;
+        LastDoorRequest=command;
+        if(Motor!=null&&Motor.Testing){if(command=='C'){Motor.Cancel();forceQueued=false;closeQueued=true;closeQueueDeadline=Time.unscaledTime+4;DoorActionMessage="停止小幅度测试后回零";return true;}return false;}
+        if(!IsServo)return RequestFromPanel(command);
+        if(!MainDoorReady){DoorActionMessage="主控未就绪，请检查连接";return false;}
+        if(!Servo.HasPositionFeedback){DoorActionMessage=OpenDoorProblem;return false;}
+        if(Servo.Busy){if(command=='C'){StopServo();forceQueued=false;closeQueued=true;closeQueueDeadline=Time.unscaledTime+4;DoorActionMessage="正在停止当前动作，随后回零";return true;}DoorActionMessage="舵机正在执行动作，请先停止或等待";return false;}
+        closeQueued=forceQueued=false;
+        bool ok=Servo.StartDoor(command=='O',Servo.ZeroPosition,Time.unscaledTime,DoorMotionSettings.Angle,DoorMotionSettings.Clockwise);
+        DoorActionMessage=ok?(command=='O'?"正在开门：逆时针 "+Mathf.Min(100,AvailableOpenDegrees).ToString("0.#")+"° / 10 秒":"正在返回本次零位"):OpenDoorProblem;
+        Debug.Log("[DoorMain] command="+command+" accepted="+ok+DoorDebugState);
+        Status=Servo.Status;return ok;
+    }
+    public bool RequestForceOpen()
+    {
+        if(!MainDoorReady)return false;
+        if(!IsServo)return RequestFromPanel('O');
+        if(!Servo.HasPositionFeedback){DoorActionMessage=OpenDoorProblem;return false;}
+        LastDoorRequest='F';
+        if(Motor?.Testing==true)Motor.Cancel();
+        if(Servo.Busy){Servo.Stop(Time.unscaledTime);forceQueued=true;closeQueued=false;closeQueueDeadline=Time.unscaledTime+4;DoorActionMessage="停止当前动作后，从当前位置逆时针开门";return true;}
+        forceQueued=closeQueued=false;
+        bool ok=Servo.StartForceOpen(Time.unscaledTime);DoorActionMessage=ok?"保底开门：从当前位置逆时针转动":"主控尚未就绪";
+        Debug.Log("[DoorForce] accepted="+ok+DoorDebugState);return ok;
+    }
+    public bool StartServo(bool clockwise,int method,double angle,double speed,double seconds)=>CanServoStart&&Servo.Start(clockwise,method,angle,speed,seconds,Time.unscaledTime);
+    public void StopServo(){if(IsServo)Servo.Stop(Time.unscaledTime);}
+    public bool RestoreAngleControl()
+    {
+        if(!MainDoorReady||!IsServo)return false;
+        closeQueued=forceQueued=false;ClearDoorFeedback();
+        bool accepted=Servo.RestorePositionControl(Time.unscaledTime);
+        Debug.Log("[DoorRecovery] accepted="+accepted+DoorDebugState);return accepted;
+    }
+    public void StopAllDoorMotion()
+    {
+        closeQueued=forceQueued=false;
+        bool testing=Motor?.Testing==true;
+        if(testing)Motor.Cancel();else if(IsServo)Servo.Stop(Time.unscaledTime,"stopped");
+        LastDoorRequest='S';DoorActionMessage="已发送停止，可重新操作";
+        Debug.Log("[DoorStop]"+DoorDebugState);
+    }
+    public bool HasDoorZero
+    {
+        get{return Servo.HasSessionZero;}
+    }
+    public void SaveDoorZero()
+    {
+        if(!IsServo||!Servo.HasSessionZero||string.IsNullOrEmpty(DeviceAddress))return;
+        PlayerPrefs.SetInt(ZeroPreferenceKey(DeviceAddress,Servo.Mode),Servo.ZeroPosition);
+        PlayerPrefs.Save();
+    }
+    static string ZeroPreferenceKey(string board,int mode)=>"SuzumePortal.MainDoor.Zero.V1."+board.ToUpperInvariant()+"."+mode;
+    void RestoreSavedDoorZero(float now)
+    {
+        if(!IsServo||!Servo.Ready||!Servo.HasPositionFeedback||!Servo.TelemetryFresh(now)||Servo.HasSessionZero)return;
+        string board=DeviceAddress;
+        if(string.IsNullOrEmpty(board))board=PhysicalDoorOcclusion.Instance?.Settings.address??"";
+        if(string.IsNullOrEmpty(board))return;
+        int stored=PlayerPrefs.GetInt(ZeroPreferenceKey(board,Servo.Mode),-1);
+        if(stored>=500&&stored<=2500)Servo.RestoreSessionZero(stored,now);
+    }
+    public string GuidePage => IsServo&&Servo.Ready ? (Servo.Busy?"ble_servo_moving":!HasDoorZero?"ble_servo_uncal":Servo.Status=="range"?"ble_servo_range":"ble_servo_ready") : "ble_"+DisplayStatus(Status);
+    bool panelDisconnected;
+    public void DisconnectFromPanel(){panelDisconnected=true;Close();Status="disconnected";}
+    public void ReconnectFromPanel() { if(paused||!foreground)return;panelDisconnected=false;Close();retryAt=0;permissionRequested=false;Status="connecting"; }
+    public bool RequestFromPanel(char command)
+    {
+        if(!CanAct||(command!='O'&&command!='C'))return false;
+        protocol.Request(command,Time.unscaledTime);Status=protocol.Status;return true;
+    }
+    readonly DoorBleProtocol protocol=new DoorBleProtocol();
+    readonly DoorBleButtonGate buttons=new DoorBleButtonGate();
+    bool foreground=true,paused,started,writeInFlight,permissionRequested;
+    float retryAt,writeDeadline;
+    string address="",lastLogged="";
+    string PreferredAddress()
+    {
+        if(!string.IsNullOrEmpty(address))return address;
+        if(scanFallback)return "";
+        var saved=PlayerPrefs.GetString(LastBoardKey,"");
+        if(string.IsNullOrEmpty(saved))saved=PhysicalDoorOcclusion.Instance?.Settings.address??"";
+        return System.Text.RegularExpressions.Regex.IsMatch(saved,@"\A[0-9A-Fa-f]{2}(:[0-9A-Fa-f]{2}){5}\z")?saved:"";
+    }
+    void RememberVerifiedBoard()
+    {
+        if(!MainDoorReady||string.IsNullOrEmpty(DeviceAddress))return;
+        if(PlayerPrefs.GetString(LastBoardKey,"")!=DeviceAddress){PlayerPrefs.SetString(LastBoardKey,DeviceAddress);PlayerPrefs.Save();}
+        scanFallback=false;LastConnectionError="";
+    }
+#if UNITY_ANDROID && !UNITY_EDITOR
+    AndroidJavaObject client;
+#endif
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+    static void Boot()
+    {
+        // Independent trial package; formal and old applications keep their existing controls.
+        if(!Application.isEditor && Application.platform==RuntimePlatform.Android && (Application.identifier=="com.suzume.portal.bletrial"||Application.identifier=="com.suzume.portal.dec1210"||Application.identifier=="com.suzume.portal.dec1212"))
+            new GameObject("PhysicalDoorBle").AddComponent<PicoDoorBleLink>();
+    }
+    void Awake()
+    {
+        Instance=this;protocol.Transmit+=Transmit;Servo.Transmit+=Transmit;
+        Motor=gameObject.AddComponent<DoorMotorControls>();Motor.Initialize(this);
+#if UNITY_ANDROID && !UNITY_EDITOR
+        using(var unity=new AndroidJavaClass("com.unity3d.player.UnityPlayer"))
+        using(var activity=unity.GetStatic<AndroidJavaObject>("currentActivity"))
+        using(var intent=activity.Call<AndroidJavaObject>("getIntent"))
+        {
+            // Explicit bench-only address. No board address is compiled into the APK.
+            address=intent.Call<string>("getStringExtra","com.suzume.door.BOARD_ADDRESS")??"";
+            client=new AndroidJavaObject("com.suzume.door.DoorBleClient",activity);
+        }
+#endif
+    }
+    bool PermissionsReady()
+    {
+#if UNITY_ANDROID && !UNITY_EDITOR
+        int sdk;using(var version=new AndroidJavaClass("android.os.Build$VERSION"))sdk=version.GetStatic<int>("SDK_INT");
+        string[] required=sdk>=31?new[]{"android.permission.BLUETOOTH_SCAN","android.permission.BLUETOOTH_CONNECT"}:new[]{Permission.FineLocation};
+        bool granted=true;foreach(var p in required)granted&=Permission.HasUserAuthorizedPermission(p);
+        if(!granted&&!permissionRequested){permissionRequested=true;Permission.RequestUserPermissions(required);}
+        return granted;
+#else
+        return false;
+#endif
+    }
+    void Update()
+    {
+#if UNITY_ANDROID && !UNITY_EDITOR
+        if(client==null||!foreground||paused||panelDisconnected)return;
+        if(!PermissionsReady()){Status="permission";return;}
+        if(!started&&Time.unscaledTime>=retryAt){var preferred=PreferredAddress();attemptedDirect=!string.IsNullOrEmpty(preferred);started=true;Status="connecting";client.Call("start",preferred);}
+        for(int i=0;i<32;i++)
+        {
+            string ev=client.Call<string>("poll");if(string.IsNullOrEmpty(ev))break;
+            int split=ev.IndexOf('|');if(split<0)continue;string kind=ev.Substring(0,split),value=ev.Substring(split+1);
+            if(kind=="ready"){IsServo=value=="servo";if(IsServo)Servo.Connected(Time.unscaledTime);else protocol.Connected(Time.unscaledTime);Status=IsServo?Servo.Status:protocol.Status;}
+            else if(kind=="written"){writeInFlight=false;if(queuedWrite!=null){var next=queuedWrite;queuedWrite=null;Transmit(next);}}
+            else if(kind=="data")
+            {
+                Debug.Log("[DoorBLE] RX "+value.TrimEnd('\n'));
+                var fields=value.Trim().Split('|');
+                if(fields.Length!=3||!int.TryParse(fields[2],out _)||Time.unscaledTime>=nextDiagnosticSample)
+                {RecordControl("RX "+value.Trim());nextDiagnosticSample=Time.unscaledTime+1;}
+                if(IsServo){Servo.Feed(value,Time.unscaledTime);RestoreSavedDoorZero(Time.unscaledTime);}else protocol.Feed(value,Time.unscaledTime);Status=IsServo?Servo.Status:protocol.Status;
+            }
+            else if(kind=="device")DeviceAddress=value;
+            else if(kind=="state")Status=value;
+            else if(kind=="error") { Fail(value);break; }
+        }
+        if(writeInFlight&&Time.unscaledTime>=writeDeadline){Fail("write_timeout");return;}
+        if(IsServo){Servo.Tick(Time.unscaledTime);Status=Servo.Status;if(Servo.Fault)Fail("servo_error");}
+        else {protocol.Tick(Time.unscaledTime);if(protocol.State==DoorBleProtocol.Phase.Fault)Fail(protocol.Status);}
+        RememberVerifiedBoard();
+        if(Status!=lastLogged){Debug.Log("[DoorBLE] status="+Status);RecordControl("STATE "+Status+DoorDebugState);lastLogged=Status;}
+#endif
+    }
+    public void PumpQueuedClose(float now)
+    {
+        if(!closeQueued&&!forceQueued)return;
+        if(!foreground||paused||!IsServo||!Servo.Ready||Servo.Fault||now>closeQueueDeadline){closeQueued=forceQueued=false;return;}
+        if(!Servo.Busy){bool force=forceQueued;closeQueued=forceQueued=false;if(force)RequestForceOpen();else RequestMainDoor('C');}
+    }
+    void LateUpdate()
+    {
+        PumpQueuedClose(Time.unscaledTime);
+        var right=PortalControllerInput.Read(true);
+        bool eligible=right.tracked&&MainDoorReady;
+        ProcessMainButtons(eligible,right.primary,right.secondary);
+    }
+    public void ProcessMainButtons(bool eligible,bool primary,bool secondary)
+    {
+        char command=buttons.Step(eligible&&MainDoorReady&&!PortalSettingsPanel.OwnsInput&&DoorCornerMarker.Instance?.IsTuning!=true,primary,secondary);
+        if(command=='O')RequestForceOpen();else if(command=='C')RequestMainDoor('C');
+    }
+    void Transmit(string command)
+    {
+#if UNITY_ANDROID && !UNITY_EDITOR
+        if(writeInFlight){queuedWrite=command;return;}
+        writeInFlight=true;writeDeadline=Time.unscaledTime+3f;
+        if(client==null||!client.Call<bool>("send",command)){if(IsServo)Servo.TransportError();else protocol.TransportError("write_rejected");writeInFlight=false;}
+        else {Debug.Log("[DoorBLE] TX "+command.TrimEnd('\n'));if(!command.EndsWith("|Q\n"))RecordControl("TX "+command.Trim());}
+#endif
+    }
+    void Fail(string reason)
+    {
+        Close();LastConnectionError=reason;scanFallback=attemptedDirect;Status=reason;retryAt=Time.unscaledTime+5f;
+        // UNCAl/READ/protocol errors still reconnect with Q only, never replay O or C.
+        Debug.LogWarning("[DoorBLE] "+reason+"; invalidate session, next connection queries only");
+    }
+    void Close()
+    {
+#if UNITY_ANDROID && !UNITY_EDITOR
+        client?.Call("close");
+#endif
+        closeQueued=forceQueued=false;protocol.Disconnect();Servo.Disconnect();IsServo=false;DeviceAddress="";queuedWrite=null;buttons.Reset();started=false;writeInFlight=false;
+    }
+    void OnApplicationPause(bool value){paused=value;if(value){Close();Status="paused";}}
+    void OnApplicationFocus(bool value){foreground=value;if(!value){Close();Status="paused";}}
+    void OnDestroy(){Close();protocol.Transmit-=Transmit;Servo.Transmit-=Transmit;if(Instance==this)Instance=null;
+#if UNITY_ANDROID && !UNITY_EDITOR
+        client?.Dispose();client=null;
+#endif
+    }
+    public static string DisplayStatus(string status)
+    {
+        switch(status)
+        {
+            case "running":case "stopping":case "ended":case "missed":case "nomotion":case "range":return "ready";
+            case "ready":case "opened":case "closed":case "opening":case "closing":case "scanning":case "connecting":
+            case "permission":case "query":case "UNCAL":case "READ":case "POSITION":case "UART":case "bluetooth_off":case "scan_timeout":return status;
+            case "opening_request":case "closing_request":return "sending";
+            default:return "disconnected";
+        }
+    }
+}

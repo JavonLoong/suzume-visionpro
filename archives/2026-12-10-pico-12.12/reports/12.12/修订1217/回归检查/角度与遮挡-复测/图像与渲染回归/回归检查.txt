@@ -1,0 +1,25 @@
+PASS independent angle from image (20, 0) => 20.54021 matched score=0.8142858 runner=0
+PASS independent angle from image (40, 0) => 40.12717 matched score=0.9285715 runner=0
+PASS independent angle from image (60, 0) => 60.18112 matched score=0.9571429 runner=0
+PASS independent angle from image (80, 0.04) => 80.07707 matched score=0.9714286 runner=0
+PASS independent angle from image (100, 0.04) => 100.2331 matched score=1 runner=0
+PASS static frame alone is not a verified leaf
+PASS blank image rejected
+PASS misaligned fixed frame rejected
+PASS delayed frame cannot validate moved placement
+PASS compare position at camera timestamp using independent visual reference
+PASS one frame cannot confirm
+PASS repeated frame cannot count twice
+PASS two distinct consistent image observations confirm
+PASS angle/image disagreement blocks VR
+PASS expired image does not validate new motion
+PASS missing angle history is not extrapolated
+PASS 1000 unchanged frames write materials once
+PASS changed render parameters still update
+PASS door material state applies on first update
+PASS unchanged door material state avoids repeated writes
+PASS 1000 unchanged door material states are skipped
+PASS changed door clip plane updates material state
+PASS invalidated door material state is reapplied
+PASS confirmed frame does not run positioning inference
+PASS new recognition invalidates visual verification

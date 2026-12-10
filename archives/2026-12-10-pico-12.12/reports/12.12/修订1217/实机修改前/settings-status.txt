@@ -1,0 +1,1 @@
+dualPositioning=True panel=False page=1 calibrating=False searching=False ble=ready door=ready focused=True fixedSeconds=10 mode=1 position=706 sessionZero=706 hasZero=True angleFeedback=True unverified=False timedOffsetSeconds=0 busy=False ready=True canStart=True status=ready limited=False available=27.81 closeQueued=False forceQueued=False

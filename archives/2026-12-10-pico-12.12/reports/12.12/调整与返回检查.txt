@@ -1,0 +1,159 @@
+PASS tap remains one step
+PASS tap has no immediate repeat
+PASS sustained movement reaches bounded tenfold speed
+PASS direction reversal resets speed immediately
+PASS release resets speed
+PASS stall does not catch up accumulated movement
+PASS interruption requires release
+PASS rotation acceleration limited to fivefold
+PASS scale steps never accelerate
+PASS held stick on entry ignored
+PASS horizontal movement
+PASS hold repeat delay
+PASS repeat after delay
+PASS frame stall produces one step only
+PASS vertical and depth movement
+PASS trigger clicks suppress sticks
+PASS stick must neutralize after trigger
+PASS tracking recovery requires neutral
+PASS reset requires neutral
+PASS unlock with held stick ignored
+PASS rotation uses right horizontal axis only
+PASS scale uses right vertical axis
+PASS window dragging blocks frame changes
+PASS invalid time rejected
+PASS held B on startup ignored
+PASS B mapping
+PASS B holds one page
+PASS A mapping
+PASS X mapping
+PASS Y mapping
+PASS cancel wins simultaneous confirm
+PASS left buttons simultaneous ignored
+PASS reset requires release
+PASS paused buttons ignored
+PASS stick moves actual frame
+PASS normal movement one millimetre
+PASS whole frame moves corner 1
+PASS whole frame moves corner 2
+PASS whole frame moves corner 3
+PASS undo available
+PASS undo restores step corner 0
+PASS undo restores step corner 1
+PASS undo restores step corner 2
+PASS undo restores step corner 3
+PASS empty undo disabled
+PASS navigation X
+PASS hold cannot repeat navigation X
+PASS rotation shows only rotation controls
+PASS tool switch does not reuse held stick
+PASS stick rotates frame
+PASS one degree normal rotation
+PASS rotation preserves threshold
+PASS frame remains upright
+PASS navigation Y
+PASS hold cannot repeat navigation Y
+PASS fine rotation works
+PASS fine rotation one tenth degree
+PASS navigation X
+PASS hold cannot repeat navigation X
+PASS scale shows only scaling controls
+PASS scale changes frame
+PASS scaling preserves aspect ratio
+PASS trigger never scales
+PASS click preserves geometry corner 0
+PASS click preserves geometry corner 1
+PASS click preserves geometry corner 2
+PASS click preserves geometry corner 3
+PASS paused movement blocked
+PASS resume requires neutral
+PASS unfocused return blocked
+PASS focus recovery requires button release
+PASS editing blocks motor page and commands
+PASS page API preserves unsaved editing
+PASS navigation B
+PASS hold cannot repeat navigation B
+PASS B cancels to frame page
+PASS B restores adjustment session corner 0
+PASS B restores adjustment session corner 1
+PASS B restores adjustment session corner 2
+PASS B restores adjustment session corner 3
+PASS cancel clears undo
+PASS edit again after B
+PASS navigation A
+PASS hold cannot repeat navigation A
+PASS A locks frame
+PASS A preserves changes corner 0
+PASS A preserves changes corner 1
+PASS A preserves changes corner 2
+PASS A preserves changes corner 3
+PASS locked frame ignores sticks
+PASS locking from unobstructed preview keeps settings closed
+PASS navigation B
+PASS hold cannot repeat navigation B
+PASS B opens settings from scene
+PASS navigation B
+PASS hold cannot repeat navigation B
+PASS B returns settings to scene
+PASS navigation B
+PASS hold cannot repeat navigation B
+PASS B returns motor page to frame page
+PASS navigation B
+PASS hold cannot repeat navigation B
+PASS B cancels search and reopens frame settings
+PASS return waits while anchor save is in progress
+PASS handshake contains no motion
+PASS handshake contains no motion
+PASS handshake contains no motion
+PASS motor exclusion uses ready simulated connection
+PASS A B cannot move motor panel=True
+PASS A B cannot move motor panel=False
+PASS edit for motor exclusion
+PASS X cannot move motor while tuning panel=True
+PASS Y cannot move motor while tuning panel=True
+PASS X cannot move motor while tuning panel=False
+PASS Y cannot move motor while tuning panel=False
+PASS navigation B
+PASS hold cannot repeat navigation B
+PASS B cancels without motor command
+PASS normal scene X still starts original opening after release
+PASS X from scene never opens settings or enters placement even when opening is rejected
+PASS back-side X in mode 8 reports refusal without reopening settings
+PASS unverified angle refusal sends no motion command
+PASS rejected X preserves fixed model corner 0
+PASS rejected X preserves fixed model corner 1
+PASS rejected X preserves fixed model corner 2
+PASS rejected X preserves fixed model corner 3
+PASS B remains usable after rejected X
+PASS begin hold controls check
+PASS pointer tap moves once
+PASS pointer tap remains one millimetre
+PASS pointer holds initial repeat delay
+PASS pointer hold reaches ten millimetres per repeat
+PASS held pointer cannot slide into another button
+PASS returning pointer requires trigger release
+PASS pointer exit stops movement corner 0
+PASS pointer exit stops movement corner 1
+PASS pointer exit stops movement corner 2
+PASS pointer exit stops movement corner 3
+PASS new pointer tap restores fine speed
+PASS resumed held trigger cannot move model
+PASS hand switch cancels pointer repeat
+PASS tracking loss stops pointer repeat
+PASS tracking regain requires trigger release
+PASS rotation tool selectable
+PASS tool change cannot reuse held trigger
+PASS rotation button tap works
+PASS rotation button tap stays one degree
+PASS held rotation accelerates to five degrees per repeat
+PASS accelerated rotation preserves base position
+PASS accelerated rotation keeps landscape upright
+PASS switch to fine rotation
+PASS fine rotation remains tenth degree
+PASS cancel after accelerated movement
+PASS cancel restores full session after holds corner 0
+PASS cancel restores full session after holds corner 1
+PASS cancel restores full session after holds corner 2
+PASS cancel restores full session after holds corner 3
+PASS single pointer opens settings
+PASS held navigation does not repeat

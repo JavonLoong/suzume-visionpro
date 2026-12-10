@@ -1,0 +1,1833 @@
+[Licensing::Module] Trying to connect to existing licensing client channel...
+[Licensing::IpcConnector] Channel LicenseClient-15410 doesn't exist
+[Licensing::Module] Successfully launched the LicensingClient (PId: 31276)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-15410" at "2026-12-10T09:19:32.8301312Z"
+[Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 31276, path: "D:/Unity/Editors/2022.3.62f3/Editor/Data/Resources/Licensing/Client/Unity.Licensing.Client.exe")
+[Licensing::Module] LicensingClient has failed validation; ignoring
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.16.2+bdef8f5
+  Session Id:              34780b5a7bb042b28cfb36fa790e6b96
+  Correlation Id:          f69ad990d142e4fb626f195fecd537cd
+  External correlation Id: 1144283661497386787
+  Machine Id:              MZjzN/Me2/a9rNMGwvAIC20/uFQ=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-15410" (connect: 1.29s, validation: 0.06s, handshake: 0.06s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-15410-notifications" at "2026-12-10T09:19:32.95582Z"
+[Licensing::Module] Connected to LicensingClient (PId: 31276, launch time: 0.02, total connection time: 1.41s)
+[Licensing::Module] Error: Access token is unavailable; failed to update
+[Licensing::Client] Error: Code 500 while processing request (status: Unable to update licenses. Errors: No ULF license found.,Token not found in cache)
+[Licensing::Client] Error: Code 500 while updating license in client (status: Unable to update licenses. Errors: No ULF license found.,Token not found in cache)
+Built from '2022.3/respin/2022.3.62f2-4af31df585-v2' branch; Version is '2022.3.62f3 (96770f904ca7) revision 9860879'; Using compiler version '192829333'; Build Type 'Release'
+OS: 'Windows 11  (10.0.22621) 64bit CoreCountrySpecific' Language: 'zh' Physical Memory: 16159 MB
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] Serial number assigned to: "15669655999063-UnityPersXXXX"
+BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1, IsPro: 0
+[Licensing::Client] Successfully resolved entitlement details
+
+COMMAND LINE ARGUMENTS:
+D:\Unity\Editors\2022.3.62f3\Editor\Unity.exe
+-batchmode
+-nosound
+-silent-crashes
+-projectPath
+D:/suzume-picounity-1212
+-executeMethod
+ModelPlacementPreviewCheck.Run
+-quit
+-logFile
+D:/suzume-release-1212/preview-check.log
+Successfully changed project path to: D:/suzume-picounity-1212
+D:/suzume-picounity-1212
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=33554432"
+    "memorysetup-bucket-allocator-block-count=8"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=33554432"
+    "memorysetup-profiler-bucket-allocator-block-count=8"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=16777216"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-temp-allocator-size-preload-manager=33554432"
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gfx=262144"
+Player connection [29224]  Target information:
+
+Player connection [29224]  * "[IP] 172.20.208.1 [Port] 55504 [Flags] 2 [Guid] 3717683511 [EditorId] 3717683511 [Version] 1048832 [Id] WindowsEditor(7,���籦��) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [29224]  * "[IP] 100.124.96.7 [Port] 55504 [Flags] 2 [Guid] 3717683511 [EditorId] 3717683511 [Version] 1048832 [Id] WindowsEditor(7,���籦��) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [29224]  * "[IP] 183.173.52.178 [Port] 55504 [Flags] 2 [Guid] 3717683511 [EditorId] 3717683511 [Version] 1048832 [Id] WindowsEditor(7,���籦��) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [29224] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [29224] Host joined alternative multi-casting on [225.0.0.222:34997]...
+Input System module state changed to: Initialized.
+[PhysX] Initialized MultithreadedTaskDispatcher with 24 workers.
+[Package Manager] UpmClient::Connect -- Connected to IPC stream "Upm-36628" after 0.3 seconds.
+[Package Manager] Done resolving packages in 33.54 seconds
+[Licensing::Client] Successfully resolved entitlement details
+[Package Manager] Registered 37 packages:
+  Packages from [https://packages.unity.com]:
+    com.unity.xr.management@4.5.0 (location: D:\suzume-picounity-1212\Library\PackageCache\com.unity.xr.management@4.5.0)
+    com.unity.xr.openxr@1.11.0 (location: D:\suzume-picounity-1212\Library\PackageCache\com.unity.xr.openxr@1.11.0)
+    com.unity.xr.core-utils@2.3.0 (location: D:\suzume-picounity-1212\Library\PackageCache\com.unity.xr.core-utils@2.3.0)
+    com.unity.xr.interaction.toolkit@2.5.4 (location: D:\suzume-picounity-1212\Library\PackageCache\com.unity.xr.interaction.toolkit@2.5.4)
+    com.unity.textmeshpro@3.0.9 (location: D:\suzume-picounity-1212\Library\PackageCache\com.unity.textmeshpro@3.0.9)
+    com.unity.burst@1.8.21 (location: D:\suzume-picounity-1212\Library\PackageCache\com.unity.burst@1.8.21)
+    com.unity.inputsystem@1.14.0 (location: D:\suzume-picounity-1212\Library\PackageCache\com.unity.inputsystem@1.14.0)
+    com.unity.mathematics@1.2.6 (location: D:\suzume-picounity-1212\Library\PackageCache\com.unity.mathematics@1.2.6)
+    com.unity.xr.legacyinputhelpers@2.1.12 (location: D:\suzume-picounity-1212\Library\PackageCache\com.unity.xr.legacyinputhelpers@2.1.12)
+    com.unity.searcher@4.9.2 (location: D:\suzume-picounity-1212\Library\PackageCache\com.unity.searcher@4.9.2)
+  Built-in packages:
+    com.unity.render-pipelines.universal@14.0.12 (location: D:\suzume-picounity-1212\Library\PackageCache\com.unity.render-pipelines.universal@14.0.12)
+    com.unity.ugui@1.0.0 (location: D:\suzume-picounity-1212\Library\PackageCache\com.unity.ugui@1.0.0)
+    com.unity.modules.androidjni@1.0.0 (location: D:\suzume-picounity-1212\Library\PackageCache\com.unity.modules.androidjni@1.0.0)
+    com.unity.modules.animation@1.0.0 (location: D:\suzume-picounity-1212\Library\PackageCache\com.unity.modules.animation@1.0.0)
+    com.unity.modules.assetbundle@1.0.0 (location: D:\suzume-picounity-1212\Library\PackageCache\com.unity.modules.assetbundle@1.0.0)
+    com.unity.modules.audio@1.0.0 (location: D:\suzume-picounity-1212\Library\PackageCache\com.unity.modules.audio@1.0.0)
+    com.unity.modules.imageconversion@1.0.0 (location: D:\suzume-picounity-1212\Library\PackageCache\com.unity.modules.imageconversion@1.0.0)
+    com.unity.modules.imgui@1.0.0 (location: D:\suzume-picounity-1212\Library\PackageCache\com.unity.modules.imgui@1.0.0)
+    com.unity.modules.jsonserialize@1.0.0 (location: D:\suzume-picounity-1212\Library\PackageCache\com.unity.modules.jsonserialize@1.0.0)
+    com.unity.modules.particlesystem@1.0.0 (location: D:\suzume-picounity-1212\Library\PackageCache\com.unity.modules.particlesystem@1.0.0)
+    com.unity.modules.physics@1.0.0 (location: D:\suzume-picounity-1212\Library\PackageCache\com.unity.modules.physics@1.0.0)
+    com.unity.modules.physics2d@1.0.0 (location: D:\suzume-picounity-1212\Library\PackageCache\com.unity.modules.physics2d@1.0.0)
+    com.unity.modules.tilemap@1.0.0 (location: D:\suzume-picounity-1212\Library\PackageCache\com.unity.modules.tilemap@1.0.0)
+    com.unity.modules.ui@1.0.0 (location: D:\suzume-picounity-1212\Library\PackageCache\com.unity.modules.ui@1.0.0)
+    com.unity.modules.unitywebrequest@1.0.0 (location: D:\suzume-picounity-1212\Library\PackageCache\com.unity.modules.unitywebrequest@1.0.0)
+    com.unity.modules.unitywebrequesttexture@1.0.0 (location: D:\suzume-picounity-1212\Library\PackageCache\com.unity.modules.unitywebrequesttexture@1.0.0)
+    com.unity.modules.video@1.0.0 (location: D:\suzume-picounity-1212\Library\PackageCache\com.unity.modules.video@1.0.0)
+    com.unity.modules.vr@1.0.0 (location: D:\suzume-picounity-1212\Library\PackageCache\com.unity.modules.vr@1.0.0)
+    com.unity.modules.xr@1.0.0 (location: D:\suzume-picounity-1212\Library\PackageCache\com.unity.modules.xr@1.0.0)
+    com.unity.modules.subsystems@1.0.0 (location: D:\suzume-picounity-1212\Library\PackageCache\com.unity.modules.subsystems@1.0.0)
+    com.unity.render-pipelines.core@14.0.12 (location: D:\suzume-picounity-1212\Library\PackageCache\com.unity.render-pipelines.core@14.0.12)
+    com.unity.shadergraph@14.0.12 (location: D:\suzume-picounity-1212\Library\PackageCache\com.unity.shadergraph@14.0.12)
+    com.unity.render-pipelines.universal-config@14.0.10 (location: D:\suzume-picounity-1212\Library\PackageCache\com.unity.render-pipelines.universal-config@14.0.10)
+    com.unity.modules.uielements@1.0.0 (location: D:\suzume-picounity-1212\Library\PackageCache\com.unity.modules.uielements@1.0.0)
+    com.unity.modules.terrain@1.0.0 (location: D:\suzume-picounity-1212\Library\PackageCache\com.unity.modules.terrain@1.0.0)
+  Embedded packages:
+    com.unity.barracuda@file:D:\suzume-picounity-1212\Packages\com.unity.barracuda (location: D:\suzume-picounity-1212\Packages\com.unity.barracuda)
+    com.unity.xr.picoxr@file:D:\suzume-picounity-1212\Packages\com.unity.xr.picoxr (location: D:\suzume-picounity-1212\Packages\com.unity.xr.picoxr)
+[Subsystems] Looking for new subsystems at path D:\suzume-picounity-1212\Library\PackageCache\com.unity.xr.openxr@1.11.0
+[Subsystems] Novel subsystem found at Library/PackageCache/com.unity.xr.openxr@1.11.0/Runtime/UnitySubsystemsManifest.json
+[Subsystems] Discovering subsystems at path D:/Unity/Editors/2022.3.62f3/Editor/Data/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path D:/suzume-picounity-1212/Assets
+[Subsystems] Discovering subsystems at path D:\suzume-picounity-1212\Library\PackageCache\com.unity.xr.openxr@1.11.0
+[Subsystems] No descriptors matched for  examples in Library/PackageCache/com.unity.xr.openxr@1.11.0/Runtime/UnitySubsystemsManifest.json.
+[Subsystems] 1 'inputs' descriptors matched in Library/PackageCache/com.unity.xr.openxr@1.11.0/Runtime/UnitySubsystemsManifest.json
+[Subsystems] 1 'displays' descriptors matched in Library/PackageCache/com.unity.xr.openxr@1.11.0/Runtime/UnitySubsystemsManifest.json
+[Subsystems] No descriptors matched for  meshings in Library/PackageCache/com.unity.xr.openxr@1.11.0/Runtime/UnitySubsystemsManifest.json.
+[Subsystems] Discovering subsystems at path D:\suzume-picounity-1212\Packages\com.unity.xr.picoxr
+[Subsystems] No descriptors matched for  examples in Packages/com.unity.xr.picoxr/Runtime/UnitySubsystemsManifest.json.
+[Subsystems] 1 'inputs' descriptors matched in Packages/com.unity.xr.picoxr/Runtime/UnitySubsystemsManifest.json
+[Subsystems] 1 'displays' descriptors matched in Packages/com.unity.xr.picoxr/Runtime/UnitySubsystemsManifest.json
+[Subsystems] 1 'meshings' descriptors matched in Packages/com.unity.xr.picoxr/Runtime/UnitySubsystemsManifest.json
+Package Manager log level set to [2]
+[Package Manager] Done registering packages in 0.52 seconds
+[Licensing::Client] Successfully resolved entitlement details
+Refreshing native plugins compatible for Editor in 80.10 ms, found 17 plugins.
+Preloading 3 native plugins for Editor in 717.05 ms.
+Initialize engine version: 2022.3.62f3 (96770f904ca7)
+[Subsystems] Discovering subsystems at path D:/Unity/Editors/2022.3.62f3/Editor/Data/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path D:/suzume-picounity-1212/Assets
+[Subsystems] Discovering subsystems at path D:\suzume-picounity-1212\Library\PackageCache\com.unity.xr.openxr@1.11.0
+[Subsystems] No descriptors matched for  examples in Library/PackageCache/com.unity.xr.openxr@1.11.0/Runtime/UnitySubsystemsManifest.json.
+[Subsystems] 1 'inputs' descriptors matched in Library/PackageCache/com.unity.xr.openxr@1.11.0/Runtime/UnitySubsystemsManifest.json
+[Subsystems] 1 'displays' descriptors matched in Library/PackageCache/com.unity.xr.openxr@1.11.0/Runtime/UnitySubsystemsManifest.json
+[Subsystems] No descriptors matched for  meshings in Library/PackageCache/com.unity.xr.openxr@1.11.0/Runtime/UnitySubsystemsManifest.json.
+[Subsystems] Discovering subsystems at path D:\suzume-picounity-1212\Packages\com.unity.xr.picoxr
+[Subsystems] No descriptors matched for  examples in Packages/com.unity.xr.picoxr/Runtime/UnitySubsystemsManifest.json.
+[Subsystems] 1 'inputs' descriptors matched in Packages/com.unity.xr.picoxr/Runtime/UnitySubsystemsManifest.json
+[Subsystems] 1 'displays' descriptors matched in Packages/com.unity.xr.picoxr/Runtime/UnitySubsystemsManifest.json
+[Subsystems] 1 'meshings' descriptors matched in Packages/com.unity.xr.picoxr/Runtime/UnitySubsystemsManifest.json
+GfxDevice: creating device client; threaded=0; jobified=0
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 Laptop GPU (ID=0x28e0)
+    Vendor:   NVIDIA
+    VRAM:     7957 MB
+    Driver:   32.0.15.6103
+[Licensing::Client] Successfully resolved entitlement details
+Initialize mono
+Mono path[0] = 'D:/Unity/Editors/2022.3.62f3/Editor/Data/Managed'
+Mono path[1] = 'D:/Unity/Editors/2022.3.62f3/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
+Mono config path = 'D:/Unity/Editors/2022.3.62f3/Editor/Data/MonoBleedingEdge/etc'
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56628
+Using cacheserver namespaces - metadata:defaultmetadata, artifacts:defaultartifacts
+Using cacheserver namespaces - metadata:defaultmetadata, artifacts:defaultartifacts
+ImportWorker Server TCP listen port: 0
+Begin MonoManager ReloadAssembly
+Registering precompiled unity dll's ...
+Register platform support module: D:/Unity/Editors/2022.3.62f3/Editor/Data/PlaybackEngines/AndroidPlayer/UnityEditor.Android.Extensions.dll
+Register platform support module: D:/Unity/Editors/2022.3.62f3/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
+Registered in 0.017972 seconds.
+- Loaded All Assemblies, in  0.366 seconds
+Native extension for WindowsStandalone target not found
+Native extension for Android target not found
+Multiple ADB server instances found, the following ADB server instance have been terminated due to being run from another SDK. Process paths: 
+D:\Codex输出\铃芽之旅\整体模型定位_20261210\安装器源码\adb\adb.exe
+Reconnecting Device: 
+PA9410MGK5230898G     
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityEditor.Android.AndroidDeploymentTargetsExtension:GetKnownTargets (UnityEditor.DeploymentTargets.IDeploymentTargetsMainThreadContext,UnityEditor.ProgressHandler) (at /home/bokken/build/output/unity/unity/PlatformDependent/AndroidPlayer/Editor/Managed/DeploymentTargets/AndroidDeploymentTargetsExtension.cs:374)
+UnityEditor.Android.TargetScanWorker:ScanSync () (at /home/bokken/build/output/unity/unity/PlatformDependent/AndroidPlayer/Editor/Managed/TargetScanWorker.cs:164)
+UnityEditor.Android.TargetExtension:OnUsbDevicesChanged (UnityEditor.Hardware.UsbDevice[]) (at /home/bokken/build/output/unity/unity/PlatformDependent/AndroidPlayer/Editor/Managed/ExtensionModule.cs:102)
+UnityEditor.Android.TargetExtension:OnLoad () (at /home/bokken/build/output/unity/unity/PlatformDependent/AndroidPlayer/Editor/Managed/ExtensionModule.cs:63)
+UnityEditor.Modules.ModuleManager:InitializePlatformSupportModules ()
+
+(Filename: /home/bokken/build/output/unity/unity/PlatformDependent/AndroidPlayer/Editor/Managed/DeploymentTargets/AndroidDeploymentTargetsExtension.cs Line: 374)
+
+Android Extension - Scanning For ADB Devices 3959 ms
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in  4.203 seconds
+Domain Reload Profiling: 4565ms
+	BeginReloadAssembly (135ms)
+		ExecutionOrderSort (0ms)
+		DisableScriptedObjects (0ms)
+		BackupInstance (0ms)
+		ReleaseScriptingObjects (0ms)
+		CreateAndSetChildDomain (1ms)
+	RebuildCommonClasses (30ms)
+	RebuildNativeTypeToScriptingClass (6ms)
+	initialDomainReloadingComplete (69ms)
+	LoadAllAssembliesAndSetupDomain (121ms)
+		LoadAssemblies (133ms)
+		RebuildTransferFunctionScriptingTraits (0ms)
+		AnalyzeDomain (118ms)
+			TypeCache.Refresh (117ms)
+				TypeCache.ScanAssembly (106ms)
+			ScanForSourceGeneratedMonoScriptInfo (0ms)
+			ResolveRequiredComponents (1ms)
+	FinalizeReload (4203ms)
+		ReleaseScriptCaches (0ms)
+		RebuildScriptCaches (0ms)
+		SetupLoadedEditorAssemblies (4172ms)
+			LogAssemblyErrors (0ms)
+			InitializePlatformSupportModulesInManaged (4027ms)
+			SetLoadedEditorAssemblies (11ms)
+			RefreshPlugins (0ms)
+			BeforeProcessingInitializeOnLoad (3ms)
+			ProcessInitializeOnLoadAttributes (93ms)
+			ProcessInitializeOnLoadMethodAttributes (38ms)
+			AfterProcessingInitializeOnLoad (0ms)
+			EditorAssembliesLoaded (0ms)
+		ExecutionOrderSort2 (0ms)
+		AwakeInstancesAfterBackupRestoration (0ms)
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Client] Successfully resolved entitlement details
+Application.AssetDatabase Initial Refresh Start
+[ScriptCompilation] Requested script compilation because: Assetdatabase observed changes in script compilation related files
+Starting: D:\Unity\Editors\2022.3.62f3\Editor\Data\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1300b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
+WorkingDir: D:/suzume-picounity-1212
+DisplayProgressbar: Compiling Scripts
+ExitCode: 4 Duration: 0s217ms
+Rebuilding DAG because FileSignature timestamp changed: Library/Bee/1300b0aE-inputdata.json
+*** Tundra requires additional run (0.16 seconds), 0 items updated, 2 evaluated
+Starting: D:\Unity\Editors\2022.3.62f3\Editor\Data\Tools\netcorerun\netcorerun.exe "D:\Unity\Editors\2022.3.62f3\Editor\Data\Tools\BuildPipeline\ScriptCompilationBuildProgram.exe" "Library/Bee/1300b0aE.dag.json" "Library/Bee/1300b0aE-inputdata.json" "Library\Bee\buildprogram0.traceevents"
+WorkingDir: D:/suzume-picounity-1212
+ExitCode: 0 Duration: 0s576ms
+Starting: D:\Unity\Editors\2022.3.62f3\Editor\Data\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1300b0aE.dag" --continue-on-failure --dagfilejson="Library\Bee\1300b0aE.dag.json" --profile="Library/Bee/backend2.traceevents" ScriptAssemblies
+WorkingDir: D:/suzume-picounity-1212
+ExitCode: 0 Duration: 6s285ms
+Finished compiling graph: 770 nodes, 10297 flattened edges (8079 ToBuild, 124 ToUse), maximum node priority 791
+[ 24/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/UnityEngine.UI.UnityAdditionalFile.txt
+[ 25/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/UnityEngine.UI.rsp2
+[ 71/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/UnityEditor.UI.rsp2
+[ 72/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/UnityEditor.UI.UnityAdditionalFile.txt
+[119/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.InputSystem.rsp2
+[120/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.XR.Management.UnityAdditionalFile.txt
+[121/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.XR.Management.rsp2
+[122/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.InputSystem.UnityAdditionalFile.txt
+[123/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.Burst.UnityAdditionalFile.txt
+[124/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.Burst.rsp2
+[125/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/UnityEngine.SpatialTracking.UnityAdditionalFile.txt
+[126/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.XR.CoreUtils.rsp2
+[127/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/UnityEngine.SpatialTracking.rsp2
+[128/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.XR.Management.Editor.UnityAdditionalFile.txt
+[129/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.XR.Management.Editor.rsp2
+[130/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.XR.OpenXR.rsp2
+[131/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.XR.CoreUtils.UnityAdditionalFile.txt
+[132/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.XR.OpenXR.UnityAdditionalFile.txt
+[140/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.Mathematics.rsp2
+[141/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.Burst.CodeGen.rsp2
+[143/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.Burst.CodeGen.UnityAdditionalFile.txt
+[145/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.Mathematics.UnityAdditionalFile.txt
+[152/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.XR.CoreUtils.Editor.rsp2
+[153/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/UnityEngine.XR.LegacyInputHelpers.rsp2
+[154/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.XR.CoreUtils.Editor.UnityAdditionalFile.txt
+[156/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/UnityEngine.XR.LegacyInputHelpers.UnityAdditionalFile.txt
+[165/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.RenderPipelines.Core.Runtime.rsp2
+[166/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.RenderPipelines.Core.Runtime.UnityAdditionalFile.txt
+[167/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.XR.OpenXR.Editor.UnityAdditionalFile.txt
+[168/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.XR.OpenXR.Editor.rsp2
+[169/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.XR.Interaction.Toolkit.rsp2
+[170/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.XR.Interaction.Toolkit.UnityAdditionalFile.txt
+[173/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.RenderPipeline.Universal.ShaderLibrary.UnityAdditionalFile.txt
+[174/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.RenderPipeline.Universal.ShaderLibrary.rsp2
+[176/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.RenderPipelines.Universal.Config.Runtime.UnityAdditionalFile.txt
+[177/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.RenderPipelines.Universal.Config.Runtime.rsp2
+[178/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.XR.PICO.rsp2
+[179/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.RenderPipelines.Universal.2D.Internal.UnityAdditionalFile.txt
+[180/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.RenderPipelines.Universal.2D.Internal.rsp2
+[181/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.XR.PICO.UnityAdditionalFile.txt
+[183/767    0s] WriteResponseFile Library/Bee/artifacts/rsp/4747638433968585886.rsp
+[188/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.RenderPipelines.Universal.Runtime.UnityAdditionalFile.txt
+[189/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.RenderPipelines.Universal.Runtime.rsp2
+[191/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.RenderPipelines.Core.Editor.rsp2
+[193/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.Barracuda.rsp2
+[195/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.RenderPipelines.Core.Editor.UnityAdditionalFile.txt
+[196/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.Barracuda.UnityAdditionalFile.txt
+[199/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.Searcher.Editor.rsp2
+[200/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.Searcher.Editor.UnityAdditionalFile.txt
+[210/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Pico.Spatializer.UnityAdditionalFile.txt
+[216/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Pico.Spatializer.rsp2
+[218/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.ShaderGraph.Utilities.rsp2
+[219/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.ShaderGraph.Utilities.UnityAdditionalFile.txt
+[221/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.XR.OpenXR.Features.MetaQuestSupport.rsp2
+[223/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.XR.OpenXR.Features.MetaQuestSupport.UnityAdditionalFile.txt
+[228/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.ShaderGraph.Editor.rsp2
+[229/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.ShaderGraph.Editor.UnityAdditionalFile.txt
+[230/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.Mathematics.Editor.rsp2
+[231/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.Burst.Editor.rsp2
+[232/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.Mathematics.Editor.UnityAdditionalFile.txt
+[233/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.XR.PICO.Editor.rsp2
+[234/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.Burst.Editor.UnityAdditionalFile.txt
+[235/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.XR.PICO.Editor.UnityAdditionalFile.txt
+[236/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.TextMeshPro.UnityAdditionalFile.txt
+[237/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.Barracuda.ONNX.UnityAdditionalFile.txt
+[238/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.TextMeshPro.rsp2
+[239/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.XR.OpenXR.Features.OculusQuestSupport.rsp2
+[240/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.XR.OpenXR.Features.OculusQuestSupport.UnityAdditionalFile.txt
+[241/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.Barracuda.ONNX.rsp2
+[242/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.XR.OpenXR.Features.RuntimeDebugger.rsp2
+[243/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.XR.OpenXR.Features.RuntimeDebugger.UnityAdditionalFile.txt
+[244/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.RenderPipelines.Universal.Editor.UnityAdditionalFile.txt
+[245/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.RenderPipelines.Universal.Editor.rsp2
+[246/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/PICO.Platform.rsp2
+[247/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/PICO.Platform.UnityAdditionalFile.txt
+[248/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.TextMeshPro.Editor.UnityAdditionalFile.txt
+[249/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.XR.OpenXR.Features.RuntimeDebugger.Editor.rsp2
+[250/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/UnityEditor.SpatialTracking.UnityAdditionalFile.txt
+[251/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.RenderPipelines.Universal.Shaders.rsp2
+[252/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/UnityEditor.SpatialTracking.rsp2
+[253/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.Barracuda.MacBLAS.rsp2
+[254/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/UnityEditor.XR.LegacyInputHelpers.rsp2
+[255/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.RenderPipelines.Universal.Shaders.UnityAdditionalFile.txt
+[256/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.RenderPipelines.ShaderGraph.ShaderGraphLibrary.UnityAdditionalFile.txt
+[257/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.RenderPipelines.ShaderGraph.ShaderGraphLibrary.rsp2
+[258/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.Barracuda.iOSBLAS.UnityAdditionalFile.txt
+[259/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.Barracuda.iOSBLAS.rsp2
+[260/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/UnityEditor.XR.LegacyInputHelpers.UnityAdditionalFile.txt
+[261/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.TextMeshPro.Editor.rsp2
+[262/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.InputSystem.ForUI.rsp2
+[263/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.InputSystem.ForUI.UnityAdditionalFile.txt
+[265/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.XR.Interaction.Toolkit.Editor.UnityAdditionalFile.txt
+[267/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.RenderPipelines.Core.ShaderLibrary.UnityAdditionalFile.txt
+[278/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.XR.Interaction.Toolkit.Editor.rsp2
+[282/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.XR.OpenXR.Features.ConformanceAutomation.UnityAdditionalFile.txt
+[291/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.XR.OpenXR.Features.ConformanceAutomation.rsp2
+[311/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.Barracuda.BurstBLAS.UnityAdditionalFile.txt
+[312/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.XR.OpenXR.Features.MetaQuestSupport.Editor.UnityAdditionalFile.txt
+[318/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.XR.OpenXR.Features.MetaQuestSupport.Editor.rsp2
+[319/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.Barracuda.BurstBLAS.rsp2
+[326/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.Barracuda.Editor.UnityAdditionalFile.txt
+[327/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.XR.OpenXR.Features.OculusQuestSupport.Editor.UnityAdditionalFile.txt
+[329/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.XR.OpenXR.Features.OculusQuestSupport.Editor.rsp2
+[332/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.RenderPipelines.Core.ShaderLibrary.rsp2
+[334/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.Barracuda.Editor.rsp2
+[335/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.Barracuda.MacBLAS.UnityAdditionalFile.txt
+[336/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.XR.OpenXR.Features.RuntimeDebugger.Editor.UnityAdditionalFile.txt
+[385/767    0s] WriteResponseFile Library/Bee/artifacts/rsp/17849343244525841244.rsp
+[387/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Pico.Spatializer.Example.UnityAdditionalFile.txt
+[388/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/PICO.Platform.Editor.rsp2
+[390/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/PICO.TobSupport.rsp2
+[391/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/PICO.TobSupport.UnityAdditionalFile.txt
+[392/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/PPv2URPConverters.rsp2
+[394/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Pico.Spatializer.Editor.rsp2
+[395/767    0s] WriteResponseFile Library/Bee/artifacts/rsp/4951543198722458993.rsp
+[396/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Pico.Spatializer.Editor.UnityAdditionalFile.txt
+[397/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Pico.Spatializer.Example.rsp2
+[398/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/PICO.Platform.Editor.UnityAdditionalFile.txt
+[399/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/PPv2URPConverters.UnityAdditionalFile.txt
+[404/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Assembly-CSharp.UnityAdditionalFile.txt
+[405/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.XR.OpenXR.Features.MockRuntime.rsp2
+[406/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.XR.OpenXR.Features.MockRuntime.UnityAdditionalFile.txt
+[407/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Assembly-CSharp-Editor.UnityAdditionalFile.txt
+[408/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.InputSystem.DocCodeSamples.rsp2
+[409/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Unity.InputSystem.DocCodeSamples.UnityAdditionalFile.txt
+[410/767    0s] WriteText Library/Bee/artifacts/1300b0aE.dag/Assembly-CSharp-Editor.rsp
+[411/767    0s] WriteResponseFile Library/Bee/artifacts/rsp/14498275200965564255.rsp
+[412/767    0s] WriteResponseFile Library/Bee/artifacts/rsp/1786589184738026931.rsp
+[413/767    0s] WriteResponseFile Library/Bee/artifacts/rsp/9646110804841629278.rsp
+[414/767    0s] WriteResponseFile Library/Bee/artifacts/rsp/13465028941639940531.rsp
+[415/767    0s] WriteResponseFile Library/Bee/artifacts/rsp/15395031552315409884.rsp
+[416/767    0s] WriteResponseFile Library/Bee/artifacts/rsp/9972240143657512000.rsp
+[417/767    0s] WriteResponseFile Library/Bee/artifacts/rsp/17757397605094907995.rsp
+[418/767    0s] WriteResponseFile Library/Bee/artifacts/rsp/14336251148300618570.rsp
+[419/767    0s] WriteResponseFile Library/Bee/artifacts/rsp/2905846839826360205.rsp
+[423/767    0s] WriteResponseFile Library/Bee/artifacts/rsp/45479742394156157.rsp
+[425/767    0s] WriteResponseFile Library/Bee/artifacts/rsp/17426999905933582995.rsp
+[427/767    0s] WriteResponseFile Library/Bee/artifacts/rsp/2536172375347383056.rsp
+[429/767    0s] WriteResponseFile Library/Bee/artifacts/rsp/14681460794279205242.rsp
+[430/767    0s] WriteResponseFile Library/Bee/artifacts/rsp/2648382056009964089.rsp
+[431/767    0s] WriteResponseFile Library/Bee/artifacts/rsp/14369114347215902198.rsp
+[432/767    0s] WriteResponseFile Library/Bee/artifacts/rsp/14292654222732368338.rsp
+[433/767    0s] WriteResponseFile Library/Bee/artifacts/rsp/2855630747675663083.rsp
+[437/767    0s] WriteResponseFile Library/Bee/artifacts/rsp/18228123883807963745.rsp
+[440/767    0s] WriteResponseFile Library/Bee/artifacts/rsp/5776278630737689099.rsp
+[444/767    0s] WriteResponseFile Library/Bee/artifacts/rsp/5662794653001366287.rsp
+[446/767    0s] WriteResponseFile Library/Bee/artifacts/rsp/11856401118316307353.rsp
+[449/767    0s] WriteResponseFile Library/Bee/artifacts/rsp/3563779578605151796.rsp
+[450/767    0s] WriteResponseFile Library/Bee/artifacts/rsp/57108574771038533.rsp
+[451/767    0s] WriteResponseFile Library/Bee/artifacts/rsp/9977272448497597095.rsp
+[452/767    0s] WriteResponseFile Library/Bee/artifacts/rsp/14933732390341823143.rsp
+[454/767    0s] WriteResponseFile Library/Bee/artifacts/rsp/10888462760497858608.rsp
+[457/767    0s] WriteResponseFile Library/Bee/artifacts/rsp/10592572341192533515.rsp
+[459/767    0s] WriteResponseFile Library/Bee/artifacts/rsp/3370849169011239515.rsp
+[460/767    0s] WriteResponseFile Library/Bee/artifacts/rsp/3518005517008711857.rsp
+[463/767    0s] WriteResponseFile Library/Bee/artifacts/rsp/2192588629496528303.rsp
+[467/767    0s] WriteResponseFile Library/Bee/artifacts/rsp/14368887405110194620.rsp
+[468/767    0s] WriteResponseFile Library/Bee/artifacts/rsp/7891406495858431766.rsp
+[470/767    0s] WriteResponseFile Library/Bee/artifacts/rsp/7231817483963024754.rsp
+[471/767    0s] WriteResponseFile Library/Bee/artifacts/rsp/2127831845093717466.rsp
+[472/767    0s] WriteResponseFile Library/Bee/artifacts/rsp/16105365442891625930.rsp
+[473/767    0s] WriteResponseFile Library/Bee/artifacts/rsp/1981472465749282022.rsp
+[474/767    0s] WriteResponseFile Library/Bee/artifacts/rsp/15184209867333330158.rsp
+[475/767    0s] WriteResponseFile Library/Bee/artifacts/rsp/1744295493734331085.rsp
+[476/767    0s] WriteResponseFile Library/Bee/artifacts/rsp/2760744808724484505.rsp
+[477/767    0s] WriteResponseFile Library/Bee/artifacts/rsp/3020430480085779083.rsp
+[478/767    0s] WriteResponseFile Library/Bee/artifacts/rsp/13966027777634868133.rsp
+[479/767    0s] WriteResponseFile Library/Bee/artifacts/rsp/10514843007091821179.rsp
+[482/767    0s] WriteResponseFile Library/Bee/artifacts/rsp/15412915583102750522.rsp
+[486/767    0s] WriteResponseFile Library/Bee/artifacts/rsp/16270248767997581834.rsp
+[488/767    0s] WriteResponseFile Library/Bee/artifacts/rsp/7215652628189097731.rsp
+[489/767    0s] WriteResponseFile Library/Bee/artifacts/rsp/13876257713880959502.rsp
+[495/767    0s] WriteResponseFile Library/Bee/artifacts/rsp/10182292164168180187.rsp
+[496/767    0s] WriteResponseFile Library/Bee/artifacts/rsp/4795088146613915798.rsp
+[502/767    0s] WriteResponseFile Library/Bee/artifacts/rsp/13896911018923629923.rsp
+[503/767    0s] WriteResponseFile Library/Bee/artifacts/rsp/3374228670950888938.rsp
+[504/767    0s] WriteResponseFile Library/Bee/artifacts/rsp/7306087262382725110.rsp
+[505/767    0s] WriteResponseFile Library/Bee/artifacts/rsp/15876976124637499191.rsp
+[506/767    0s] WriteResponseFile Library/Bee/artifacts/rsp/9557668497439746374.rsp
+[507/767    0s] WriteResponseFile Library/Bee/artifacts/rsp/1375624500095824383.rsp
+[509/767    0s] WriteResponseFile Library/Bee/artifacts/rsp/3937067864764424448.rsp
+[510/767    0s] WriteResponseFile Library/Bee/artifacts/rsp/11515818914287258962.rsp
+[511/767    0s] WriteResponseFile Library/Bee/artifacts/rsp/41017698057876984.rsp
+[512/767    0s] WriteResponseFile Library/Bee/artifacts/rsp/1188188249925086948.rsp
+[513/767    0s] WriteResponseFile Library/Bee/artifacts/rsp/17313477248699004936.rsp
+[581/767    0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+[582/767    1s] ILPostProcess Library/Bee/artifacts/1300b0aE.dag/post-processed/Pico.Spatializer.Example.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1300b0aE.dag/Pico.Spatializer.Example.dll, with 124 defines and 200 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[583/767    1s] ILPostProcess Library/Bee/artifacts/1300b0aE.dag/post-processed/Unity.Barracuda.ONNX.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1300b0aE.dag/Unity.Barracuda.ONNX.dll, with 124 defines and 200 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[584/767    1s] ILPostProcess Library/Bee/artifacts/1300b0aE.dag/post-processed/Unity.XR.OpenXR.Features.MockRuntime.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1300b0aE.dag/Unity.XR.OpenXR.Features.MockRuntime.dll, with 124 defines and 201 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[585/767    1s] ILPostProcess Library/Bee/artifacts/1300b0aE.dag/post-processed/Unity.Barracuda.MacBLAS.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1300b0aE.dag/Unity.Barracuda.MacBLAS.dll, with 124 defines and 200 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[586/767    1s] ILPostProcess Library/Bee/artifacts/1300b0aE.dag/post-processed/UnityEngine.UI.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1300b0aE.dag/UnityEngine.UI.dll, with 130 defines and 197 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[587/767    1s] ILPostProcess Library/Bee/artifacts/1300b0aE.dag/post-processed/Unity.RenderPipeline.Universal.ShaderLibrary.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1300b0aE.dag/Unity.RenderPipeline.Universal.ShaderLibrary.dll, with 124 defines and 200 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[588/767    1s] ILPostProcess Library/Bee/artifacts/1300b0aE.dag/post-processed/Unity.InputSystem.ForUI.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1300b0aE.dag/Unity.InputSystem.ForUI.dll, with 124 defines and 200 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[589/767    1s] ILPostProcess Library/Bee/artifacts/1300b0aE.dag/post-processed/Unity.RenderPipelines.Universal.Runtime.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1300b0aE.dag/Unity.RenderPipelines.Universal.Runtime.dll, with 130 defines and 205 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[590/767    1s] ILPostProcess Library/Bee/artifacts/1300b0aE.dag/post-processed/Unity.XR.PICO.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1300b0aE.dag/Unity.XR.PICO.dll, with 127 defines and 205 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[591/767    1s] ILPostProcess Library/Bee/artifacts/1300b0aE.dag/post-processed/PICO.TobSupport.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1300b0aE.dag/PICO.TobSupport.dll, with 125 defines and 203 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[592/767    1s] ILPostProcess Library/Bee/artifacts/1300b0aE.dag/post-processed/Unity.RenderPipelines.Universal.Config.Runtime.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1300b0aE.dag/Unity.RenderPipelines.Universal.Config.Runtime.dll, with 124 defines and 200 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[593/767    1s] ILPostProcess Library/Bee/artifacts/1300b0aE.dag/post-processed/Unity.Barracuda.iOSBLAS.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1300b0aE.dag/Unity.Barracuda.iOSBLAS.dll, with 124 defines and 200 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[594/767    1s] ILPostProcess Library/Bee/artifacts/1300b0aE.dag/post-processed/Unity.RenderPipelines.Universal.Shaders.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1300b0aE.dag/Unity.RenderPipelines.Universal.Shaders.dll, with 124 defines and 199 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[595/767    1s] ILPostProcess Library/Bee/artifacts/1300b0aE.dag/post-processed/Unity.RenderPipelines.Core.Runtime.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1300b0aE.dag/Unity.RenderPipelines.Core.Runtime.dll, with 127 defines and 200 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[596/767    1s] ILPostProcess Library/Bee/artifacts/1300b0aE.dag/post-processed/Unity.XR.OpenXR.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1300b0aE.dag/Unity.XR.OpenXR.dll, with 126 defines and 202 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[597/767    1s] ILPostProcess Library/Bee/artifacts/1300b0aE.dag/post-processed/Unity.Burst.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1300b0aE.dag/Unity.Burst.dll, with 124 defines and 199 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[598/767    1s] ILPostProcess Library/Bee/artifacts/1300b0aE.dag/post-processed/Unity.Mathematics.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1300b0aE.dag/Unity.Mathematics.dll, with 124 defines and 199 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[599/767    1s] ILPostProcess Library/Bee/artifacts/1300b0aE.dag/post-processed/Unity.RenderPipelines.ShaderGraph.ShaderGraphLibrary.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1300b0aE.dag/Unity.RenderPipelines.ShaderGraph.ShaderGraphLibrary.dll, with 124 defines and 199 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[600/767    1s] ILPostProcess Library/Bee/artifacts/1300b0aE.dag/post-processed/PICO.Platform.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1300b0aE.dag/PICO.Platform.dll, with 125 defines and 201 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[601/767    2s] ILPostProcess Library/Bee/artifacts/1300b0aE.dag/post-processed/Unity.Barracuda.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1300b0aE.dag/Unity.Barracuda.dll, with 124 defines and 201 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[602/767    2s] ILPostProcess Library/Bee/artifacts/1300b0aE.dag/post-processed/UnityEngine.XR.LegacyInputHelpers.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1300b0aE.dag/UnityEngine.XR.LegacyInputHelpers.dll, with 124 defines and 200 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[603/767    2s] ILPostProcess Library/Bee/artifacts/1300b0aE.dag/post-processed/Unity.Barracuda.BurstBLAS.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1300b0aE.dag/Unity.Barracuda.BurstBLAS.dll, with 124 defines and 201 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[604/767    2s] ILPostProcess Library/Bee/artifacts/1300b0aE.dag/post-processed/Unity.RenderPipelines.Core.ShaderLibrary.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1300b0aE.dag/Unity.RenderPipelines.Core.ShaderLibrary.dll, with 124 defines and 199 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[605/767    3s] Csc Library/Bee/artifacts/1300b0aE.dag/Assembly-CSharp.dll (+2 others)
+Assets\Scripts\PortalMaterialParameters.cs(8,70): warning CS0108: 'PortalMaterialParameters.light' hides inherited member 'Component.light'. Use the new keyword if hiding was intended.
+
+Assets\Scripts\PhysicalDoorOcclusion.cs(31,49): warning CS0108: 'PhysicalDoorOcclusion.renderer' hides inherited member 'Component.renderer'. Use the new keyword if hiding was intended.
+
+Assets\Tests\RuntimeBaselines\PhysicalDoorOcclusionBaseline14.cs(32,49): warning CS0108: 'PhysicalDoorOcclusionBaseline14.renderer' hides inherited member 'Component.renderer'. Use the new keyword if hiding was intended.
+
+Assets\Scripts\PicoPassthroughSetup.cs(14,19): warning CS0414: The field 'PicoPassthroughSetup._lastError' is assigned but its value is never used
+
+Assets\Scripts\PicoDoorBleLink.cs(143,55): warning CS0414: The field 'PicoDoorBleLink.permissionRequested' is assigned but its value is never used
+
+Assets\Scripts\PortalSettingsPanel.cs(36,12): warning CS0414: The field 'PortalSettingsPanel.pressed' is assigned but its value is never used
+
+Assets\Scripts\PicoDoorBleLink.cs(45,12): warning CS0414: The field 'PicoDoorBleLink.queuedWrite' is assigned but its value is never used
+
+Assets\Scripts\PicoDoorBleLink.cs(145,23): warning CS0414: The field 'PicoDoorBleLink.lastLogged' is assigned but its value is never used
+
+Assets\Scripts\PicoDoorBleLink.cs(143,33): warning CS0414: The field 'PicoDoorBleLink.started' is assigned but its value is never used
+
+Assets\Scripts\PicoDoorBleLink.cs(133,10): warning CS0414: The field 'PicoDoorBleLink.panelDisconnected' is assigned but its value is never used
+[606/767    1s] ILPostProcess Library/Bee/artifacts/1300b0aE.dag/post-processed/Unity.TextMeshPro.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1300b0aE.dag/Unity.TextMeshPro.dll, with 125 defines and 199 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[607/767    1s] ILPostProcess Library/Bee/artifacts/1300b0aE.dag/post-processed/Unity.XR.Management.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1300b0aE.dag/Unity.XR.Management.dll, with 124 defines and 199 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[608/767    1s] ILPostProcess Library/Bee/artifacts/1300b0aE.dag/post-processed/Unity.InputSystem.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1300b0aE.dag/Unity.InputSystem.dll, with 132 defines and 199 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[609/767    1s] ILPostProcess Library/Bee/artifacts/1300b0aE.dag/post-processed/Unity.XR.OpenXR.Features.RuntimeDebugger.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1300b0aE.dag/Unity.XR.OpenXR.Features.RuntimeDebugger.dll, with 124 defines and 200 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[610/767    1s] ILPostProcess Library/Bee/artifacts/1300b0aE.dag/post-processed/Pico.Spatializer.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1300b0aE.dag/Pico.Spatializer.dll, with 124 defines and 200 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[611/767    1s] ILPostProcess Library/Bee/artifacts/1300b0aE.dag/post-processed/Unity.XR.OpenXR.Features.OculusQuestSupport.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1300b0aE.dag/Unity.XR.OpenXR.Features.OculusQuestSupport.dll, with 124 defines and 201 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[612/767    1s] ILPostProcess Library/Bee/artifacts/1300b0aE.dag/post-processed/UnityEngine.SpatialTracking.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1300b0aE.dag/UnityEngine.SpatialTracking.dll, with 124 defines and 199 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[613/767    1s] ILPostProcess Library/Bee/artifacts/1300b0aE.dag/post-processed/Unity.XR.OpenXR.Features.OculusQuestSupport.Editor.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1300b0aE.dag/Unity.XR.OpenXR.Features.OculusQuestSupport.Editor.dll, with 122 defines and 221 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[614/767    1s] ILPostProcess Library/Bee/artifacts/1300b0aE.dag/post-processed/Unity.ShaderGraph.Utilities.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1300b0aE.dag/Unity.ShaderGraph.Utilities.dll, with 122 defines and 218 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[615/767    1s] ILPostProcess Library/Bee/artifacts/1300b0aE.dag/post-processed/Unity.XR.OpenXR.Features.ConformanceAutomation.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1300b0aE.dag/Unity.XR.OpenXR.Features.ConformanceAutomation.dll, with 124 defines and 200 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[616/767    1s] ILPostProcess Library/Bee/artifacts/1300b0aE.dag/post-processed/Unity.XR.CoreUtils.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1300b0aE.dag/Unity.XR.CoreUtils.dll, with 130 defines and 201 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[617/767    1s] ILPostProcess Library/Bee/artifacts/1300b0aE.dag/post-processed/Unity.Searcher.Editor.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1300b0aE.dag/Unity.Searcher.Editor.dll, with 122 defines and 218 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[618/767    1s] ILPostProcess Library/Bee/artifacts/1300b0aE.dag/post-processed/Unity.XR.CoreUtils.Editor.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1300b0aE.dag/Unity.XR.CoreUtils.Editor.dll, with 124 defines and 220 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[619/767    1s] ILPostProcess Library/Bee/artifacts/1300b0aE.dag/post-processed/PPv2URPConverters.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1300b0aE.dag/PPv2URPConverters.dll, with 122 defines and 222 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[620/767    1s] ILPostProcess Library/Bee/artifacts/1300b0aE.dag/post-processed/Unity.RenderPipelines.Universal.2D.Internal.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1300b0aE.dag/Unity.RenderPipelines.Universal.2D.Internal.dll, with 124 defines and 199 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[621/767    1s] ILPostProcess Library/Bee/artifacts/1300b0aE.dag/post-processed/Unity.ShaderGraph.Editor.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1300b0aE.dag/Unity.ShaderGraph.Editor.dll, with 122 defines and 222 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[698/767    1s] ILPostProcess Library/Bee/artifacts/1300b0aE.dag/post-processed/Unity.InputSystem.DocCodeSamples.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1300b0aE.dag/Unity.InputSystem.DocCodeSamples.dll, with 122 defines and 218 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[703/767    0s] ILPostProcess Library/Bee/artifacts/1300b0aE.dag/post-processed/Assembly-CSharp.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1300b0aE.dag/Assembly-CSharp.dll, with 124 defines and 249 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[704/767    0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp.pdb
+[705/767    0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp.dll
+[706/767    1s] ILPostProcess Library/Bee/artifacts/1300b0aE.dag/post-processed/Unity.TextMeshPro.Editor.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1300b0aE.dag/Unity.TextMeshPro.Editor.dll, with 122 defines and 219 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[707/767    2s] ILPostProcess Library/Bee/artifacts/1300b0aE.dag/post-processed/Unity.XR.OpenXR.Features.MetaQuestSupport.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1300b0aE.dag/Unity.XR.OpenXR.Features.MetaQuestSupport.dll, with 124 defines and 200 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[712/767    1s] ILPostProcess Library/Bee/artifacts/1300b0aE.dag/post-processed/UnityEditor.XR.LegacyInputHelpers.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1300b0aE.dag/UnityEditor.XR.LegacyInputHelpers.dll, with 126 defines and 222 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[713/767    1s] ILPostProcess Library/Bee/artifacts/1300b0aE.dag/post-processed/Unity.Burst.Editor.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1300b0aE.dag/Unity.Burst.Editor.dll, with 122 defines and 219 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[714/767    1s] ILPostProcess Library/Bee/artifacts/1300b0aE.dag/post-processed/Unity.XR.Interaction.Toolkit.Editor.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1300b0aE.dag/Unity.XR.Interaction.Toolkit.Editor.dll, with 124 defines and 223 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[715/767    1s] ILPostProcess Library/Bee/artifacts/1300b0aE.dag/post-processed/UnityEditor.SpatialTracking.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1300b0aE.dag/UnityEditor.SpatialTracking.dll, with 123 defines and 219 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[716/767    1s] ILPostProcess Library/Bee/artifacts/1300b0aE.dag/post-processed/PICO.Platform.Editor.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1300b0aE.dag/PICO.Platform.Editor.dll, with 123 defines and 223 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[717/767    1s] ILPostProcess Library/Bee/artifacts/1300b0aE.dag/post-processed/Unity.XR.OpenXR.Editor.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1300b0aE.dag/Unity.XR.OpenXR.Editor.dll, with 124 defines and 222 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[718/767    2s] ILPostProcess Library/Bee/artifacts/1300b0aE.dag/post-processed/Unity.XR.Interaction.Toolkit.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1300b0aE.dag/Unity.XR.Interaction.Toolkit.dll, with 131 defines and 207 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[719/767    1s] ILPostProcess Library/Bee/artifacts/1300b0aE.dag/post-processed/Unity.XR.Management.Editor.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1300b0aE.dag/Unity.XR.Management.Editor.dll, with 123 defines and 219 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[720/767    1s] Csc Library/Bee/artifacts/1300b0aE.dag/Assembly-CSharp-Editor.dll (+2 others)
+[721/767    1s] ILPostProcess Library/Bee/artifacts/1300b0aE.dag/post-processed/Unity.Barracuda.Editor.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1300b0aE.dag/Unity.Barracuda.Editor.dll, with 122 defines and 220 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[722/767    1s] ILPostProcess Library/Bee/artifacts/1300b0aE.dag/post-processed/Pico.Spatializer.Editor.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1300b0aE.dag/Pico.Spatializer.Editor.dll, with 122 defines and 219 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[725/767    1s] ILPostProcess Library/Bee/artifacts/1300b0aE.dag/post-processed/Unity.XR.OpenXR.Features.RuntimeDebugger.Editor.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1300b0aE.dag/Unity.XR.OpenXR.Features.RuntimeDebugger.Editor.dll, with 122 defines and 221 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[726/767    1s] ILPostProcess Library/Bee/artifacts/1300b0aE.dag/post-processed/Unity.XR.PICO.Editor.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1300b0aE.dag/Unity.XR.PICO.Editor.dll, with 125 defines and 229 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[727/767    1s] ILPostProcess Library/Bee/artifacts/1300b0aE.dag/post-processed/Unity.XR.OpenXR.Features.MetaQuestSupport.Editor.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1300b0aE.dag/Unity.XR.OpenXR.Features.MetaQuestSupport.Editor.dll, with 123 defines and 222 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[728/767    1s] ILPostProcess Library/Bee/artifacts/1300b0aE.dag/post-processed/Unity.RenderPipelines.Universal.Editor.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1300b0aE.dag/Unity.RenderPipelines.Universal.Editor.dll, with 124 defines and 226 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[729/767    1s] ILPostProcess Library/Bee/artifacts/1300b0aE.dag/post-processed/Unity.Mathematics.Editor.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1300b0aE.dag/Unity.Mathematics.Editor.dll, with 122 defines and 219 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[730/767    1s] ILPostProcess Library/Bee/artifacts/1300b0aE.dag/post-processed/UnityEditor.UI.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1300b0aE.dag/UnityEditor.UI.dll, with 125 defines and 217 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[731/767    1s] ILPostProcess Library/Bee/artifacts/1300b0aE.dag/post-processed/Unity.RenderPipelines.Core.Editor.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1300b0aE.dag/Unity.RenderPipelines.Core.Editor.dll, with 123 defines and 220 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[764/767    0s] ILPostProcess Library/Bee/artifacts/1300b0aE.dag/post-processed/Assembly-CSharp-Editor.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1300b0aE.dag/Assembly-CSharp-Editor.dll, with 122 defines and 272 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[765/767    0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp-Editor.pdb
+[766/767    0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp-Editor.dll
+*** Tundra build success (6.22 seconds), 253 items updated, 767 evaluated
+Assets\Scripts\PortalMaterialParameters.cs(8,70): warning CS0108: 'PortalMaterialParameters.light' hides inherited member 'Component.light'. Use the new keyword if hiding was intended.
+Assets\Scripts\PhysicalDoorOcclusion.cs(31,49): warning CS0108: 'PhysicalDoorOcclusion.renderer' hides inherited member 'Component.renderer'. Use the new keyword if hiding was intended.
+Assets\Tests\RuntimeBaselines\PhysicalDoorOcclusionBaseline14.cs(32,49): warning CS0108: 'PhysicalDoorOcclusionBaseline14.renderer' hides inherited member 'Component.renderer'. Use the new keyword if hiding was intended.
+Assets\Scripts\PicoPassthroughSetup.cs(14,19): warning CS0414: The field 'PicoPassthroughSetup._lastError' is assigned but its value is never used
+Assets\Scripts\PicoDoorBleLink.cs(143,55): warning CS0414: The field 'PicoDoorBleLink.permissionRequested' is assigned but its value is never used
+Assets\Scripts\PortalSettingsPanel.cs(36,12): warning CS0414: The field 'PortalSettingsPanel.pressed' is assigned but its value is never used
+Assets\Scripts\PicoDoorBleLink.cs(45,12): warning CS0414: The field 'PicoDoorBleLink.queuedWrite' is assigned but its value is never used
+Assets\Scripts\PicoDoorBleLink.cs(145,23): warning CS0414: The field 'PicoDoorBleLink.lastLogged' is assigned but its value is never used
+Assets\Scripts\PicoDoorBleLink.cs(143,33): warning CS0414: The field 'PicoDoorBleLink.started' is assigned but its value is never used
+Assets\Scripts\PicoDoorBleLink.cs(133,10): warning CS0414: The field 'PicoDoorBleLink.panelDisconnected' is assigned but its value is never used
+AssetDatabase: script compilation time: 7.865577s
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.683 seconds
+Refreshing native plugins compatible for Editor in 28.22 ms, found 17 plugins.
+Preloading 3 native plugins for Editor in 0.18 ms.
+Start importing Assets/Editor/BuildPicoApk.cs using Guid(f11c30269384d47498dc16cb8178ae37) Importer(-1,00000000000000000000000000000000) [PhysX] Initialized MultithreadedTaskDispatcher with 24 workers.
+ -> (artifact id: '56b6523b447c5f97e4ae335c86bcea49') in 0.019200 seconds
+Start importing Assets/Scripts/PicoDoorBleLink.cs using Guid(62954ef0c3eaf5d459c758d6a359311d) Importer(-1,00000000000000000000000000000000) [PhysX] Initialized MultithreadedTaskDispatcher with 24 workers.
+ -> (artifact id: '011eb8388aed5b0529fdf604821e0255') in 0.004633 seconds
+Start importing Assets/Editor/FrameNavigationCheck.cs using Guid(73e0c72b015dfea43af1547197c206cb) Importer(-1,00000000000000000000000000000000) [PhysX] Initialized MultithreadedTaskDispatcher with 24 workers.
+ -> (artifact id: 'd7d414fbb5e77bb6ecc1c2183b10a06a') in 0.002535 seconds
+Start importing Assets/Scripts/PhysicalDoorOcclusion.cs using Guid(554b19b84ecd8b14a93dfa6d483cb98b) Importer(-1,00000000000000000000000000000000) [PhysX] Initialized MultithreadedTaskDispatcher with 24 workers.
+ -> (artifact id: 'a168b0949df953eaba5de36146d75f5b') in 0.002155 seconds
+Start importing Assets/Editor/ModelPlacementPreviewCheck.cs using Guid(09b9fb5fccf0c1b429be8f4b52a6eecc) Importer(-1,00000000000000000000000000000000) [PhysX] Initialized MultithreadedTaskDispatcher with 24 workers.
+ -> (artifact id: '053783e82340d09d8ec7bf647092a31d') in 0.005008 seconds
+Start importing Assets/Scripts/PortalSettingsPanel.cs using Guid(39208e0fc3878804aa3d9b0e7182fa5c) Importer(-1,00000000000000000000000000000000) [PhysX] Initialized MultithreadedTaskDispatcher with 24 workers.
+ -> (artifact id: '4aeda290091312bd301498fd8e878024') in 0.002500 seconds
+Start importing Assets/Scripts/PortalManager.cs using Guid(e9303ae4980894144bbb4350acdd5e8b) Importer(-1,00000000000000000000000000000000) [PhysX] Initialized MultithreadedTaskDispatcher with 24 workers.
+ -> (artifact id: '0325b0092fdd415a14c07935da5d07bc') in 0.002471 seconds
+Start importing Assets/Scripts/DoorCornerMarker.cs using Guid(f9d57b2ac5d1428458d56661d048b1d7) Importer(-1,00000000000000000000000000000000) [PhysX] Initialized MultithreadedTaskDispatcher with 24 workers.
+ -> (artifact id: '6cc94c9e75490687b0e109d7e6e67b55') in 0.002196 seconds
+Start importing Assets/Scripts/DoorVisualVerification.cs using Guid(5cf7db26ac3b3c249b95754e1ecb5678) Importer(-1,00000000000000000000000000000000) [PhysX] Initialized MultithreadedTaskDispatcher with 24 workers.
+ -> (artifact id: '81aa6aa91a8a1163d15a622de85975fc') in 0.002162 seconds
+Start importing Assets/Scripts/DoorLeafCameraBridge.cs using Guid(1e659b7e47ae36d48a9fa9d04fa5c2aa) Importer(-1,00000000000000000000000000000000) [PhysX] Initialized MultithreadedTaskDispatcher with 24 workers.
+ -> (artifact id: '0d2ad83673c5b8e175bcdbe04b428b9b') in 0.002376 seconds
+Refreshing native plugins compatible for Editor in 27.69 ms, found 17 plugins.
+Native extension for WindowsStandalone target not found
+Native extension for Android target not found
+PXRLog [Build Check]RegisterBuildPlayerHandler,Already Do not show: False
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Unity.XR.PXR.Editor.PXR_SDKBuildCheck:.cctor () (at ./Packages/com.unity.xr.picoxr/Editor/PXR_SDKBuildCheck.cs:31)
+System.Runtime.CompilerServices.RuntimeHelpers:RunClassConstructor (System.RuntimeTypeHandle)
+UnityEditor.EditorAssemblies:ProcessInitializeOnLoadAttributes (System.Type[])
+
+(Filename: ./Packages/com.unity.xr.picoxr/Editor/PXR_SDKBuildCheck.cs Line: 31)
+
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in  2.476 seconds
+Domain Reload Profiling: 3149ms
+	BeginReloadAssembly (154ms)
+		ExecutionOrderSort (0ms)
+		DisableScriptedObjects (4ms)
+		BackupInstance (0ms)
+		ReleaseScriptingObjects (0ms)
+		CreateAndSetChildDomain (22ms)
+	RebuildCommonClasses (29ms)
+	RebuildNativeTypeToScriptingClass (8ms)
+	initialDomainReloadingComplete (37ms)
+	LoadAllAssembliesAndSetupDomain (444ms)
+		LoadAssemblies (422ms)
+		RebuildTransferFunctionScriptingTraits (0ms)
+		AnalyzeDomain (115ms)
+			TypeCache.Refresh (88ms)
+				TypeCache.ScanAssembly (79ms)
+			ScanForSourceGeneratedMonoScriptInfo (17ms)
+			ResolveRequiredComponents (8ms)
+	FinalizeReload (2476ms)
+		ReleaseScriptCaches (0ms)
+		RebuildScriptCaches (0ms)
+		SetupLoadedEditorAssemblies (2351ms)
+			LogAssemblyErrors (0ms)
+			InitializePlatformSupportModulesInManaged (20ms)
+			SetLoadedEditorAssemblies (4ms)
+			RefreshPlugins (0ms)
+			BeforeProcessingInitializeOnLoad (54ms)
+			ProcessInitializeOnLoadAttributes (2048ms)
+			ProcessInitializeOnLoadMethodAttributes (206ms)
+			AfterProcessingInitializeOnLoad (19ms)
+			EditorAssembliesLoaded (0ms)
+		ExecutionOrderSort2 (0ms)
+		AwakeInstancesAfterBackupRestoration (9ms)
+Refreshing native plugins compatible for Editor in 34.15 ms, found 17 plugins.
+Preloading 3 native plugins for Editor in 0.24 ms.
+Asset Pipeline Refresh (id=36a5b2cbc10444f4ebb3508f6f42f299): Total: 15.488 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+	Summary:
+		Imports: total=10 (actual=10, local cache=0, cache server=0)
+		Asset DB Process Time: managed=2 ms, native=4046 ms
+		Asset DB Callback time: managed=133 ms, native=46 ms
+		Scripting: domain reloads=1, domain reload time=3334 ms, compile time=7867 ms, other=55 ms
+		Project Asset Count: scripts=5080, non-scripts=2048
+		Asset File Changes: new=1, changed=10, moved=0, deleted=0
+		Scan Filter Count: 0
+	InvokeBeforeRefreshCallbacks: 2.159ms
+	ApplyChangesToAssetFolders: 0.034ms
+	Scan: 425.786ms
+	OnSourceAssetsModified: 1.840ms
+	GetAllGuidsForCategorization: 0.688ms
+	CategorizeAssets: 141.538ms
+	ImportOutOfDateAssets: 2668.761ms (-5291.209ms without children)
+		ImportManagerImport: 71.332ms (8.727ms without children)
+			ImportInProcess: 62.518ms
+			UpdateCategorizedAssets: 0.087ms
+		CompileScripts: 7867.425ms
+		ReloadNativeAssets: 0.008ms
+		UnloadImportedAssets: 15.207ms
+		ReloadImportedAssets: 3.320ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 1.647ms
+		InitializingProgressBar: 0.012ms
+		PostProcessAllAssetNotificationsAddChangedAssets: 0.001ms
+		OnDemandSchedulerStart: 1.018ms
+	PostProcessAllAssets: 139.311ms
+	Hotreload: 37.636ms
+	GatherAllCurrentPrimaryArtifactRevisions: 0.001ms
+	UnloadStreamsBegin: 0.771ms
+	PersistCurrentRevisions: 0.440ms
+	UnloadStreamsEnd: 0.044ms
+	GenerateScriptTypeHashes: 2.300ms
+	Untracked: 12068.957ms
+Application.AssetDatabase Initial Refresh End
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.08 seconds
+Scanning for USB devices : 2.879ms
+Initializing Unity extensions:
+[Licensing::Client] Successfully resolved entitlement details
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+[MODES] Loading mode Default (0) for mode-current-id-铃芽之旅·11.18版
+[PhysX] Initialized MultithreadedTaskDispatcher with 24 workers.
+ProgressiveSceneManager::Cancel()
+Unloading 111 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 237 unused Assets / (33.2 MB). Loaded Objects now: 4615.
+Memory consumption went from 194.8 MB to 161.6 MB.
+Total: 10.788400 ms (FindLiveObjects: 0.185500 ms CreateObjectMapping: 0.067500 ms MarkObjects: 5.393400 ms  DeleteObjects: 5.140900 ms)
+
+Opening scene 'Assets/Scenes/SuzumePortal.unity'
+[PhysX] Initialized MultithreadedTaskDispatcher with 24 workers.
+Unloading 6 Unused Serialized files (Serialized files now loaded: 0)
+Loaded scene 'Assets/Scenes/SuzumePortal.unity'
+	Deserialize:            11.321 ms
+	Integration:            910.288 ms
+	Integration of assets:  74.298 ms
+	Thread Wait Time:       0.089 ms
+	Total Operation Time:   995.995 ms
+Unloading 2 unused Assets / (1.4 KB). Loaded Objects now: 5061.
+Memory consumption went from 199.7 MB to 199.7 MB.
+Total: 4.387100 ms (FindLiveObjects: 0.232100 ms CreateObjectMapping: 0.075400 ms MarkObjects: 4.042300 ms  DeleteObjects: 0.036500 ms)
+
+Instantiating material due to calling renderer.material during edit mode. This will leak materials into the scene. You most likely want to use renderer.sharedMaterial instead.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Renderer:get_material ()
+DoorCornerMarker:Start () (at Assets/Scripts/DoorCornerMarker.cs:111)
+System.Reflection.RuntimeMethodInfo:Invoke (object,System.Reflection.BindingFlags,System.Reflection.Binder,object[],System.Globalization.CultureInfo)
+System.Reflection.MethodBase:Invoke (object,object[])
+ModelPlacementPreviewCheck:Call (object,string) (at Assets/Editor/ModelPlacementPreviewCheck.cs:17)
+ModelPlacementPreviewCheck:Run () (at Assets/Editor/ModelPlacementPreviewCheck.cs:58)
+
+[Assets/Scripts/DoorCornerMarker.cs line 111]
+
+[DoorCorner] initialized Ready; left X enters manual placement
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+DoorCornerMarker:Start () (at Assets/Scripts/DoorCornerMarker.cs:120)
+System.Reflection.RuntimeMethodInfo:Invoke (object,System.Reflection.BindingFlags,System.Reflection.Binder,object[],System.Globalization.CultureInfo)
+System.Reflection.MethodBase:Invoke (object,object[])
+ModelPlacementPreviewCheck:Call (object,string) (at Assets/Editor/ModelPlacementPreviewCheck.cs:17)
+ModelPlacementPreviewCheck:Run () (at Assets/Editor/ModelPlacementPreviewCheck.cs:58)
+
+(Filename: Assets/Scripts/DoorCornerMarker.cs Line: 120)
+
+[DoorCorner] four-corner calibration started; two rays per corner
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+DoorCornerMarker:Begin () (at Assets/Scripts/DoorCornerMarker.cs:320)
+DoorCornerMarker:PlaceFixedFrame (UnityEngine.Ray) (at Assets/Scripts/DoorCornerMarker.cs:478)
+PortalSettingsPanel:Dispatch (string,UnityEngine.Ray) (at Assets/Scripts/PortalSettingsPanel.cs:238)
+ModelPlacementPreviewCheck:Run () (at Assets/Editor/ModelPlacementPreviewCheck.cs:63)
+
+(Filename: Assets/Scripts/DoorCornerMarker.cs Line: 320)
+
+[SimplePanel] action=placeFrame accepted=True
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+PortalSettingsPanel:Dispatch (string,UnityEngine.Ray) (at Assets/Scripts/PortalSettingsPanel.cs:262)
+ModelPlacementPreviewCheck:Run () (at Assets/Editor/ModelPlacementPreviewCheck.cs:63)
+
+(Filename: Assets/Scripts/PortalSettingsPanel.cs Line: 262)
+
+[SimplePanel] action=moveRight accepted=True
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+PortalSettingsPanel:Dispatch (string,UnityEngine.Ray) (at Assets/Scripts/PortalSettingsPanel.cs:262)
+ModelPlacementPreviewCheck:Run () (at Assets/Editor/ModelPlacementPreviewCheck.cs:72)
+
+(Filename: Assets/Scripts/PortalSettingsPanel.cs Line: 262)
+
+[SimplePanel] action=rotateRight accepted=True
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+PortalSettingsPanel:Dispatch (string,UnityEngine.Ray) (at Assets/Scripts/PortalSettingsPanel.cs:262)
+ModelPlacementPreviewCheck:Run () (at Assets/Editor/ModelPlacementPreviewCheck.cs:72)
+
+(Filename: Assets/Scripts/PortalSettingsPanel.cs Line: 262)
+
+[SimplePanel] action=scaleMore accepted=True
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+PortalSettingsPanel:Dispatch (string,UnityEngine.Ray) (at Assets/Scripts/PortalSettingsPanel.cs:262)
+ModelPlacementPreviewCheck:Run () (at Assets/Editor/ModelPlacementPreviewCheck.cs:72)
+
+(Filename: Assets/Scripts/PortalSettingsPanel.cs Line: 262)
+
+[DoorCorner] current-session placement only: spatial anchor provider unavailable
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:LogWarning (object)
+DoorCornerMarker/<Confirm>d__141:MoveNext () (at Assets/Scripts/DoorCornerMarker.cs:651)
+System.Runtime.CompilerServices.AsyncTaskMethodBuilder:Start<DoorCornerMarker/<Confirm>d__141> (DoorCornerMarker/<Confirm>d__141&)
+DoorCornerMarker:Confirm ()
+DoorCornerMarker:PanelAction (string,UnityEngine.Ray) (at Assets/Scripts/DoorCornerMarker.cs:544)
+PortalSettingsPanel:Dispatch (string,UnityEngine.Ray) (at Assets/Scripts/PortalSettingsPanel.cs:237)
+ModelPlacementPreviewCheck:Run () (at Assets/Editor/ModelPlacementPreviewCheck.cs:75)
+
+(Filename: Assets/Scripts/DoorCornerMarker.cs Line: 651)
+
+[SimplePanel] action=confirm accepted=True
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+PortalSettingsPanel:Dispatch (string,UnityEngine.Ray) (at Assets/Scripts/PortalSettingsPanel.cs:262)
+ModelPlacementPreviewCheck:Run () (at Assets/Editor/ModelPlacementPreviewCheck.cs:75)
+
+(Filename: Assets/Scripts/PortalSettingsPanel.cs Line: 262)
+
+[SimplePanel] action=adjustFrame accepted=True
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+PortalSettingsPanel:Dispatch (string,UnityEngine.Ray) (at Assets/Scripts/PortalSettingsPanel.cs:262)
+ModelPlacementPreviewCheck:Run () (at Assets/Editor/ModelPlacementPreviewCheck.cs:79)
+
+(Filename: Assets/Scripts/PortalSettingsPanel.cs Line: 262)
+
+[SimplePanel] action=undoFrame accepted=True
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+PortalSettingsPanel:Dispatch (string,UnityEngine.Ray) (at Assets/Scripts/PortalSettingsPanel.cs:262)
+FrameNavigationCheck:Run (PortalSettingsPanel,DoorCornerMarker,PortalManager,UnityEngine.Ray) (at Assets/Editor/FrameNavigationCheck.cs:73)
+ModelPlacementPreviewCheck:Run () (at Assets/Editor/ModelPlacementPreviewCheck.cs:82)
+
+(Filename: Assets/Scripts/PortalSettingsPanel.cs Line: 262)
+
+[SimplePanel] action=toolRotate accepted=True
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+PortalSettingsPanel:Dispatch (string,UnityEngine.Ray) (at Assets/Scripts/PortalSettingsPanel.cs:262)
+PortalSettingsPanel:ProcessNavigation (PortalControllerInput/Hand,PortalControllerInput/Hand) (at Assets/Scripts/PortalSettingsPanel.cs:285)
+FrameNavigationCheck:Tap (PortalSettingsPanel,char) (at Assets/Editor/FrameNavigationCheck.cs:20)
+FrameNavigationCheck:Run (PortalSettingsPanel,DoorCornerMarker,PortalManager,UnityEngine.Ray) (at Assets/Editor/FrameNavigationCheck.cs:75)
+ModelPlacementPreviewCheck:Run () (at Assets/Editor/ModelPlacementPreviewCheck.cs:82)
+
+(Filename: Assets/Scripts/PortalSettingsPanel.cs Line: 262)
+
+[SimplePanel] action=frameStep accepted=True
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+PortalSettingsPanel:Dispatch (string,UnityEngine.Ray) (at Assets/Scripts/PortalSettingsPanel.cs:262)
+PortalSettingsPanel:ProcessNavigation (PortalControllerInput/Hand,PortalControllerInput/Hand) (at Assets/Scripts/PortalSettingsPanel.cs:286)
+FrameNavigationCheck:Tap (PortalSettingsPanel,char) (at Assets/Editor/FrameNavigationCheck.cs:20)
+FrameNavigationCheck:Run (PortalSettingsPanel,DoorCornerMarker,PortalManager,UnityEngine.Ray) (at Assets/Editor/FrameNavigationCheck.cs:83)
+ModelPlacementPreviewCheck:Run () (at Assets/Editor/ModelPlacementPreviewCheck.cs:82)
+
+(Filename: Assets/Scripts/PortalSettingsPanel.cs Line: 262)
+
+[SimplePanel] action=toolScale accepted=True
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+PortalSettingsPanel:Dispatch (string,UnityEngine.Ray) (at Assets/Scripts/PortalSettingsPanel.cs:262)
+PortalSettingsPanel:ProcessNavigation (PortalControllerInput/Hand,PortalControllerInput/Hand) (at Assets/Scripts/PortalSettingsPanel.cs:285)
+FrameNavigationCheck:Tap (PortalSettingsPanel,char) (at Assets/Editor/FrameNavigationCheck.cs:20)
+FrameNavigationCheck:Run (PortalSettingsPanel,DoorCornerMarker,PortalManager,UnityEngine.Ray) (at Assets/Editor/FrameNavigationCheck.cs:86)
+ModelPlacementPreviewCheck:Run () (at Assets/Editor/ModelPlacementPreviewCheck.cs:82)
+
+(Filename: Assets/Scripts/PortalSettingsPanel.cs Line: 262)
+
+[SimplePanel] action=cancelFrame accepted=True
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+PortalSettingsPanel:Dispatch (string,UnityEngine.Ray) (at Assets/Scripts/PortalSettingsPanel.cs:262)
+PortalSettingsPanel:Back () (at Assets/Scripts/PortalSettingsPanel.cs:272)
+PortalSettingsPanel:ProcessNavigation (PortalControllerInput/Hand,PortalControllerInput/Hand) (at Assets/Scripts/PortalSettingsPanel.cs:282)
+FrameNavigationCheck:Tap (PortalSettingsPanel,char) (at Assets/Editor/FrameNavigationCheck.cs:20)
+FrameNavigationCheck:Run (PortalSettingsPanel,DoorCornerMarker,PortalManager,UnityEngine.Ray) (at Assets/Editor/FrameNavigationCheck.cs:99)
+ModelPlacementPreviewCheck:Run () (at Assets/Editor/ModelPlacementPreviewCheck.cs:82)
+
+(Filename: Assets/Scripts/PortalSettingsPanel.cs Line: 262)
+
+[SimplePanel] action=adjustFrame accepted=True
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+PortalSettingsPanel:Dispatch (string,UnityEngine.Ray) (at Assets/Scripts/PortalSettingsPanel.cs:262)
+FrameNavigationCheck:Run (PortalSettingsPanel,DoorCornerMarker,PortalManager,UnityEngine.Ray) (at Assets/Editor/FrameNavigationCheck.cs:101)
+ModelPlacementPreviewCheck:Run () (at Assets/Editor/ModelPlacementPreviewCheck.cs:82)
+
+(Filename: Assets/Scripts/PortalSettingsPanel.cs Line: 262)
+
+[SimplePanel] action=moveUp accepted=True
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+PortalSettingsPanel:Dispatch (string,UnityEngine.Ray) (at Assets/Scripts/PortalSettingsPanel.cs:262)
+FrameNavigationCheck:Run (PortalSettingsPanel,DoorCornerMarker,PortalManager,UnityEngine.Ray) (at Assets/Editor/FrameNavigationCheck.cs:101)
+ModelPlacementPreviewCheck:Run () (at Assets/Editor/ModelPlacementPreviewCheck.cs:82)
+
+(Filename: Assets/Scripts/PortalSettingsPanel.cs Line: 262)
+
+[DoorCorner] current-session placement only: spatial anchor provider unavailable
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:LogWarning (object)
+DoorCornerMarker/<Confirm>d__141:MoveNext () (at Assets/Scripts/DoorCornerMarker.cs:651)
+System.Runtime.CompilerServices.AsyncTaskMethodBuilder:Start<DoorCornerMarker/<Confirm>d__141> (DoorCornerMarker/<Confirm>d__141&)
+DoorCornerMarker:Confirm ()
+DoorCornerMarker:PanelAction (string,UnityEngine.Ray) (at Assets/Scripts/DoorCornerMarker.cs:544)
+PortalSettingsPanel:Dispatch (string,UnityEngine.Ray) (at Assets/Scripts/PortalSettingsPanel.cs:237)
+PortalSettingsPanel:ProcessNavigation (PortalControllerInput/Hand,PortalControllerInput/Hand) (at Assets/Scripts/PortalSettingsPanel.cs:283)
+FrameNavigationCheck:Tap (PortalSettingsPanel,char) (at Assets/Editor/FrameNavigationCheck.cs:20)
+FrameNavigationCheck:Run (PortalSettingsPanel,DoorCornerMarker,PortalManager,UnityEngine.Ray) (at Assets/Editor/FrameNavigationCheck.cs:102)
+ModelPlacementPreviewCheck:Run () (at Assets/Editor/ModelPlacementPreviewCheck.cs:82)
+
+(Filename: Assets/Scripts/DoorCornerMarker.cs Line: 651)
+
+[SimplePanel] action=confirm accepted=True
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+PortalSettingsPanel:Dispatch (string,UnityEngine.Ray) (at Assets/Scripts/PortalSettingsPanel.cs:262)
+PortalSettingsPanel:ProcessNavigation (PortalControllerInput/Hand,PortalControllerInput/Hand) (at Assets/Scripts/PortalSettingsPanel.cs:283)
+FrameNavigationCheck:Tap (PortalSettingsPanel,char) (at Assets/Editor/FrameNavigationCheck.cs:20)
+FrameNavigationCheck:Run (PortalSettingsPanel,DoorCornerMarker,PortalManager,UnityEngine.Ray) (at Assets/Editor/FrameNavigationCheck.cs:102)
+ModelPlacementPreviewCheck:Run () (at Assets/Editor/ModelPlacementPreviewCheck.cs:82)
+
+(Filename: Assets/Scripts/PortalSettingsPanel.cs Line: 262)
+
+[SimplePanel] action=adjustFrame accepted=True
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+PortalSettingsPanel:Dispatch (string,UnityEngine.Ray) (at Assets/Scripts/PortalSettingsPanel.cs:262)
+FrameNavigationCheck:MotorExclusion (PortalSettingsPanel,DoorCornerMarker,UnityEngine.Ray) (at Assets/Editor/FrameNavigationCheck.cs:130)
+FrameNavigationCheck:Run (PortalSettingsPanel,DoorCornerMarker,PortalManager,UnityEngine.Ray) (at Assets/Editor/FrameNavigationCheck.cs:112)
+ModelPlacementPreviewCheck:Run () (at Assets/Editor/ModelPlacementPreviewCheck.cs:82)
+
+(Filename: Assets/Scripts/PortalSettingsPanel.cs Line: 262)
+
+[SimplePanel] action=cancelFrame accepted=True
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+PortalSettingsPanel:Dispatch (string,UnityEngine.Ray) (at Assets/Scripts/PortalSettingsPanel.cs:262)
+PortalSettingsPanel:Back () (at Assets/Scripts/PortalSettingsPanel.cs:272)
+PortalSettingsPanel:ProcessNavigation (PortalControllerInput/Hand,PortalControllerInput/Hand) (at Assets/Scripts/PortalSettingsPanel.cs:282)
+FrameNavigationCheck:Tap (PortalSettingsPanel,char) (at Assets/Editor/FrameNavigationCheck.cs:20)
+FrameNavigationCheck:MotorExclusion (PortalSettingsPanel,DoorCornerMarker,UnityEngine.Ray) (at Assets/Editor/FrameNavigationCheck.cs:137)
+FrameNavigationCheck:Run (PortalSettingsPanel,DoorCornerMarker,PortalManager,UnityEngine.Ray) (at Assets/Editor/FrameNavigationCheck.cs:112)
+ModelPlacementPreviewCheck:Run () (at Assets/Editor/ModelPlacementPreviewCheck.cs:82)
+
+(Filename: Assets/Scripts/PortalSettingsPanel.cs Line: 262)
+
+[DoorMain] command=O accepted=True mode=1 position=1500 sessionZero=1500 hasZero=True angleFeedback=True unverified=False timedOffsetSeconds=0 busy=True ready=True canStart=False status=opening limited=False available=115 closeQueued=False forceQueued=False
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+PicoDoorBleLink:RequestMainDoor (char) (at Assets/Scripts/PicoDoorBleLink.cs:96)
+PortalSettingsPanel:ProcessShortcuts (PortalControllerInput/Hand) (at Assets/Scripts/PortalSettingsPanel.cs:292)
+FrameNavigationCheck:MotorExclusion (PortalSettingsPanel,DoorCornerMarker,UnityEngine.Ray) (at Assets/Editor/FrameNavigationCheck.cs:139)
+FrameNavigationCheck:Run (PortalSettingsPanel,DoorCornerMarker,PortalManager,UnityEngine.Ray) (at Assets/Editor/FrameNavigationCheck.cs:112)
+ModelPlacementPreviewCheck:Run () (at Assets/Editor/ModelPlacementPreviewCheck.cs:82)
+
+(Filename: Assets/Scripts/PicoDoorBleLink.cs Line: 96)
+
+[SimplePanel] button=X accepted=True
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+PortalSettingsPanel:ProcessShortcuts (PortalControllerInput/Hand) (at Assets/Scripts/PortalSettingsPanel.cs:292)
+FrameNavigationCheck:MotorExclusion (PortalSettingsPanel,DoorCornerMarker,UnityEngine.Ray) (at Assets/Editor/FrameNavigationCheck.cs:139)
+FrameNavigationCheck:Run (PortalSettingsPanel,DoorCornerMarker,PortalManager,UnityEngine.Ray) (at Assets/Editor/FrameNavigationCheck.cs:112)
+ModelPlacementPreviewCheck:Run () (at Assets/Editor/ModelPlacementPreviewCheck.cs:82)
+
+(Filename: Assets/Scripts/PortalSettingsPanel.cs Line: 292)
+
+[FrameNavigationCheck] PASS 110
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+FrameNavigationCheck:Run (PortalSettingsPanel,DoorCornerMarker,PortalManager,UnityEngine.Ray) (at Assets/Editor/FrameNavigationCheck.cs:113)
+ModelPlacementPreviewCheck:Run () (at Assets/Editor/ModelPlacementPreviewCheck.cs:82)
+
+(Filename: Assets/Editor/FrameNavigationCheck.cs Line: 113)
+
+Destroy may not be called from edit mode! Use DestroyImmediate instead.
+Destroying an object in edit mode destroys it permanently.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Object:Destroy (UnityEngine.Object)
+DoorCornerMarker:OnDestroy () (at Assets/Scripts/DoorCornerMarker.cs:730)
+System.Reflection.RuntimeMethodInfo:Invoke (object,System.Reflection.BindingFlags,System.Reflection.Binder,object[],System.Globalization.CultureInfo)
+System.Reflection.MethodBase:Invoke (object,object[])
+ModelPlacementPreviewCheck:Call (object,string) (at Assets/Editor/ModelPlacementPreviewCheck.cs:17)
+ModelPlacementPreviewCheck:Run () (at Assets/Editor/ModelPlacementPreviewCheck.cs:83)
+
+[Assets/Scripts/DoorCornerMarker.cs line 730]
+
+[PhysX] Initialized MultithreadedTaskDispatcher with 24 workers.
+Unloading 22 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 198 unused Assets / (1.3 MB). Loaded Objects now: 4685.
+Memory consumption went from 216.0 MB to 214.8 MB.
+Total: 4.578900 ms (FindLiveObjects: 0.214700 ms CreateObjectMapping: 0.075200 ms MarkObjects: 3.936700 ms  DeleteObjects: 0.351200 ms)
+
+[PhysX] Initialized MultithreadedTaskDispatcher with 24 workers.
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (0 B). Loaded Objects now: 4685.
+Memory consumption went from 214.7 MB to 214.7 MB.
+Total: 4.978400 ms (FindLiveObjects: 0.163700 ms CreateObjectMapping: 0.055800 ms MarkObjects: 4.751500 ms  DeleteObjects: 0.006600 ms)
+
+[DoorMain] command=O accepted=True mode=1 position=1500 sessionZero=1500 hasZero=True angleFeedback=True unverified=False timedOffsetSeconds=0 busy=True ready=True canStart=False status=opening limited=False available=115 closeQueued=False forceQueued=False
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+PicoDoorBleLink:RequestMainDoor (char) (at Assets/Scripts/PicoDoorBleLink.cs:96)
+FreeDoorControlCheck:Integration () (at Assets/Editor/FreeDoorControlCheck.cs:112)
+FreeDoorControlCheck:Run () (at Assets/Editor/FreeDoorControlCheck.cs:179)
+ModelPlacementPreviewCheck:Run () (at Assets/Editor/ModelPlacementPreviewCheck.cs:85)
+
+(Filename: Assets/Scripts/PicoDoorBleLink.cs Line: 96)
+
+[DoorMain] command=C accepted=True mode=1 position=759 sessionZero=1500 hasZero=True angleFeedback=True unverified=False timedOffsetSeconds=0 busy=True ready=True canStart=False status=closing limited=False available=115 closeQueued=False forceQueued=False
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+PicoDoorBleLink:RequestMainDoor (char) (at Assets/Scripts/PicoDoorBleLink.cs:96)
+FreeDoorControlCheck:Integration () (at Assets/Editor/FreeDoorControlCheck.cs:113)
+FreeDoorControlCheck:Run () (at Assets/Editor/FreeDoorControlCheck.cs:179)
+ModelPlacementPreviewCheck:Run () (at Assets/Editor/ModelPlacementPreviewCheck.cs:85)
+
+(Filename: Assets/Scripts/PicoDoorBleLink.cs Line: 96)
+
+[DoorForce] accepted=True mode=1 position=1500 sessionZero=1500 hasZero=True angleFeedback=True unverified=False timedOffsetSeconds=0 busy=True ready=True canStart=False status=opening limited=False available=115 closeQueued=False forceQueued=False
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+PicoDoorBleLink:RequestForceOpen () (at Assets/Scripts/PicoDoorBleLink.cs:109)
+PicoDoorBleLink:ProcessMainButtons (bool,bool,bool) (at Assets/Scripts/PicoDoorBleLink.cs:244)
+FreeDoorControlCheck:Integration () (at Assets/Editor/FreeDoorControlCheck.cs:115)
+FreeDoorControlCheck:Run () (at Assets/Editor/FreeDoorControlCheck.cs:179)
+ModelPlacementPreviewCheck:Run () (at Assets/Editor/ModelPlacementPreviewCheck.cs:85)
+
+(Filename: Assets/Scripts/PicoDoorBleLink.cs Line: 109)
+
+[DoorMain] command=C accepted=True mode=1 position=1500 sessionZero=1500 hasZero=True angleFeedback=True unverified=False timedOffsetSeconds=0 busy=True ready=True canStart=False status=closing limited=False available=115 closeQueued=False forceQueued=False
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+PicoDoorBleLink:RequestMainDoor (char) (at Assets/Scripts/PicoDoorBleLink.cs:96)
+PicoDoorBleLink:PumpQueuedClose (single) (at Assets/Scripts/PicoDoorBleLink.cs:232)
+FreeDoorControlCheck:Integration () (at Assets/Editor/FreeDoorControlCheck.cs:118)
+FreeDoorControlCheck:Run () (at Assets/Editor/FreeDoorControlCheck.cs:179)
+ModelPlacementPreviewCheck:Run () (at Assets/Editor/ModelPlacementPreviewCheck.cs:85)
+
+(Filename: Assets/Scripts/PicoDoorBleLink.cs Line: 96)
+
+[DoorForce] accepted=True mode=1 position=1500 sessionZero=1500 hasZero=True angleFeedback=True unverified=False timedOffsetSeconds=0 busy=True ready=True canStart=False status=opening limited=False available=115 closeQueued=False forceQueued=False
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+PicoDoorBleLink:RequestForceOpen () (at Assets/Scripts/PicoDoorBleLink.cs:109)
+FreeDoorControlCheck:Integration () (at Assets/Editor/FreeDoorControlCheck.cs:120)
+FreeDoorControlCheck:Run () (at Assets/Editor/FreeDoorControlCheck.cs:179)
+ModelPlacementPreviewCheck:Run () (at Assets/Editor/ModelPlacementPreviewCheck.cs:85)
+
+(Filename: Assets/Scripts/PicoDoorBleLink.cs Line: 109)
+
+[DoorStop] mode=1 position=1500 sessionZero=1500 hasZero=True angleFeedback=True unverified=False timedOffsetSeconds=0 busy=True ready=True canStart=False status=stopping limited=False available=115 closeQueued=False forceQueued=False
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+PicoDoorBleLink:StopAllDoorMotion () (at Assets/Scripts/PicoDoorBleLink.cs:126)
+FreeDoorControlCheck:Integration () (at Assets/Editor/FreeDoorControlCheck.cs:121)
+FreeDoorControlCheck:Run () (at Assets/Editor/FreeDoorControlCheck.cs:179)
+ModelPlacementPreviewCheck:Run () (at Assets/Editor/ModelPlacementPreviewCheck.cs:85)
+
+(Filename: Assets/Scripts/PicoDoorBleLink.cs Line: 126)
+
+[PhysX] Initialized MultithreadedTaskDispatcher with 24 workers.
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (0 B). Loaded Objects now: 4685.
+Memory consumption went from 214.7 MB to 214.7 MB.
+Total: 4.539200 ms (FindLiveObjects: 0.283500 ms CreateObjectMapping: 0.098800 ms MarkObjects: 4.149500 ms  DeleteObjects: 0.006900 ms)
+
+[PhysX] Initialized MultithreadedTaskDispatcher with 24 workers.
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (0 B). Loaded Objects now: 4685.
+Memory consumption went from 214.7 MB to 214.7 MB.
+Total: 3.747000 ms (FindLiveObjects: 0.185000 ms CreateObjectMapping: 0.059300 ms MarkObjects: 3.495900 ms  DeleteObjects: 0.006300 ms)
+
+[DoorMotorTest] leg=0 origin=1500 target=1574
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+DoorMotorControls:Next (single) (at Assets/Scripts/DoorMotorControls.cs:33)
+DoorMotorControls:StartTest () (at Assets/Scripts/DoorMotorControls.cs:20)
+FreeDoorControlCheck:MotorSequence (int,int) (at Assets/Editor/FreeDoorControlCheck.cs:138)
+FreeDoorControlCheck:Run () (at Assets/Editor/FreeDoorControlCheck.cs:179)
+ModelPlacementPreviewCheck:Run () (at Assets/Editor/ModelPlacementPreviewCheck.cs:85)
+
+(Filename: Assets/Scripts/DoorMotorControls.cs Line: 33)
+
+[DoorMotorTest] leg=1 origin=1500 target=1426
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+DoorMotorControls:Next (single) (at Assets/Scripts/DoorMotorControls.cs:33)
+DoorMotorControls:Evaluate (single) (at Assets/Scripts/DoorMotorControls.cs:61)
+FreeDoorControlCheck:MotorSequence (int,int) (at Assets/Editor/FreeDoorControlCheck.cs:139)
+FreeDoorControlCheck:Run () (at Assets/Editor/FreeDoorControlCheck.cs:179)
+ModelPlacementPreviewCheck:Run () (at Assets/Editor/ModelPlacementPreviewCheck.cs:85)
+
+(Filename: Assets/Scripts/DoorMotorControls.cs Line: 33)
+
+[DoorMotorTest] leg=2 origin=1500 target=1500
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+DoorMotorControls:Next (single) (at Assets/Scripts/DoorMotorControls.cs:33)
+DoorMotorControls:Evaluate (single) (at Assets/Scripts/DoorMotorControls.cs:61)
+FreeDoorControlCheck:MotorSequence (int,int) (at Assets/Editor/FreeDoorControlCheck.cs:139)
+FreeDoorControlCheck:Run () (at Assets/Editor/FreeDoorControlCheck.cs:179)
+ModelPlacementPreviewCheck:Run () (at Assets/Editor/ModelPlacementPreviewCheck.cs:85)
+
+(Filename: Assets/Scripts/DoorMotorControls.cs Line: 33)
+
+[DoorMotorTest] passed 反馈 +10.0° / -10.0°
+回起点偏差 0.0° origin=1500 position=1500 maxTravelDeg=9.99
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+DoorMotorControls:Finish (string,string) (at Assets/Scripts/DoorMotorControls.cs:40)
+DoorMotorControls:Evaluate (single) (at Assets/Scripts/DoorMotorControls.cs:62)
+FreeDoorControlCheck:MotorSequence (int,int) (at Assets/Editor/FreeDoorControlCheck.cs:139)
+FreeDoorControlCheck:Run () (at Assets/Editor/FreeDoorControlCheck.cs:179)
+ModelPlacementPreviewCheck:Run () (at Assets/Editor/ModelPlacementPreviewCheck.cs:85)
+
+(Filename: Assets/Scripts/DoorMotorControls.cs Line: 40)
+
+[PhysX] Initialized MultithreadedTaskDispatcher with 24 workers.
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (0 B). Loaded Objects now: 4685.
+Memory consumption went from 214.7 MB to 214.7 MB.
+Total: 4.096300 ms (FindLiveObjects: 0.235500 ms CreateObjectMapping: 0.067800 ms MarkObjects: 3.782200 ms  DeleteObjects: 0.009900 ms)
+
+[PhysX] Initialized MultithreadedTaskDispatcher with 24 workers.
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (0 B). Loaded Objects now: 4685.
+Memory consumption went from 214.7 MB to 214.7 MB.
+Total: 3.791200 ms (FindLiveObjects: 0.171100 ms CreateObjectMapping: 0.057700 ms MarkObjects: 3.553900 ms  DeleteObjects: 0.007800 ms)
+
+[DoorMotorTest] range 当前位置靠近行程边界，无法左右各转 10° origin=500 position=500 maxTravelDeg=0
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+DoorMotorControls:Finish (string,string) (at Assets/Scripts/DoorMotorControls.cs:40)
+DoorMotorControls:StartTest () (at Assets/Scripts/DoorMotorControls.cs:18)
+FreeDoorControlCheck:MotorSequence (int,int) (at Assets/Editor/FreeDoorControlCheck.cs:135)
+FreeDoorControlCheck:Run () (at Assets/Editor/FreeDoorControlCheck.cs:179)
+ModelPlacementPreviewCheck:Run () (at Assets/Editor/ModelPlacementPreviewCheck.cs:85)
+
+(Filename: Assets/Scripts/DoorMotorControls.cs Line: 40)
+
+[PhysX] Initialized MultithreadedTaskDispatcher with 24 workers.
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (0 B). Loaded Objects now: 4685.
+Memory consumption went from 214.6 MB to 214.6 MB.
+Total: 6.035400 ms (FindLiveObjects: 0.180900 ms CreateObjectMapping: 0.059100 ms MarkObjects: 5.783400 ms  DeleteObjects: 0.011200 ms)
+
+[PhysX] Initialized MultithreadedTaskDispatcher with 24 workers.
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (0 B). Loaded Objects now: 4685.
+Memory consumption went from 214.6 MB to 214.6 MB.
+Total: 5.604000 ms (FindLiveObjects: 0.245600 ms CreateObjectMapping: 0.071000 ms MarkObjects: 5.271100 ms  DeleteObjects: 0.015100 ms)
+
+[PhysX] Initialized MultithreadedTaskDispatcher with 24 workers.
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (0 B). Loaded Objects now: 4685.
+Memory consumption went from 214.6 MB to 214.6 MB.
+Total: 5.502900 ms (FindLiveObjects: 0.242900 ms CreateObjectMapping: 0.061300 ms MarkObjects: 5.187600 ms  DeleteObjects: 0.010600 ms)
+
+[PhysX] Initialized MultithreadedTaskDispatcher with 24 workers.
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (0 B). Loaded Objects now: 4685.
+Memory consumption went from 214.5 MB to 214.5 MB.
+Total: 5.297900 ms (FindLiveObjects: 0.220700 ms CreateObjectMapping: 0.068800 ms MarkObjects: 4.998100 ms  DeleteObjects: 0.009600 ms)
+
+[DoorRecovery] accepted=True mode=8 position=1500 sessionZero=0 hasZero=False angleFeedback=False unverified=False timedOffsetSeconds=0 busy=True ready=True canStart=False status=restoring_position limited=False available=0 closeQueued=False forceQueued=False
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+PicoDoorBleLink:RestoreAngleControl () (at Assets/Scripts/PicoDoorBleLink.cs:118)
+PortalSettingsPanel:Dispatch (string,UnityEngine.Ray) (at Assets/Scripts/PortalSettingsPanel.cs:227)
+FreeDoorControlCheck:RecoveryPanel () (at Assets/Editor/FreeDoorControlCheck.cs:166)
+FreeDoorControlCheck:Run () (at Assets/Editor/FreeDoorControlCheck.cs:179)
+ModelPlacementPreviewCheck:Run () (at Assets/Editor/ModelPlacementPreviewCheck.cs:85)
+
+(Filename: Assets/Scripts/PicoDoorBleLink.cs Line: 118)
+
+[SimplePanel] action=forceOpen accepted=True
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+PortalSettingsPanel:Dispatch (string,UnityEngine.Ray) (at Assets/Scripts/PortalSettingsPanel.cs:262)
+FreeDoorControlCheck:RecoveryPanel () (at Assets/Editor/FreeDoorControlCheck.cs:166)
+FreeDoorControlCheck:Run () (at Assets/Editor/FreeDoorControlCheck.cs:179)
+ModelPlacementPreviewCheck:Run () (at Assets/Editor/ModelPlacementPreviewCheck.cs:85)
+
+(Filename: Assets/Scripts/PortalSettingsPanel.cs Line: 262)
+
+[DoorMain] command=O accepted=True mode=1 position=1055 sessionZero=1055 hasZero=True angleFeedback=True unverified=False timedOffsetSeconds=0 busy=True ready=True canStart=False status=opening limited=False available=74.925 closeQueued=False forceQueued=False
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+PicoDoorBleLink:RequestMainDoor (char) (at Assets/Scripts/PicoDoorBleLink.cs:96)
+PortalSettingsPanel:Dispatch (string,UnityEngine.Ray) (at Assets/Scripts/PortalSettingsPanel.cs:226)
+FreeDoorControlCheck:RecoveryPanel () (at Assets/Editor/FreeDoorControlCheck.cs:169)
+FreeDoorControlCheck:Run () (at Assets/Editor/FreeDoorControlCheck.cs:179)
+ModelPlacementPreviewCheck:Run () (at Assets/Editor/ModelPlacementPreviewCheck.cs:85)
+
+(Filename: Assets/Scripts/PicoDoorBleLink.cs Line: 96)
+
+[SimplePanel] action=openDoor accepted=True
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+PortalSettingsPanel:Dispatch (string,UnityEngine.Ray) (at Assets/Scripts/PortalSettingsPanel.cs:262)
+FreeDoorControlCheck:RecoveryPanel () (at Assets/Editor/FreeDoorControlCheck.cs:169)
+FreeDoorControlCheck:Run () (at Assets/Editor/FreeDoorControlCheck.cs:179)
+ModelPlacementPreviewCheck:Run () (at Assets/Editor/ModelPlacementPreviewCheck.cs:85)
+
+(Filename: Assets/Scripts/PortalSettingsPanel.cs Line: 262)
+
+[DoorStop] mode=1 position=1055 sessionZero=1055 hasZero=True angleFeedback=True unverified=False timedOffsetSeconds=0 busy=True ready=True canStart=False status=stopping limited=True available=74.925 closeQueued=False forceQueued=False
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+PicoDoorBleLink:StopAllDoorMotion () (at Assets/Scripts/PicoDoorBleLink.cs:126)
+PortalSettingsPanel:Dispatch (string,UnityEngine.Ray) (at Assets/Scripts/PortalSettingsPanel.cs:228)
+FreeDoorControlCheck:RecoveryPanel () (at Assets/Editor/FreeDoorControlCheck.cs:171)
+FreeDoorControlCheck:Run () (at Assets/Editor/FreeDoorControlCheck.cs:179)
+ModelPlacementPreviewCheck:Run () (at Assets/Editor/ModelPlacementPreviewCheck.cs:85)
+
+(Filename: Assets/Scripts/PicoDoorBleLink.cs Line: 126)
+
+[SimplePanel] action=stopDoor accepted=True
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+PortalSettingsPanel:Dispatch (string,UnityEngine.Ray) (at Assets/Scripts/PortalSettingsPanel.cs:262)
+FreeDoorControlCheck:RecoveryPanel () (at Assets/Editor/FreeDoorControlCheck.cs:171)
+FreeDoorControlCheck:Run () (at Assets/Editor/FreeDoorControlCheck.cs:179)
+ModelPlacementPreviewCheck:Run () (at Assets/Editor/ModelPlacementPreviewCheck.cs:85)
+
+(Filename: Assets/Scripts/PortalSettingsPanel.cs Line: 262)
+
+[PhysX] Initialized MultithreadedTaskDispatcher with 24 workers.
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (0 B). Loaded Objects now: 4685.
+Memory consumption went from 214.6 MB to 214.6 MB.
+Total: 6.172600 ms (FindLiveObjects: 0.361900 ms CreateObjectMapping: 0.088100 ms MarkObjects: 5.697000 ms  DeleteObjects: 0.024200 ms)
+
+[FreeDoorControlCheck] PASS 128 offline assertions
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+FreeDoorControlCheck:Run () (at Assets/Editor/FreeDoorControlCheck.cs:182)
+ModelPlacementPreviewCheck:Run () (at Assets/Editor/ModelPlacementPreviewCheck.cs:85)
+
+(Filename: Assets/Editor/FreeDoorControlCheck.cs Line: 182)
+
+[ModelPlacementPreviewCheck] PASS 82 checks; offline rendering, no headset interaction or physical motor movement
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+ModelPlacementPreviewCheck:Run () (at Assets/Editor/ModelPlacementPreviewCheck.cs:88)
+
+(Filename: Assets/Editor/ModelPlacementPreviewCheck.cs Line: 88)
+
+Batchmode quit successfully invoked - shutting down!
+Curl error 42: Callback aborted
+Killing ADB server in 0.1210512 seconds.
+[PhysX] Initialized MultithreadedTaskDispatcher with 24 workers.
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+[Licensing::IpcConnector] LicenseClient-15410-notifications channel disconnected successfully.
+[Licensing::IpcConnector] LicenseClient-15410 channel disconnected successfully.
+Cleanup mono
+[Performance] WinEditorMain                                                                                                                                :        1 samples, Peak.  1.50 s (1.0x), Avg.  1.50 s, Total. 1.496 s (2.2%)
+[Performance] WinEditorMain.ConfigureCrashHandler                                                                                                          :        1 samples, Peak.  22.9 us (1.0x), Avg.  22.9 us, Total. 22.90 us (0.0%)
+[Performance] WinEditorMain.CurlRequestInitialize                                                                                                          :        1 samples, Peak.   781 us (1.0x), Avg.   781 us, Total. 781.3 us (0.0%)
+[Performance] WinEditorMain.SetupLogFile                                                                                                                   :        1 samples, Peak.  1.02 ms (1.0x), Avg.  1.02 ms, Total. 1.016 ms (0.0%)
+[Performance] WinEditorMain.RunNativeTestsIfRequiredAndExit                                                                                                :        1 samples, Peak. 100.0 ns (1.0x), Avg. 100.0 ns, Total. 100.00 ns (0.0%)
+[Performance] WinEditorMain.Licensing                                                                                                                      :        1 samples, Peak.  1.47 s (1.0x), Avg.  1.47 s, Total. 1.465 s (2.2%)
+[Performance] WinEditorMain.InitializeCrashHandler                                                                                                         :        1 samples, Peak.  22.3 ms (1.0x), Avg.  22.3 ms, Total. 22.28 ms (0.0%)
+[Performance] WinEditorMain.CreateApplication                                                                                                              :        1 samples, Peak.   404 us (1.0x), Avg.   404 us, Total. 403.6 us (0.0%)
+[Performance] Application.InitializeProject                                                                                                                :        1 samples, Peak.  57.4 s (1.0x), Avg.  57.4 s, Total. 57.41 s (85.6%)
+[Performance] Application.PackageManager.StartServer                                                                                                       :        1 samples, Peak.  55.6 ms (1.0x), Avg.  55.6 ms, Total. 55.61 ms (0.1%)
+[Performance] Application.AcquireProjectLock                                                                                                               :        1 samples, Peak.  8.11 ms (1.0x), Avg.  8.11 ms, Total. 8.108 ms (0.0%)
+[Performance] Application.InitializeEngineNoGraphics                                                                                                       :        1 samples, Peak.  57.7 ms (1.0x), Avg.  57.7 ms, Total. 57.66 ms (0.1%)
+[Performance] Application.PackageManager.Initialize                                                                                                        :        1 samples, Peak.   330 ms (1.0x), Avg.   330 ms, Total. 330.1 ms (0.5%)
+[Performance] Connecting to Package Manager                                                                                                                :       34 samples, Peak.  75.0 us (17.8x), Avg.  4.22 us, Total. 143.6 us (0.0%)
+[Performance] PackageManager::Api::RunRequestSynchronously                                                                                                 :      580 samples, Peak.   135 us (19.0x), Avg.  7.10 us, Total. 4.118 ms (0.0%)
+[Performance] Application.EngineGraphics.Initialize                                                                                                        :        1 samples, Peak.   298 ms (1.0x), Avg.   298 ms, Total. 297.6 ms (0.4%)
+[Performance] Application.GI.Initialize                                                                                                                    :        1 samples, Peak.  8.64 ms (1.0x), Avg.  8.64 ms, Total. 8.643 ms (0.0%)
+[Performance] Application.LoadAllDefaultResourcesFromEditor                                                                                                :        1 samples, Peak.  1.85 ms (1.0x), Avg.  1.85 ms, Total. 1.847 ms (0.0%)
+[Performance] Application.LoadMonoAssemblies                                                                                                               :        1 samples, Peak.  4.60 s (1.0x), Avg.  4.60 s, Total. 4.597 s (6.9%)
+[Performance] RestoreManagedReferences                                                                                                                     :        2 samples, Peak.  33.6 ms (2.0x), Avg.  16.8 ms, Total. 33.61 ms (0.1%)
+[Performance] InitializeOnLoad DrivenRectTransformUndo                                                                                                     :        2 samples, Peak.   345 us (1.0x), Avg.   338 us, Total. 675.2 us (0.0%)
+[Performance] InitializeOnLoad SceneSearch                                                                                                                 :        2 samples, Peak.  99.9 us (1.2x), Avg.  83.0 us, Total. 166.0 us (0.0%)
+[Performance] InitializeOnLoad CloudBuild                                                                                                                  :        2 samples, Peak.  3.90 us (1.3x), Avg.  3.00 us, Total. 6.000 us (0.0%)
+[Performance] InitializeOnLoad NativeFormatImporterUtility                                                                                                 :        2 samples, Peak.  2.35 ms (1.3x), Avg.  1.80 ms, Total. 3.606 ms (0.0%)
+[Performance] InitializeOnLoad SearchService                                                                                                               :        2 samples, Peak.  89.4 us (1.1x), Avg.  83.2 us, Total. 166.5 us (0.0%)
+[Performance] InitializeOnLoad SettingsService                                                                                                             :        2 samples, Peak.  7.60 us (1.2x), Avg.  6.10 us, Total. 12.20 us (0.0%)
+[Performance] InitializeOnLoad WindowLayout                                                                                                                :        2 samples, Peak.   168 us (1.0x), Avg.   167 us, Total. 333.4 us (0.0%)
+[Performance] InitializeOnLoad AssetStoreContext                                                                                                           :        2 samples, Peak.  18.1 ms (1.5x), Avg.  12.0 ms, Total. 24.04 ms (0.0%)
+[Performance] InitializeOnLoad PoolManager                                                                                                                 :        2 samples, Peak.   416 us (1.0x), Avg.   406 us, Total. 811.5 us (0.0%)
+[Performance] InitializeOnLoad MixerEffectDefinitionReloader                                                                                               :        2 samples, Peak.  2.22 ms (1.2x), Avg.  1.79 ms, Total. 3.587 ms (0.0%)
+[Performance] InitializeOnLoad ProjectSearch                                                                                                               :        2 samples, Peak.   108 us (1.5x), Avg.  74.3 us, Total. 148.7 us (0.0%)
+[Performance] InitializeOnLoad UISystemProfilerRenderService                                                                                               :        2 samples, Peak.  7.30 us (1.2x), Avg.  6.10 us, Total. 12.20 us (0.0%)
+[Performance] InitializeOnLoad EditMode                                                                                                                    :        2 samples, Peak.   323 us (1.0x), Avg.   319 us, Total. 637.7 us (0.0%)
+[Performance] InitializeOnLoad UnityConnect                                                                                                                :        2 samples, Peak.  35.2 us (1.0x), Avg.  34.2 us, Total. 68.40 us (0.0%)
+[Performance] InitializeOnLoad ManagedDebugger                                                                                                             :        2 samples, Peak.   355 us (1.6x), Avg.   223 us, Total. 446.3 us (0.0%)
+[Performance] InitializeOnLoad ShortcutIntegration                                                                                                         :        2 samples, Peak.  39.0 us (1.0x), Avg.  38.0 us, Total. 76.00 us (0.0%)
+[Performance] InitializeOnLoad AddComponentWindow                                                                                                          :        2 samples, Peak.  84.0 us (1.1x), Avg.  73.9 us, Total. 147.7 us (0.0%)
+[Performance] InitializeOnLoad ManagedDebuggerWindow                                                                                                       :        2 samples, Peak.  85.0 us (1.0x), Avg.  81.5 us, Total. 163.1 us (0.0%)
+[Performance] InitializeOnLoad CacheServerWindow                                                                                                           :        2 samples, Peak.  7.80 us (1.4x), Avg.  5.50 us, Total. 11.00 us (0.0%)
+[Performance] InitializeOnLoad PlayModeDownload                                                                                                            :        2 samples, Peak.  2.08 ms (1.9x), Avg.  1.08 ms, Total. 2.157 ms (0.0%)
+[Performance] InitializeOnLoad MenuItems                                                                                                                   :        2 samples, Peak.  73.3 us (1.1x), Avg.  67.4 us, Total. 134.9 us (0.0%)
+[Performance] InitializeOnLoad PrefabInstanceChangedListener                                                                                               :        2 samples, Peak.   104 us (1.1x), Avg.  98.1 us, Total. 196.2 us (0.0%)
+[Performance] InitializeOnLoad ObjectSelectorSearch                                                                                                        :        2 samples, Peak.  29.1 us (1.1x), Avg.  25.7 us, Total. 51.50 us (0.0%)
+[Performance] InitializeOnLoad EditorMonitor                                                                                                               :        2 samples, Peak.   469 us (1.2x), Avg.   383 us, Total. 766.8 us (0.0%)
+[Performance] InitializeOnLoad RetainedMode                                                                                                                :        2 samples, Peak.  1.72 ms (1.0x), Avg.  1.71 ms, Total. 3.411 ms (0.0%)
+[Performance] InitializeOnLoad EditorShaderLoader                                                                                                          :        2 samples, Peak.   850 us (1.2x), Avg.   709 us, Total. 1.417 ms (0.0%)
+[Performance] InitializeOnLoad EditorDelegateRegistration                                                                                                  :        2 samples, Peak.   413 us (1.2x), Avg.   343 us, Total. 685.7 us (0.0%)
+[Performance] InitializeOnLoad UIDocumentHierarchyWatcher                                                                                                  :        2 samples, Peak.  53.1 us (1.0x), Avg.  50.6 us, Total. 101.2 us (0.0%)
+[Performance] InitializeOnLoad LiveReloadTrackerCreator                                                                                                    :        2 samples, Peak.   132 us (1.1x), Avg.   115 us, Total. 229.8 us (0.0%)
+[Performance] InitializeOnLoad UxmlObjectEditorFactories                                                                                                   :        2 samples, Peak.   409 us (1.2x), Avg.   348 us, Total. 696.1 us (0.0%)
+[Performance] InitializeOnLoad UXMLEditorFactories                                                                                                         :        2 samples, Peak.  43.7 ms (1.1x), Avg.  41.2 ms, Total. 82.33 ms (0.1%)
+[Performance] InitializeOnLoad PurchasingService                                                                                                           :        2 samples, Peak.  7.31 ms (1.2x), Avg.  6.33 ms, Total. 12.67 ms (0.0%)
+[Performance] InitializeOnLoad CloudBuildPoller                                                                                                            :        2 samples, Peak.  87.4 us (1.0x), Avg.  84.8 us, Total. 169.5 us (0.0%)
+[Performance] InitializeOnLoad EditorGameServicesAnalytics                                                                                                 :        2 samples, Peak.  1.18 ms (1.4x), Avg.   857 us, Total. 1.713 ms (0.0%)
+[Performance] InitializeOnLoad AnalyticsService                                                                                                            :        2 samples, Peak.   147 us (1.0x), Avg.   142 us, Total. 283.2 us (0.0%)
+[Performance] InitializeOnLoad BuildService                                                                                                                :        2 samples, Peak.   103 us (1.0x), Avg.   102 us, Total. 203.5 us (0.0%)
+[Performance] InitializeOnLoad AdsService                                                                                                                  :        2 samples, Peak.   413 us (1.1x), Avg.   360 us, Total. 721.0 us (0.0%)
+[Performance] InitializeOnLoad UDPService                                                                                                                  :        2 samples, Peak.   113 us (1.0x), Avg.   111 us, Total. 221.0 us (0.0%)
+[Performance] InitializeOnLoad CrashService                                                                                                                :        2 samples, Peak.  99.6 us (1.0x), Avg.  97.3 us, Total. 194.6 us (0.0%)
+[Performance] InitializeOnLoad ServicesRepository                                                                                                          :        2 samples, Peak.   400 ns (1.1x), Avg.   350 ns, Total. 700.0 ns (0.0%)
+[Performance] InitializeOnLoad SearchWindow                                                                                                                :        2 samples, Peak.   109 us (1.1x), Avg.  97.1 us, Total. 194.2 us (0.0%)
+[Performance] InitializeOnLoad CustomIndexers                                                                                                              :        2 samples, Peak.  17.5 ms (1.3x), Avg.  13.9 ms, Total. 27.81 ms (0.0%)
+[Performance] VersionControl.Task.Wait                                                                                                                     :        1 samples, Peak.  21.5 us (1.0x), Avg.  21.5 us, Total. 21.50 us (0.0%)
+[Performance] InitializeOnLoad SearchMonitor                                                                                                               :        2 samples, Peak.   930 us (1.1x), Avg.   831 us, Total. 1.663 ms (0.0%)
+[Performance] InitializeOnLoad ParameterControllerEditor                                                                                                   :        2 samples, Peak.  17.2 us (1.0x), Avg.  16.8 us, Total. 33.60 us (0.0%)
+[Performance] InitializeOnLoad LayerSettingsWindow                                                                                                         :        2 samples, Peak.  27.4 us (1.8x), Avg.  15.3 us, Total. 30.50 us (0.0%)
+[Performance] InitializeOnLoad PackageManagerHookGUIDConverter.RegisterPackagesEventHandler                                                                :        2 samples, Peak.   738 us (1.9x), Avg.   395 us, Total. 789.7 us (0.0%)
+[Performance] InitializeOnLoad EditorDragAndDrop.RegisterEditorClient                                                                                      :        2 samples, Peak.   402 us (1.4x), Avg.   292 us, Total. 584.0 us (0.0%)
+[Performance] InitializeOnLoad EditorEventCallbacks.InitializeFontAssetResourceChangeCallBacks                                                             :        2 samples, Peak.  1.43 ms (1.2x), Avg.  1.15 ms, Total. 2.292 ms (0.0%)
+[Performance] InitializeOnLoad SceneTemplateService.Init                                                                                                   :        2 samples, Peak.  1.06 ms (1.1x), Avg.   971 us, Total. 1.942 ms (0.0%)
+[Performance] InitializeOnLoad DiagnosticSwitchesConsoleMessage.Init                                                                                       :        2 samples, Peak.  9.26 ms (1.9x), Avg.  4.87 ms, Total. 9.733 ms (0.0%)
+[Performance] InitializeOnLoad PackageManagerWindow.EditorInitializedInSafeMode                                                                            :        2 samples, Peak.  19.5 ms (2.0x), Avg.  9.83 ms, Total. 19.66 ms (0.0%)
+[Performance] InitializeOnLoad ToolShortcutContext.Init                                                                                                    :        2 samples, Peak.   242 us (1.4x), Avg.   170 us, Total. 340.2 us (0.0%)
+[Performance] InitializeOnLoad MemoryProfilerCompilationGuard.InjectCompileGuard                                                                           :        2 samples, Peak.   288 us (1.5x), Avg.   192 us, Total. 383.5 us (0.0%)
+[Performance] InitializeOnLoad AssetPostprocessingInternal.RefreshCustomDependencies                                                                       :        2 samples, Peak.  2.60 ms (1.1x), Avg.  2.43 ms, Total. 4.865 ms (0.0%)
+[Performance] InitializeOnLoad SysrootManager.Initialize                                                                                                   :        2 samples, Peak.   634 us (1.3x), Avg.   481 us, Total. 961.7 us (0.0%)
+[Performance] InitializeOnLoad ScopedRegistryAddedPopup.SubscribeToRegistriesAdded                                                                         :        2 samples, Peak.  7.59 ms (2.0x), Avg.  3.83 ms, Total. 7.664 ms (0.0%)
+[Performance] InitializeOnLoad SceneVisibilityManager.Initialize                                                                                           :        2 samples, Peak.  2.58 ms (1.0x), Avg.  2.54 ms, Total. 5.086 ms (0.0%)
+[Performance] InitializeOnLoad EditorWindow.Initialize                                                                                                     :        2 samples, Peak.   308 us (1.0x), Avg.   307 us, Total. 614.7 us (0.0%)
+[Performance] AssemblyReloadEvents.afterAssemblyReload: UnityEditor.SceneTemplate.SceneTemplateService.AfterAssemblyReload                                 :        2 samples, Peak.  2.31 ms (1.8x), Avg.  1.26 ms, Total. 2.514 ms (0.0%)
+[Performance] ProcessService.EditorAfterLoadAllAssemblies                                                                                                  :        2 samples, Peak.   422 us (1.4x), Avg.   312 us, Total. 623.9 us (0.0%)
+[Performance] Application.ReadLicenseInfo                                                                                                                  :        1 samples, Peak.  29.4 ms (1.0x), Avg.  29.4 ms, Total. 29.39 ms (0.0%)
+[Performance] Application.InitialRefresh                                                                                                                   :        1 samples, Peak.  15.5 s (1.0x), Avg.  15.5 s, Total. 15.49 s (23.1%)
+[Performance] BuilderAssetModificationProcessor.OnWillCreateAsset                                                                                          :        1 samples, Peak.   834 us (1.0x), Avg.   834 us, Total. 834.0 us (0.0%)
+[Performance] ShaderImporter.SourceAssetModified                                                                                                           :        2 samples, Peak.  1.10 us (1.3x), Avg.   850 ns, Total. 1.700 us (0.0%)
+[Performance] ShaderIncludeImporter.SourceAssetModified                                                                                                    :        2 samples, Peak.  1.00 us (1.0x), Avg.  1.00 us, Total. 2.000 us (0.0%)
+[Performance] Compiling Scripts                                                                                                                            :        1 samples, Peak.  7.87 s (1.0x), Avg.  7.87 s, Total. 7.866 s (11.7%)
+[Performance] AssemblyReloadEvents.beforeAssemblyReload: UnityEditor.SceneTemplate.SceneTemplateService.BeforeAssemblyReload                               :        1 samples, Peak.   341 us (1.0x), Avg.   341 us, Total. 340.5 us (0.0%)
+[Performance] PresetManagerPostProcessor.OnPreprocessAsset                                                                                                 :       10 samples, Peak.   868 us (7.5x), Avg.   115 us, Total. 1.154 ms (0.0%)
+[Performance] CancelSplashScreenOnAssetChange.OnPreprocessAsset                                                                                            :       10 samples, Peak.   101 us (8.6x), Avg.  11.7 us, Total. 116.7 us (0.0%)
+[Performance] ShaderGraphAssetPostProcessor.OnPreprocessAsset                                                                                              :       10 samples, Peak.   130 us (8.5x), Avg.  15.3 us, Total. 152.9 us (0.0%)
+[Performance] InitializeOnLoad BurstLoader                                                                                                                 :        1 samples, Peak.  1.83 s (1.0x), Avg.  1.83 s, Total. 1.830 s (2.7%)
+[Performance] InitializeOnLoad XRGeneralSettingsPerBuildTarget                                                                                             :        1 samples, Peak.  1.59 ms (1.0x), Avg.  1.59 ms, Total. 1.586 ms (0.0%)
+[Performance] InitializeOnLoad XRLegacyUninstaller                                                                                                         :        1 samples, Peak.  11.7 ms (1.0x), Avg.  11.7 ms, Total. 11.75 ms (0.0%)
+[Performance] InitializeOnLoad XRPackageInitializationBootstrap                                                                                            :        1 samples, Peak.  76.6 us (1.0x), Avg.  76.6 us, Total. 76.60 us (0.0%)
+[Performance] InitializeOnLoad XRPackageMetadataStore                                                                                                      :        1 samples, Peak.   427 us (1.0x), Avg.   427 us, Total. 426.7 us (0.0%)
+[Performance] InitializeOnLoad TouchSimulation                                                                                                             :        1 samples, Peak.   222 us (1.0x), Avg.   222 us, Total. 222.3 us (0.0%)
+[Performance] InitializeOnLoad InputSystem                                                                                                                 :        1 samples, Peak.  91.3 ms (1.0x), Avg.  91.3 ms, Total. 91.28 ms (0.1%)
+[Performance] InitializeOnLoad InputSystemUIInputModuleEditor                                                                                              :        1 samples, Peak.   182 us (1.0x), Avg.   182 us, Total. 181.7 us (0.0%)
+[Performance] InitializeOnLoad EnableUITKEditor                                                                                                            :        1 samples, Peak.  26.6 us (1.0x), Avg.  26.6 us, Total. 26.60 us (0.0%)
+[Performance] InitializeOnLoad QuaternionFallbackComposite                                                                                                 :        1 samples, Peak.   537 us (1.0x), Avg.   537 us, Total. 536.6 us (0.0%)
+[Performance] InitializeOnLoad SectorInteraction                                                                                                           :        1 samples, Peak.   106 us (1.0x), Avg.   106 us, Total. 105.9 us (0.0%)
+[Performance] InitializeOnLoad Vector3FallbackComposite                                                                                                    :        1 samples, Peak.  56.2 us (1.0x), Avg.  56.2 us, Total. 56.20 us (0.0%)
+[Performance] InitializeOnLoad SimulatedInputLayoutLoader                                                                                                  :        1 samples, Peak.   213 us (1.0x), Avg.   213 us, Total. 213.4 us (0.0%)
+[Performance] InitializeOnLoad IntegerFallbackComposite                                                                                                    :        1 samples, Peak.  62.7 us (1.0x), Avg.  62.7 us, Total. 62.70 us (0.0%)
+[Performance] InitializeOnLoad ButtonFallbackComposite                                                                                                     :        1 samples, Peak.  59.7 us (1.0x), Avg.  59.7 us, Total. 59.70 us (0.0%)
+[Performance] InitializeOnLoad InputLayoutLoader                                                                                                           :        1 samples, Peak.   422 us (1.0x), Avg.   422 us, Total. 421.8 us (0.0%)
+[Performance] InitializeOnLoad ScriptableSettingsInitializer                                                                                               :        1 samples, Peak.   205 us (1.0x), Avg.   205 us, Total. 205.1 us (0.0%)
+[Performance] InitializeOnLoad BuildValidator                                                                                                              :        1 samples, Peak.   601 us (1.0x), Avg.   601 us, Total. 600.8 us (0.0%)
+[Performance] InitializeOnLoad BuildHelperUtils                                                                                                            :        1 samples, Peak.  10.8 us (1.0x), Avg.  10.8 us, Total. 10.80 us (0.0%)
+[Performance] InitializeOnLoad AutoFramePortal                                                                                                             :        1 samples, Peak.   708 us (1.0x), Avg.   708 us, Total. 707.6 us (0.0%)
+[Performance] InitializeOnLoad InteractionLayerUpdater                                                                                                     :        1 samples, Peak.  6.90 us (1.0x), Avg.  6.90 us, Total. 6.900 us (0.0%)
+[Performance] InitializeOnLoad PXR_PlatformSetting                                                                                                         :        1 samples, Peak.  5.90 us (1.0x), Avg.  5.90 us, Total. 5.900 us (0.0%)
+[Performance] InitializeOnLoad ProbeGIBaking                                                                                                               :        1 samples, Peak.  3.17 ms (1.0x), Avg.  3.17 ms, Total. 3.167 ms (0.0%)
+[Performance] InitializeOnLoad FilterWindow                                                                                                                :        1 samples, Peak.  44.1 us (1.0x), Avg.  44.1 us, Total. 44.10 us (0.0%)
+[Performance] InitializeOnLoad RealtimeProbeSubdivisionDebug                                                                                               :        1 samples, Peak.   791 us (1.0x), Avg.   791 us, Total. 791.5 us (0.0%)
+[Performance] InitializeOnLoad ShadowCasterGroup2DManager                                                                                                  :        1 samples, Peak.   153 us (1.0x), Avg.   153 us, Total. 152.7 us (0.0%)
+[Performance] InitializeOnLoad NodeClassCache                                                                                                              :        1 samples, Peak.  5.40 us (1.0x), Avg.  5.40 us, Total. 5.400 us (0.0%)
+[Performance] InitializeOnLoad ShaderGraphMaterialsUpdater                                                                                                 :        2 samples, Peak.   325 us (1.6x), Avg.   201 us, Total. 401.4 us (0.0%)
+[Performance] InitializeOnLoad Renderer2DAnalytics                                                                                                         :        1 samples, Peak.  76.6 us (1.0x), Avg.  76.6 us, Total. 76.60 us (0.0%)
+[Performance] InitializeOnLoad EditorToolManager                                                                                                           :        1 samples, Peak.  2.22 ms (1.0x), Avg.  2.22 ms, Total. 2.215 ms (0.0%)
+[Performance] InitializeOnLoad PrefabLayoutRebuilder                                                                                                       :        1 samples, Peak.   225 us (1.0x), Avg.   225 us, Total. 225.1 us (0.0%)
+[Performance] InitializeOnLoad PXR_SDKSettingEditor                                                                                                        :        1 samples, Peak.  87.3 us (1.0x), Avg.  87.3 us, Total. 87.30 us (0.0%)
+[Performance] InitializeOnLoad PXR_SDKBuildCheck                                                                                                           :        1 samples, Peak.  2.49 ms (1.0x), Avg.  2.49 ms, Total. 2.489 ms (0.0%)
+[Performance] InitializeOnLoad PXR_Utils                                                                                                                   :        1 samples, Peak.  5.83 ms (1.0x), Avg.  5.83 ms, Total. 5.834 ms (0.0%)
+[Performance] InitializeOnLoad PXR_PicoDebuggerSetup                                                                                                       :        1 samples, Peak.  88.5 us (1.0x), Avg.  88.5 us, Total. 88.50 us (0.0%)
+[Performance] InitializeOnLoad OpenXRFeatureSetManager.InitializeOnLoad                                                                                    :        1 samples, Peak.   384 us (1.0x), Avg.   384 us, Total. 384.0 us (0.0%)
+[Performance] InitializeOnLoad OpenXRProjectValidationRulesSetup.OpenXRProjectValidationCheck                                                              :        1 samples, Peak.  35.8 ms (1.0x), Avg.  35.8 ms, Total. 35.76 ms (0.1%)
+[Performance] InitializeOnLoad OpenXRChooseRuntimeLibraries.InitializeOnLoad                                                                               :        1 samples, Peak.  4.12 ms (1.0x), Avg.  4.12 ms, Total. 4.123 ms (0.0%)
+[Performance] InitializeOnLoad InputSystemPackageControl.SubscribePackageManagerEvent                                                                      :        1 samples, Peak.   189 us (1.0x), Avg.   189 us, Total. 189.3 us (0.0%)
+[Performance] InitializeOnLoad InputSystemPluginControl.CheckForExtension                                                                                  :        1 samples, Peak.  2.28 ms (1.0x), Avg.  2.28 ms, Total. 2.285 ms (0.0%)
+[Performance] InitializeOnLoad PXR_ProjectValidationOptional.AddOptionalRules                                                                              :        1 samples, Peak.  1.38 ms (1.0x), Avg.  1.38 ms, Total. 1.385 ms (0.0%)
+[Performance] InitializeOnLoad PXR_ProjectValidationRequired.AddRequiredRules                                                                              :        1 samples, Peak.  4.56 ms (1.0x), Avg.  4.56 ms, Total. 4.558 ms (0.0%)
+[Performance] InitializeOnLoad PXR_ProjectValidationRecommend.AddRecommendRules                                                                            :        1 samples, Peak.  3.09 ms (1.0x), Avg.  3.09 ms, Total. 3.091 ms (0.0%)
+[Performance] InitializeOnLoad PXR_Utils.IsPicoSpatializerAvailable                                                                                        :        1 samples, Peak.   913 us (1.0x), Avg.   913 us, Total. 913.4 us (0.0%)
+[Performance] InitializeOnLoad PXR_SDKSettingEditor.InitializeOnLoad                                                                                       :        1 samples, Peak.  45.0 ms (1.0x), Avg.  45.0 ms, Total. 45.02 ms (0.1%)
+[Performance] InitializeOnLoad MaterialReimporter.RegisterUpgraderReimport                                                                                 :        2 samples, Peak.   233 us (1.7x), Avg.   138 us, Total. 276.8 us (0.0%)
+[Performance] InitializeOnLoad $BurstDirectCallInitializer.Initialize                                                                                      :        1 samples, Peak.  26.4 ms (1.0x), Avg.  26.4 ms, Total. 26.40 ms (0.0%)
+[Performance] InitializeOnLoad CoreUtilsAnalytics.RegisterEvents                                                                                           :        1 samples, Peak.   514 us (1.0x), Avg.   514 us, Total. 514.3 us (0.0%)
+[Performance] InitializeOnLoad OpenXRInput.RegisterFeatureLayouts                                                                                          :        1 samples, Peak.  1.10 ms (1.0x), Avg.  1.10 ms, Total. 1.103 ms (0.0%)
+[Performance] InitializeOnLoad DebugManagerWindowLifetimeAnalytic.SubscribeToDebugManagerOpenCloseWindows                                                  :        1 samples, Peak.   494 us (1.0x), Avg.   494 us, Total. 494.3 us (0.0%)
+[Performance] InitializeOnLoad CoreRenderPipelinePreferences.InitPreferenceProviders                                                                       :        1 samples, Peak.  59.3 ms (1.0x), Avg.  59.3 ms, Total. 59.31 ms (0.1%)
+[Performance] InitializeOnLoad VolumeGizmoDrawer.InitVolumeGizmoCallbacks                                                                                  :        1 samples, Peak.   363 us (1.0x), Avg.   363 us, Total. 363.2 us (0.0%)
+[Performance] DidReloadScriptsAdvancedDropdownWindow.OnScriptReload                                                                                        :        2 samples, Peak.   190 us (1.0x), Avg.   182 us, Total. 364.9 us (0.0%)
+[Performance] DidReloadScriptsPackageVersionUtility.OnReloadScripts                                                                                        :        1 samples, Peak.  59.8 us (1.0x), Avg.  59.8 us, Total. 59.80 us (0.0%)
+[Performance] DidReloadScriptsLookDev.OnEditorReload                                                                                                       :        1 samples, Peak.   147 us (1.0x), Avg.   147 us, Total. 147.4 us (0.0%)
+[Performance] DidReloadScriptsDebugWindow.OnEditorReload                                                                                                   :        1 samples, Peak.  4.33 ms (1.0x), Avg.  4.33 ms, Total. 4.329 ms (0.0%)
+[Performance] DidReloadScriptsVolumeComponentEditor.OnEditorReload                                                                                         :        1 samples, Peak.  14.9 ms (1.0x), Avg.  14.9 ms, Total. 14.88 ms (0.0%)
+[Performance] AssemblyReloadEvents.afterAssemblyReload: UnityEditor.XR.Management.Metadata.XRPackageMetadataStore.AssemblyReloadEvents_afterAssemblyReload :        1 samples, Peak.  1.98 ms (1.0x), Avg.  1.98 ms, Total. 1.983 ms (0.0%)
+[Performance] AssetDatabase.ImportAssets                                                                                                                   :        3 samples, Peak.  3.80 us (2.4x), Avg.  1.60 us, Total. 4.800 us (0.0%)
+[Performance] TMPro_TexturePostProcessor.OnPostprocessAllAssets                                                                                            :        2 samples, Peak.   528 us (1.1x), Avg.   464 us, Total. 928.0 us (0.0%)
+[Performance] BuilderAssetPostprocessor.OnPostprocessAllAssets                                                                                             :        2 samples, Peak.  2.92 ms (1.0x), Avg.  2.92 ms, Total. 5.839 ms (0.0%)
+[Performance] ArtifactBrowserPostProcessor.OnPostprocessAllAssets                                                                                          :        2 samples, Peak.   543 us (1.0x), Avg.   541 us, Total. 1.082 ms (0.0%)
+[Performance] AssetEvents.OnPostprocessAllAssets                                                                                                           :        4 samples, Peak.   176 us (1.6x), Avg.   113 us, Total. 450.7 us (0.0%)
+[Performance] AudioMixerPostprocessor.OnPostprocessAllAssets                                                                                               :        2 samples, Peak.   256 us (1.0x), Avg.   254 us, Total. 507.0 us (0.0%)
+[Performance] StyleCatalogPostProcessor.OnPostprocessAllAssets                                                                                             :        2 samples, Peak.  17.0 ms (1.0x), Avg.  17.0 ms, Total. 34.04 ms (0.1%)
+[Performance] BuildCatalog                                                                                                                                 :        1 samples, Peak.  16.1 ms (1.0x), Avg.  16.1 ms, Total. 16.11 ms (0.0%)
+[Performance] ModelImporterPostProcessor.OnPostprocessAllAssets                                                                                            :        2 samples, Peak.  1.26 ms (1.0x), Avg.  1.25 ms, Total. 2.506 ms (0.0%)
+[Performance] MaterialPostprocessor.OnPostprocessAllAssets                                                                                                 :        4 samples, Peak.   638 us (1.1x), Avg.   573 us, Total. 2.294 ms (0.0%)
+[Performance] UniversalRenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets                                                                    :        2 samples, Peak.  1.84 ms (1.0x), Avg.  1.83 ms, Total. 3.664 ms (0.0%)
+[Performance] RetainedModeAssetPostprocessor.OnPostprocessAllAssets                                                                                        :        2 samples, Peak.  2.40 ms (1.0x), Avg.  2.40 ms, Total. 4.792 ms (0.0%)
+[Performance] AssetChangedListener.OnPostprocessAllAssets                                                                                                  :        2 samples, Peak.  1.49 ms (1.0x), Avg.  1.49 ms, Total. 2.981 ms (0.0%)
+[Performance] PostProcessor.OnPostprocessAllAssets                                                                                                         :        2 samples, Peak.   230 us (1.0x), Avg.   228 us, Total. 456.4 us (0.0%)
+[Performance] ShaderGraphAssetPostProcessor.OnPostprocessAllAssets                                                                                         :        2 samples, Peak.  1.37 ms (1.0x), Avg.  1.37 ms, Total. 2.736 ms (0.0%)
+[Performance] SpeedTreePostProcessor.OnPostprocessAllAssets                                                                                                :        2 samples, Peak.   194 us (1.0x), Avg.   193 us, Total. 386.2 us (0.0%)
+[Performance] TextAssetPostProcessor.OnPostprocessAllAssets                                                                                                :        2 samples, Peak.   386 us (1.0x), Avg.   384 us, Total. 769.0 us (0.0%)
+[Performance] AssetCallbacks.OnPostprocessAllAssets                                                                                                        :        2 samples, Peak.  85.4 ms (1.0x), Avg.  85.4 ms, Total. 170.8 ms (0.3%)
+[Performance] InputActionAssetPostprocessor.OnPostprocessAllAssets                                                                                         :        2 samples, Peak.  1.13 ms (1.0x), Avg.  1.09 ms, Total. 2.181 ms (0.0%)
+[Performance] InputActionJsonNameModifierAssetProcessor.OnPostprocessAllAssets                                                                             :        2 samples, Peak.   125 us (1.0x), Avg.   122 us, Total. 244.6 us (0.0%)
+[Performance] ProjectSettingsPostprocessor.OnPostprocessAllAssets                                                                                          :        2 samples, Peak.   204 us (1.0x), Avg.   203 us, Total. 405.5 us (0.0%)
+[Performance] SyncVS.PostprocessSyncProject                                                                                                                :        1 samples, Peak.  2.57 ms (1.0x), Avg.  2.57 ms, Total. 2.574 ms (0.0%)
+[Performance] EditorApplication.projectChanged: UnityEditor.Audio.MixerEffectDefinitionReloader.OnProjectChanged                                           :        1 samples, Peak.   870 us (1.0x), Avg.   870 us, Total. 870.2 us (0.0%)
+[Performance] EditorApplication.projectChanged: UnityEngine.InputSystem.LowLevel.NativeInputRuntime.OnProjectChanged                                       :        1 samples, Peak.   204 us (1.0x), Avg.   204 us, Total. 203.8 us (0.0%)
+[Performance] Application.ImportPackagesAndSetTemplateWhenCreatingProject                                                                                  :        1 samples, Peak.  43.2 ms (1.0x), Avg.  43.2 ms, Total. 43.20 ms (0.1%)
+[Performance] Application.SyncCurrentColorSpace                                                                                                            :        1 samples, Peak.   270 ms (1.0x), Avg.   270 ms, Total. 270.1 ms (0.4%)
+[Performance] Application.OnUsbDevicesChanged                                                                                                              :        1 samples, Peak.  2.95 ms (1.0x), Avg.  2.95 ms, Total. 2.950 ms (0.0%)
+[Performance] Application.AssetInstanceCacheUpdate                                                                                                         :        1 samples, Peak.   500 ns (1.0x), Avg.   500 ns, Total. 500.0 ns (0.0%)
+[Performance] Application.UnityExtensions.Initialize                                                                                                       :        1 samples, Peak.  3.88 ms (1.0x), Avg.  3.88 ms, Total. 3.884 ms (0.0%)
+[Performance] CodeEditorProjectSync.SyncEditorProject                                                                                                      :        1 samples, Peak.   181 us (1.0x), Avg.   181 us, Total. 181.0 us (0.0%)
+[Performance] Application.ExecuteStartups                                                                                                                  :        1 samples, Peak.   172 ms (1.0x), Avg.   172 ms, Total. 172.1 ms (0.3%)
+[Performance] Menu.RegisterMenuInterface                                                                                                                   :       26 samples, Peak.  1.70 us (6.1x), Avg.   281 ns, Total. 7.300 us (0.0%)
+[Performance] Gizmo.RebuildRenderers                                                                                                                       :        1 samples, Peak.   169 ms (1.0x), Avg.   169 ms, Total. 169.1 ms (0.3%)
+[Performance] Gizmo.AddGizmoRenderers                                                                                                                      :       90 samples, Peak.  1.37 ms (51.7x), Avg.  26.5 us, Total. 2.382 ms (0.0%)
+[Performance] Application.editorInitializingProject                                                                                                        :        1 samples, Peak.   434 ms (1.0x), Avg.   434 ms, Total. 434.4 ms (0.6%)
+[Performance] Application.InitializeMenu                                                                                                                   :        1 samples, Peak.  4.01 s (1.0x), Avg.  4.01 s, Total. 4.012 s (6.0%)
+[Performance] Menu.RebuildAll                                                                                                                              :        1 samples, Peak.  4.01 s (1.0x), Avg.  4.01 s, Total. 4.012 s (6.0%)
+[Performance] Menu.BuildRegisteredMenuInterfaces                                                                                                           :        1 samples, Peak.  4.01 s (1.0x), Avg.  4.01 s, Total. 4.007 s (6.0%)
+[Performance] Menu.FilterMenuItem                                                                                                                          :      900 samples, Peak.  18.6 ms (855.1x), Avg.  21.8 us, Total. 19.59 ms (0.0%)
+[Performance] UpdateAllMenus                                                                                                                               :        1 samples, Peak.   810 us (1.0x), Avg.   810 us, Total. 809.7 us (0.0%)
+[Performance] Menu.RebuildOSMainMenu                                                                                                                       :        2 samples, Peak.  49.7 ms (1.9x), Avg.  26.5 ms, Total. 53.06 ms (0.1%)
+[Performance] EditorSceneManager.sceneClosing: UnityEditor.SceneVisibilityManager.EditorSceneManagerOnSceneClosing                                         :       13 samples, Peak.   431 us (11.9x), Avg.  36.1 us, Total. 469.7 us (0.0%)
+[Performance] GUIView.RepaintAll.PlayerLoopController                                                                                                      :       12 samples, Peak.   148 us (11.3x), Avg.  13.1 us, Total. 157.1 us (0.0%)
+[Performance] EditorSceneManager.newSceneCreated: UnityEditor.SceneTemplate.SceneTemplateService.OnNewSceneCreated                                         :       12 samples, Peak.   233 us (11.0x), Avg.  21.3 us, Total. 255.0 us (0.0%)
+[Performance] EditorSceneManager.newSceneCreated: UnityEditor.SceneVisibilityManager.EditorSceneManagerOnNewSceneCreated                                   :       12 samples, Peak.   349 us (9.6x), Avg.  36.3 us, Total. 435.5 us (0.0%)
+[Performance] EditorSceneManager.newSceneCreated: UnityEditor.SceneManagement.StageNavigationManager.OnNewSceneCreated                                     :       12 samples, Peak.  92.0 us (10.5x), Avg.  8.80 us, Total. 105.6 us (0.0%)
+[Performance] Application.InvokeFinishedLoadingProject                                                                                                     :        1 samples, Peak.  7.02 ms (1.0x), Avg.  7.02 ms, Total. 7.023 ms (0.0%)
+[Performance] ProcessService.OnProjectLoaded                                                                                                               :        1 samples, Peak.  48.2 us (1.0x), Avg.  48.2 us, Total. 48.20 us (0.0%)
+[Performance] EditorSceneManager.sceneOpening: UnityEditor.SceneVisibilityManager.EditorSceneManagerOnSceneOpening                                         :        1 samples, Peak.   261 us (1.0x), Avg.   261 us, Total. 260.7 us (0.0%)
+[Performance] SceneDataContainer.TransformHierarchyChangedSetParentCallback                                                                                :      600 samples, Peak.  12.0 us (18.7x), Avg.   641 ns, Total. 384.8 us (0.0%)
+[Performance] SceneVisibilityState.IsFlagSetInParents                                                                                                      :     1653 samples, Peak.  2.50 us (13.2x), Avg.   189 ns, Total. 312.2 us (0.0%)
+[Performance] Inspector.InitOrRebuild                                                                                                                      :        1 samples, Peak.   456 us (1.0x), Avg.   456 us, Total. 456.2 us (0.0%)
+[Performance] EditorSceneManager.sceneOpened: AutoFramePortal.OnSceneOpened                                                                                :        1 samples, Peak.   257 us (1.0x), Avg.   257 us, Total. 257.0 us (0.0%)
+[Performance] EditorSceneManager.sceneOpened: UnityEditor.SceneTemplate.SceneTemplateService.OnSceneOpened                                                 :        1 samples, Peak.   108 us (1.0x), Avg.   108 us, Total. 107.8 us (0.0%)
+[Performance] EditorSceneManager.sceneOpened: UnityEditor.SceneVisibilityManager.EditorSceneManagerOnSceneOpened                                           :        1 samples, Peak.  85.6 us (1.0x), Avg.  85.6 us, Total. 85.60 us (0.0%)
+[Performance] EditorSceneManager.sceneOpened: UnityEditor.SceneManagement.StageNavigationManager.OnSceneOpened                                             :        1 samples, Peak.  38.6 us (1.0x), Avg.  38.6 us, Total. 38.60 us (0.0%)
+[Performance] EditorApplication.quitting: Unity.Burst.Editor.BurstLoader.OnEditorApplicationQuitting                                                       :        1 samples, Peak.  19.8 us (1.0x), Avg.  19.8 us, Total. 19.80 us (0.0%)
+[Performance] EditorApplication.quitting: callback in UnityEditor.TextCore.Text.EditorEventCallbacks                                                       :        1 samples, Peak.  4.33 ms (1.0x), Avg.  4.33 ms, Total. 4.328 ms (0.0%)
+[Performance] Killing ADB server                                                                                                                           :        1 samples, Peak.   122 ms (1.0x), Avg.   122 ms, Total. 121.6 ms (0.2%)
+[Performance] Application.Shutdown.PauseProfilerSession                                                                                                    :        1 samples, Peak.  43.7 us (1.0x), Avg.  43.7 us, Total. 43.70 us (0.0%)
+[Performance] Application.Shutdown.PauseAssetImportWorkers                                                                                                 :        1 samples, Peak.   334 us (1.0x), Avg.   334 us, Total. 333.6 us (0.0%)
+[Performance] Application.Shutdown.SaveAssets                                                                                                              :        1 samples, Peak.  12.7 ms (1.0x), Avg.  12.7 ms, Total. 12.72 ms (0.0%)
+[Performance] BuilderAssetModificationProcessor.OnWillSaveAssets                                                                                           :        1 samples, Peak.   271 us (1.0x), Avg.   271 us, Total. 271.2 us (0.0%)
+[Performance] TerrainModificationProcessor.OnWillSaveAssets                                                                                                :        1 samples, Peak.   533 us (1.0x), Avg.   533 us, Total. 533.3 us (0.0%)
+[Performance] Application.Shutdown.CleanupRenderPipeline                                                                                                   :        1 samples, Peak.  5.90 us (1.0x), Avg.  5.90 us, Total. 5.900 us (0.0%)
+[Performance] Application.Shutdown.StopPreloadManager                                                                                                      :        1 samples, Peak.  9.91 ms (1.0x), Avg.  9.91 ms, Total. 9.910 ms (0.0%)
+[Performance] Application.Shutdown.DestroyWorld                                                                                                            :        1 samples, Peak.   420 us (1.0x), Avg.   420 us, Total. 420.3 us (0.0%)
+[Performance] Application.Shutdown.CleanupAfterLoad                                                                                                        :        1 samples, Peak.   139 ms (1.0x), Avg.   139 ms, Total. 139.1 ms (0.2%)
+[Performance] Application.Shutdown.Progress                                                                                                                :        1 samples, Peak.  20.4 us (1.0x), Avg.  20.4 us, Total. 20.40 us (0.0%)
+[Performance] Application.Shutdown.GICleanupManagers                                                                                                       :        1 samples, Peak.  2.13 ms (1.0x), Avg.  2.13 ms, Total. 2.131 ms (0.0%)
+[Performance] Application.Shutdown.MenuCleanupClass                                                                                                        :        1 samples, Peak.   175 us (1.0x), Avg.   175 us, Total. 174.7 us (0.0%)
+[Performance] Application.Shutdown.ADBSaveStateBeforeShutdown                                                                                              :        1 samples, Peak.  7.10 us (1.0x), Avg.  7.10 us, Total. 7.100 us (0.0%)
+[Performance] Application.Shutdown.RemoteShutdown                                                                                                          :        1 samples, Peak.   800 ns (1.0x), Avg.   800 ns, Total. 800.0 ns (0.0%)
+[Performance] Application.Shutdown.CleanupVCProvider                                                                                                       :        1 samples, Peak.  10.8 us (1.0x), Avg.  10.8 us, Total. 10.80 us (0.0%)
+[Performance] Application.Shutdown.InputShutdown                                                                                                           :        1 samples, Peak.   600 ns (1.0x), Avg.   600 ns, Total. 600.0 ns (0.0%)
+[Performance] Application.Shutdown.GizmoManagerDestroy                                                                                                     :        1 samples, Peak.   551 us (1.0x), Avg.   551 us, Total. 551.4 us (0.0%)
+[Performance] Application.Shutdown.ProfilerSession                                                                                                         :        1 samples, Peak.   183 us (1.0x), Avg.   183 us, Total. 182.6 us (0.0%)
+[Performance] Application.Shutdown.ReleaseGfxWindowOnAllGUIViews                                                                                           :        1 samples, Peak.   400 ns (1.0x), Avg.   400 ns, Total. 400.0 ns (0.0%)
+[Performance] Application.Shutdown.CleanupEngine                                                                                                           :        1 samples, Peak.   156 ms (1.0x), Avg.   156 ms, Total. 156.0 ms (0.2%)
+[Performance] Application.Shutdown.CleanupAssetDatabase                                                                                                    :        1 samples, Peak.  8.16 ms (1.0x), Avg.  8.16 ms, Total. 8.157 ms (0.0%)
+[Performance] Application.Shutdown.ScriptCompilationCleanUp                                                                                                :        1 samples, Peak.  16.1 ms (1.0x), Avg.  16.1 ms, Total. 16.11 ms (0.0%)
+[Performance] Application.Shutdown.DestroyJobSystem                                                                                                        :        1 samples, Peak.   155 us (1.0x), Avg.   155 us, Total. 155.0 us (0.0%)
+[Performance] Application.Shutdown.CleanupPersistentManager                                                                                                :        1 samples, Peak.  1.10 ms (1.0x), Avg.  1.10 ms, Total. 1.101 ms (0.0%)
+[Performance] Application.Shutdown.CleanupAsyncReadManager                                                                                                 :        1 samples, Peak.   401 us (1.0x), Avg.   401 us, Total. 401.3 us (0.0%)
+[Performance] Application.Shutdown.CleanupProgressBar                                                                                                      :        1 samples, Peak.   300 ns (1.0x), Avg.   300 ns, Total. 300.0 ns (0.0%)
+[Performance] Application.Shutdown.CleanupMono                                                                                                             :        1 samples, Peak.   101 ms (1.0x), Avg.   101 ms, Total. 100.6 ms (0.2%)
+[Performance] Application.Shutdown.CleanupStdConverters                                                                                                    :        1 samples, Peak.  6.10 us (1.0x), Avg.  6.10 us, Total. 6.100 us (0.0%)
+[Performance] Application.Shutdown.UnloadAllPlatformSupportModuleNativeDlls                                                                                :        1 samples, Peak.   500 ns (1.0x), Avg.   500 ns, Total. 500.0 ns (0.0%)
+[Performance] Application.Shutdown.UnloadAllPlatformSupportNativeLibraries                                                                                 :        1 samples, Peak. 0.0 (-nan(ind)x), Avg. 0.0, Total. 0.0 (0.0%)
+[Performance] Application.Shutdown.CleanupAutoDocumentation                                                                                                :        1 samples, Peak.   258 us (1.0x), Avg.   258 us, Total. 257.5 us (0.0%)
+[Performance] Application.Shutdown.ShaderNameManagerDestroy                                                                                                :        1 samples, Peak.  37.9 us (1.0x), Avg.  37.9 us, Total. 37.90 us (0.0%)
+[Performance] Application.Shutdown.CleanupCacheServer                                                                                                      :        1 samples, Peak. 0.0 (-nan(ind)x), Avg. 0.0, Total. 0.0 (0.0%)
+[Performance] Application.Shutdown.Virtualization_Shutdown                                                                                                 :        1 samples, Peak.   300 ns (1.0x), Avg.   300 ns, Total. 300.0 ns (0.0%)
+[Performance] Application.Shutdown.DevConnections                                                                                                          :        1 samples, Peak.   235 us (1.0x), Avg.   235 us, Total. 234.5 us (0.0%)
+Exiting batchmode successfully now!
+Exiting without the bug reporter. Application will terminate with return code 0

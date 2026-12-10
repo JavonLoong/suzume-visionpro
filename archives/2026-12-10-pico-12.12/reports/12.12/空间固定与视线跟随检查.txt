@@ -1,0 +1,42 @@
+PASS placement accepts tracked eye height 0.55 pitch -25
+PASS new placement is centred in current gaze, not at saved height
+PASS placement accepts tracked eye height 0.55 pitch 0
+PASS new placement is centred in current gaze, not at saved height
+PASS placement accepts tracked eye height 0.55 pitch 35
+PASS new placement is centred in current gaze, not at saved height
+PASS placement accepts tracked eye height 1.6 pitch -25
+PASS new placement is centred in current gaze, not at saved height
+PASS placement accepts tracked eye height 1.6 pitch 0
+PASS new placement is centred in current gaze, not at saved height
+PASS placement accepts tracked eye height 1.6 pitch 35
+PASS new placement is centred in current gaze, not at saved height
+PASS starts from a locked landscape
+PASS locked model can enter adjustment
+PASS explicit follow mode hides panel
+PASS follow responds to head translation
+PASS whole model translates with head only in follow mode
+PASS follow responds to turning head
+PASS landscape stays upright while following gaze
+PASS freeze keeps placement for fine adjustment
+PASS frozen placement ignores head movement
+PASS frozen world corners remain unchanged
+PASS follow can be reentered
+PASS undo exits follow instead of being overwritten next frame
+PASS undo restores follow start
+PASS lock completes immediately even when anchor startup never returns
+PASS late anchor corrections never move the locked model
+PASS anchor disagreement is recorded independently of fixed geometry
+PASS locked door corners independent of head at 90
+PASS entire locked landscape stays in world at 90
+PASS locked door corners independent of head at 180
+PASS entire locked landscape stays in world at 180
+PASS locked door corners independent of head at 270
+PASS entire locked landscape stays in world at 270
+PASS settings remain reachable while provider is pending
+PASS B returns from settings without waiting for anchor
+PASS back-side adjustment still works
+PASS right movement works from back side
+PASS right means current viewer right, including behind the model
+PASS all four explicit movement buttons work
+PASS cancel exits adjustment
+PASS cancel restores last locked world pose

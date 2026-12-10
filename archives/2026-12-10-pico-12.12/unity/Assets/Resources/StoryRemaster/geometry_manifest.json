@@ -1,0 +1,75 @@
+{
+  "source": "original interpretive Suzume-inspired setting; newly modeled geometry and baked light",
+  "meshes": [
+    {
+      "mesh": "Bathhouse",
+      "texture": "Bathhouse_baked",
+      "triangles": 3456,
+      "cutout": false,
+      "bake_seconds": 15.1
+    },
+    {
+      "mesh": "Rubble",
+      "texture": "Rubble_baked",
+      "triangles": 2256,
+      "cutout": false,
+      "bake_seconds": 16.2
+    },
+    {
+      "mesh": "Chair",
+      "texture": "Chair_baked",
+      "triangles": 872,
+      "cutout": false,
+      "bake_seconds": 16.1
+    },
+    {
+      "mesh": "DoorFrame",
+      "texture": "DoorFrame_baked",
+      "triangles": 84,
+      "cutout": false,
+      "bake_seconds": 4.4
+    },
+    {
+      "mesh": "DoorLeaf",
+      "texture": "DoorLeaf_baked",
+      "triangles": 268,
+      "cutout": false,
+      "bake_seconds": 16.3
+    },
+    {
+      "mesh": "Landscape",
+      "texture": "Landscape_baked",
+      "triangles": 2720,
+      "cutout": false,
+      "bake_seconds": 4.0
+    },
+    {
+      "mesh": "Hills0",
+      "texture": "Hills0_baked",
+      "triangles": 200,
+      "cutout": false,
+      "bake_seconds": 4.5
+    },
+    {
+      "mesh": "Hills1",
+      "texture": "Hills1_baked",
+      "triangles": 200,
+      "cutout": false,
+      "bake_seconds": 4.7
+    },
+    {
+      "mesh": "Hills2",
+      "texture": "Hills2_baked",
+      "triangles": 200,
+      "cutout": false,
+      "bake_seconds": 4.3
+    },
+    {
+      "mesh": "Reeds",
+      "texture": "Reeds_baked",
+      "triangles": 950,
+      "cutout": false,
+      "bake_seconds": 4.3
+    }
+  ]
+}

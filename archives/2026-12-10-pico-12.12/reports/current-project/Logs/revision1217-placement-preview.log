@@ -1,0 +1,427 @@
+[Licensing::Module] Trying to connect to existing licensing client channel...
+[Licensing::IpcConnector] Channel LicenseClient-15410 doesn't exist
+[Licensing::Module] Successfully launched the LicensingClient (PId: 34668)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-15410" at "2026-12-10T13:36:33.8373435Z"
+[Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 34668, path: "D:/Unity/Editors/2022.3.62f3/Editor/Data/Resources/Licensing/Client/Unity.Licensing.Client.exe")
+[Licensing::Module] LicensingClient has failed validation; ignoring
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.16.2+bdef8f5
+  Session Id:              404e78a08e0f4f99bc9042015176d961
+  Correlation Id:          b08df735e7a7bab9abb744495c08be6a
+  External correlation Id: 7427093266804540571
+  Machine Id:              MZjzN/Me2/a9rNMGwvAIC20/uFQ=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-15410" (connect: 0.85s, validation: 0.06s, handshake: 0.04s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-15410-notifications" at "2026-12-10T13:36:33.9413212Z"
+[Licensing::Module] Connected to LicensingClient (PId: 34668, launch time: 0.03, total connection time: 0.96s)
+[Licensing::Module] Error: Access token is unavailable; failed to update
+[Licensing::Client] Error: Code 500 while processing request (status: Unable to update licenses. Errors: No ULF license found.,Token not found in cache)
+[Licensing::Client] Error: Code 500 while updating license in client (status: Unable to update licenses. Errors: No ULF license found.,Token not found in cache)
+Built from '2022.3/respin/2022.3.62f2-4af31df585-v2' branch; Version is '2022.3.62f3 (96770f904ca7) revision 9860879'; Using compiler version '192829333'; Build Type 'Release'
+OS: 'Windows 11  (10.0.22621) 64bit CoreCountrySpecific' Language: 'zh' Physical Memory: 16159 MB
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] Serial number assigned to: "15669655999063-UnityPersXXXX"
+BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1, IsPro: 0
+[Licensing::Client] Successfully resolved entitlement details
+
+COMMAND LINE ARGUMENTS:
+D:\Unity\Editors\2022.3.62f3\Editor\Unity.exe
+-batchmode
+-nographics
+-nosound
+-quit
+-projectPath
+D:/suzume-picounity-1212
+-executeMethod
+ModelPlacementPreviewCheck.Run
+-logFile
+D:/suzume-picounity-1212/Logs/revision1217-placement-preview.log
+Successfully changed project path to: D:/suzume-picounity-1212
+D:/suzume-picounity-1212
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=33554432"
+    "memorysetup-bucket-allocator-block-count=8"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=33554432"
+    "memorysetup-profiler-bucket-allocator-block-count=8"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=16777216"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-temp-allocator-size-preload-manager=33554432"
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gfx=262144"
+Player connection [9760]  Target information:
+
+Player connection [9760]  * "[IP] 172.20.208.1 [Port] 55504 [Flags] 2 [Guid] 1383022653 [EditorId] 1383022653 [Version] 1048832 [Id] WindowsEditor(7,Áú¸ç±¦±¾) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [9760]  * "[IP] 100.124.96.7 [Port] 55504 [Flags] 2 [Guid] 1383022653 [EditorId] 1383022653 [Version] 1048832 [Id] WindowsEditor(7,Áú¸ç±¦±¾) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [9760]  * "[IP] 183.173.52.178 [Port] 55504 [Flags] 2 [Guid] 1383022653 [EditorId] 1383022653 [Version] 1048832 [Id] WindowsEditor(7,Áú¸ç±¦±¾) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [9760] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [9760] Host joined alternative multi-casting on [225.0.0.222:34997]...
+Input System module state changed to: Initialized.
+[PhysX] Initialized MultithreadedTaskDispatcher with 24 workers.
+[Package Manager] UpmClient::Connect -- Connected to IPC stream "Upm-34224" after 0.3 seconds.
+[Package Manager] Restoring resolved packages state from cache
+[Licensing::Client] Successfully resolved entitlement details
+[Package Manager] Registered 37 packages:
+  Packages from [https://packages.unity.com]:
+    com.unity.xr.management@4.5.0 (location: D:\suzume-picounity-1212\Library\PackageCache\com.unity.xr.management@4.5.0)
+    com.unity.xr.openxr@1.11.0 (location: D:\suzume-picounity-1212\Library\PackageCache\com.unity.xr.openxr@1.11.0)
+    com.unity.xr.core-utils@2.3.0 (location: D:\suzume-picounity-1212\Library\PackageCache\com.unity.xr.core-utils@2.3.0)
+    com.unity.xr.interaction.toolkit@2.5.4 (location: D:\suzume-picounity-1212\Library\PackageCache\com.unity.xr.interaction.toolkit@2.5.4)
+    com.unity.textmeshpro@3.0.9 (location: D:\suzume-picounity-1212\Library\PackageCache\com.unity.textmeshpro@3.0.9)
+    com.unity.burst@1.8.21 (location: D:\suzume-picounity-1212\Library\PackageCache\com.unity.burst@1.8.21)
+    com.unity.inputsystem@1.14.0 (location: D:\suzume-picounity-1212\Library\PackageCache\com.unity.inputsystem@1.14.0)
+    com.unity.mathematics@1.2.6 (location: D:\suzume-picounity-1212\Library\PackageCache\com.unity.mathematics@1.2.6)
+    com.unity.xr.legacyinputhelpers@2.1.12 (location: D:\suzume-picounity-1212\Library\PackageCache\com.unity.xr.legacyinputhelpers@2.1.12)
+    com.unity.searcher@4.9.2 (location: D:\suzume-picounity-1212\Library\PackageCache\com.unity.searcher@4.9.2)
+  Built-in packages:
+    com.unity.render-pipelines.universal@14.0.12 (location: D:\suzume-picounity-1212\Library\PackageCache\com.unity.render-pipelines.universal@14.0.12)
+    com.unity.ugui@1.0.0 (location: D:\suzume-picounity-1212\Library\PackageCache\com.unity.ugui@1.0.0)
+    com.unity.modules.androidjni@1.0.0 (location: D:\suzume-picounity-1212\Library\PackageCache\com.unity.modules.androidjni@1.0.0)
+    com.unity.modules.animation@1.0.0 (location: D:\suzume-picounity-1212\Library\PackageCache\com.unity.modules.animation@1.0.0)
+    com.unity.modules.assetbundle@1.0.0 (location: D:\suzume-picounity-1212\Library\PackageCache\com.unity.modules.assetbundle@1.0.0)
+    com.unity.modules.audio@1.0.0 (location: D:\suzume-picounity-1212\Library\PackageCache\com.unity.modules.audio@1.0.0)
+    com.unity.modules.imageconversion@1.0.0 (location: D:\suzume-picounity-1212\Library\PackageCache\com.unity.modules.imageconversion@1.0.0)
+    com.unity.modules.imgui@1.0.0 (location: D:\suzume-picounity-1212\Library\PackageCache\com.unity.modules.imgui@1.0.0)
+    com.unity.modules.jsonserialize@1.0.0 (location: D:\suzume-picounity-1212\Library\PackageCache\com.unity.modules.jsonserialize@1.0.0)
+    com.unity.modules.particlesystem@1.0.0 (location: D:\suzume-picounity-1212\Library\PackageCache\com.unity.modules.particlesystem@1.0.0)
+    com.unity.modules.physics@1.0.0 (location: D:\suzume-picounity-1212\Library\PackageCache\com.unity.modules.physics@1.0.0)
+    com.unity.modules.physics2d@1.0.0 (location: D:\suzume-picounity-1212\Library\PackageCache\com.unity.modules.physics2d@1.0.0)
+    com.unity.modules.tilemap@1.0.0 (location: D:\suzume-picounity-1212\Library\PackageCache\com.unity.modules.tilemap@1.0.0)
+    com.unity.modules.ui@1.0.0 (location: D:\suzume-picounity-1212\Library\PackageCache\com.unity.modules.ui@1.0.0)
+    com.unity.modules.unitywebrequest@1.0.0 (location: D:\suzume-picounity-1212\Library\PackageCache\com.unity.modules.unitywebrequest@1.0.0)
+    com.unity.modules.unitywebrequesttexture@1.0.0 (location: D:\suzume-picounity-1212\Library\PackageCache\com.unity.modules.unitywebrequesttexture@1.0.0)
+    com.unity.modules.video@1.0.0 (location: D:\suzume-picounity-1212\Library\PackageCache\com.unity.modules.video@1.0.0)
+    com.unity.modules.vr@1.0.0 (location: D:\suzume-picounity-1212\Library\PackageCache\com.unity.modules.vr@1.0.0)
+    com.unity.modules.xr@1.0.0 (location: D:\suzume-picounity-1212\Library\PackageCache\com.unity.modules.xr@1.0.0)
+    com.unity.modules.subsystems@1.0.0 (location: D:\suzume-picounity-1212\Library\PackageCache\com.unity.modules.subsystems@1.0.0)
+    com.unity.render-pipelines.core@14.0.12 (location: D:\suzume-picounity-1212\Library\PackageCache\com.unity.render-pipelines.core@14.0.12)
+    com.unity.shadergraph@14.0.12 (location: D:\suzume-picounity-1212\Library\PackageCache\com.unity.shadergraph@14.0.12)
+    com.unity.render-pipelines.universal-config@14.0.10 (location: D:\suzume-picounity-1212\Library\PackageCache\com.unity.render-pipelines.universal-config@14.0.10)
+    com.unity.modules.uielements@1.0.0 (location: D:\suzume-picounity-1212\Library\PackageCache\com.unity.modules.uielements@1.0.0)
+    com.unity.modules.terrain@1.0.0 (location: D:\suzume-picounity-1212\Library\PackageCache\com.unity.modules.terrain@1.0.0)
+  Embedded packages:
+    com.unity.barracuda@file:D:\suzume-picounity-1212\Packages\com.unity.barracuda (location: D:\suzume-picounity-1212\Packages\com.unity.barracuda)
+    com.unity.xr.picoxr@file:D:\suzume-picounity-1212\Packages\com.unity.xr.picoxr (location: D:\suzume-picounity-1212\Packages\com.unity.xr.picoxr)
+[Subsystems] Looking for new subsystems at path D:\suzume-picounity-1212\Library\PackageCache\com.unity.xr.openxr@1.11.0
+[Subsystems] Novel subsystem found at Library/PackageCache/com.unity.xr.openxr@1.11.0/Runtime/UnitySubsystemsManifest.json
+[Subsystems] Discovering subsystems at path D:/Unity/Editors/2022.3.62f3/Editor/Data/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path D:/suzume-picounity-1212/Assets
+[Subsystems] Discovering subsystems at path D:\suzume-picounity-1212\Library\PackageCache\com.unity.xr.openxr@1.11.0
+[Subsystems] No descriptors matched for  examples in Library/PackageCache/com.unity.xr.openxr@1.11.0/Runtime/UnitySubsystemsManifest.json.
+[Subsystems] 1 'inputs' descriptors matched in Library/PackageCache/com.unity.xr.openxr@1.11.0/Runtime/UnitySubsystemsManifest.json
+[Subsystems] 1 'displays' descriptors matched in Library/PackageCache/com.unity.xr.openxr@1.11.0/Runtime/UnitySubsystemsManifest.json
+[Subsystems] No descriptors matched for  meshings in Library/PackageCache/com.unity.xr.openxr@1.11.0/Runtime/UnitySubsystemsManifest.json.
+[Subsystems] Discovering subsystems at path D:\suzume-picounity-1212\Packages\com.unity.xr.picoxr
+[Subsystems] No descriptors matched for  examples in Packages/com.unity.xr.picoxr/Runtime/UnitySubsystemsManifest.json.
+[Subsystems] 1 'inputs' descriptors matched in Packages/com.unity.xr.picoxr/Runtime/UnitySubsystemsManifest.json
+[Subsystems] 1 'displays' descriptors matched in Packages/com.unity.xr.picoxr/Runtime/UnitySubsystemsManifest.json
+[Subsystems] 1 'meshings' descriptors matched in Packages/com.unity.xr.picoxr/Runtime/UnitySubsystemsManifest.json
+Package Manager log level set to [2]
+[Package Manager] Done registering packages in 0.46 seconds
+[Licensing::Client] Successfully resolved entitlement details
+Refreshing native plugins compatible for Editor in 66.35 ms, found 17 plugins.
+Preloading 3 native plugins for Editor in 8.96 ms.
+Initialize engine version: 2022.3.62f3 (96770f904ca7)
+[Subsystems] Discovering subsystems at path D:/Unity/Editors/2022.3.62f3/Editor/Data/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path D:/suzume-picounity-1212/Assets
+[Subsystems] Discovering subsystems at path D:\suzume-picounity-1212\Library\PackageCache\com.unity.xr.openxr@1.11.0
+[Subsystems] No descriptors matched for  examples in Library/PackageCache/com.unity.xr.openxr@1.11.0/Runtime/UnitySubsystemsManifest.json.
+[Subsystems] 1 'inputs' descriptors matched in Library/PackageCache/com.unity.xr.openxr@1.11.0/Runtime/UnitySubsystemsManifest.json
+[Subsystems] 1 'displays' descriptors matched in Library/PackageCache/com.unity.xr.openxr@1.11.0/Runtime/UnitySubsystemsManifest.json
+[Subsystems] No descriptors matched for  meshings in Library/PackageCache/com.unity.xr.openxr@1.11.0/Runtime/UnitySubsystemsManifest.json.
+[Subsystems] Discovering subsystems at path D:\suzume-picounity-1212\Packages\com.unity.xr.picoxr
+[Subsystems] No descriptors matched for  examples in Packages/com.unity.xr.picoxr/Runtime/UnitySubsystemsManifest.json.
+[Subsystems] 1 'inputs' descriptors matched in Packages/com.unity.xr.picoxr/Runtime/UnitySubsystemsManifest.json
+[Subsystems] 1 'displays' descriptors matched in Packages/com.unity.xr.picoxr/Runtime/UnitySubsystemsManifest.json
+[Subsystems] 1 'meshings' descriptors matched in Packages/com.unity.xr.picoxr/Runtime/UnitySubsystemsManifest.json
+Forcing GfxDevice: Null
+GfxDevice: creating device client; threaded=0; jobified=0
+NullGfxDevice:
+    Version:  NULL 1.0 [1.0]
+    Renderer: Null Device
+    Vendor:   Unity Technologies
+[Licensing::Client] Successfully resolved entitlement details
+Initialize mono
+Mono path[0] = 'D:/Unity/Editors/2022.3.62f3/Editor/Data/Managed'
+Mono path[1] = 'D:/Unity/Editors/2022.3.62f3/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
+Mono config path = 'D:/Unity/Editors/2022.3.62f3/Editor/Data/MonoBleedingEdge/etc'
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56224
+Using cacheserver namespaces - metadata:defaultmetadata, artifacts:defaultartifacts
+Using cacheserver namespaces - metadata:defaultmetadata, artifacts:defaultartifacts
+ImportWorker Server TCP listen port: 0
+Begin MonoManager ReloadAssembly
+Registering precompiled unity dll's ...
+Register platform support module: D:/Unity/Editors/2022.3.62f3/Editor/Data/PlaybackEngines/AndroidPlayer/UnityEditor.Android.Extensions.dll
+Register platform support module: D:/Unity/Editors/2022.3.62f3/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
+Registered in 0.015568 seconds.
+- Loaded All Assemblies, in  0.297 seconds
+Native extension for WindowsStandalone target not found
+Native extension for Android target not found
+Android Extension - Scanning For ADB Devices 2410 ms
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in  2.597 seconds
+Domain Reload Profiling: 2892ms
+	BeginReloadAssembly (107ms)
+		ExecutionOrderSort (0ms)
+		DisableScriptedObjects (0ms)
+		BackupInstance (0ms)
+		ReleaseScriptingObjects (0ms)
+		CreateAndSetChildDomain (0ms)
+	RebuildCommonClasses (22ms)
+	RebuildNativeTypeToScriptingClass (6ms)
+	initialDomainReloadingComplete (55ms)
+	LoadAllAssembliesAndSetupDomain (104ms)
+		LoadAssemblies (105ms)
+		RebuildTransferFunctionScriptingTraits (0ms)
+		AnalyzeDomain (102ms)
+			TypeCache.Refresh (101ms)
+				TypeCache.ScanAssembly (88ms)
+			ScanForSourceGeneratedMonoScriptInfo (0ms)
+			ResolveRequiredComponents (0ms)
+	FinalizeReload (2597ms)
+		ReleaseScriptCaches (0ms)
+		RebuildScriptCaches (0ms)
+		SetupLoadedEditorAssemblies (2569ms)
+			LogAssemblyErrors (0ms)
+			InitializePlatformSupportModulesInManaged (2467ms)
+			SetLoadedEditorAssemblies (3ms)
+			RefreshPlugins (0ms)
+			BeforeProcessingInitializeOnLoad (1ms)
+			ProcessInitializeOnLoadAttributes (65ms)
+			ProcessInitializeOnLoadMethodAttributes (31ms)
+			AfterProcessingInitializeOnLoad (0ms)
+			EditorAssembliesLoaded (0ms)
+		ExecutionOrderSort2 (0ms)
+		AwakeInstancesAfterBackupRestoration (0ms)
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Client] Successfully resolved entitlement details
+Application.AssetDatabase Initial Refresh Start
+Starting: D:\Unity\Editors\2022.3.62f3\Editor\Data\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1300b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
+WorkingDir: D:/suzume-picounity-1212
+DisplayProgressbar: Compiling Scripts
+ExitCode: 0 Duration: 0s475ms
+[583/767    0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+*** Tundra build success (0.41 seconds), 1 items updated, 767 evaluated
+AssetDatabase: script compilation time: 0.968255s
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.489 seconds
+Refreshing native plugins compatible for Editor in 19.95 ms, found 17 plugins.
+Preloading 3 native plugins for Editor in 0.15 ms.
+Refreshing native plugins compatible for Editor in 21.83 ms, found 17 plugins.
+Native extension for WindowsStandalone target not found
+Native extension for Android target not found
+PXRLog [Build Check]RegisterBuildPlayerHandler,Already Do not show: False
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Unity.XR.PXR.Editor.PXR_SDKBuildCheck:.cctor () (at ./Packages/com.unity.xr.picoxr/Editor/PXR_SDKBuildCheck.cs:31)
+System.Runtime.CompilerServices.RuntimeHelpers:RunClassConstructor (System.RuntimeTypeHandle)
+UnityEditor.EditorAssemblies:ProcessInitializeOnLoadAttributes (System.Type[])
+
+(Filename: ./Packages/com.unity.xr.picoxr/Editor/PXR_SDKBuildCheck.cs Line: 31)
+
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in  1.939 seconds
+Domain Reload Profiling: 2421ms
+	BeginReloadAssembly (114ms)
+		ExecutionOrderSort (0ms)
+		DisableScriptedObjects (3ms)
+		BackupInstance (0ms)
+		ReleaseScriptingObjects (0ms)
+		CreateAndSetChildDomain (19ms)
+	RebuildCommonClasses (22ms)
+	RebuildNativeTypeToScriptingClass (7ms)
+	initialDomainReloadingComplete (25ms)
+	LoadAllAssembliesAndSetupDomain (314ms)
+		LoadAssemblies (287ms)
+		RebuildTransferFunctionScriptingTraits (0ms)
+		AnalyzeDomain (98ms)
+			TypeCache.Refresh (73ms)
+				TypeCache.ScanAssembly (64ms)
+			ScanForSourceGeneratedMonoScriptInfo (16ms)
+			ResolveRequiredComponents (7ms)
+	FinalizeReload (1940ms)
+		ReleaseScriptCaches (0ms)
+		RebuildScriptCaches (0ms)
+		SetupLoadedEditorAssemblies (1833ms)
+			LogAssemblyErrors (0ms)
+			InitializePlatformSupportModulesInManaged (17ms)
+			SetLoadedEditorAssemblies (3ms)
+			RefreshPlugins (0ms)
+			BeforeProcessingInitializeOnLoad (62ms)
+			ProcessInitializeOnLoadAttributes (1621ms)
+			ProcessInitializeOnLoadMethodAttributes (120ms)
+			AfterProcessingInitializeOnLoad (10ms)
+			EditorAssembliesLoaded (0ms)
+		ExecutionOrderSort2 (0ms)
+		AwakeInstancesAfterBackupRestoration (7ms)
+Asset Pipeline Refresh (id=cf0f3ab34ba1264438c16bf1f6311caf): Total: 5.678 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+	Summary:
+		Imports: total=0 (actual=0, local cache=0, cache server=0)
+		Asset DB Process Time: managed=0 ms, native=2083 ms
+		Asset DB Callback time: managed=10 ms, native=1 ms
+		Scripting: domain reloads=1, domain reload time=2567 ms, compile time=970 ms, other=45 ms
+		Project Asset Count: scripts=5085, non-scripts=2216
+		Asset File Changes: new=0, changed=0, moved=0, deleted=0
+		Scan Filter Count: 0
+	InvokeBeforeRefreshCallbacks: 1.603ms
+	ApplyChangesToAssetFolders: 0.032ms
+	Scan: 121.304ms
+	OnSourceAssetsModified: 0.002ms
+	GetAllGuidsForCategorization: 0.571ms
+	CategorizeAssets: 83.130ms
+	ImportOutOfDateAssets: 2037.836ms (1051.944ms without children)
+		CompileScripts: 969.685ms
+		ReloadNativeAssets: 0.006ms
+		UnloadImportedAssets: 14.115ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 1.230ms
+		InitializingProgressBar: 0.002ms
+		PostProcessAllAssetNotificationsAddChangedAssets: 0.000ms
+		OnDemandSchedulerStart: 0.854ms
+	PostProcessAllAssets: 10.113ms
+	GatherAllCurrentPrimaryArtifactRevisions: 0.001ms
+	UnloadStreamsBegin: 0.601ms
+	PersistCurrentRevisions: 0.242ms
+	UnloadStreamsEnd: 0.053ms
+	GenerateScriptTypeHashes: 1.910ms
+	Untracked: 3422.345ms
+Application.AssetDatabase Initial Refresh End
+Shader Hidden/ProbeVolume/VoxelizeScene is not supported: GPU does not support conservative rasterization
+Shader Hidden/ProbeVolume/VoxelizeScene is not supported: GPU does not support conservative rasterization
+Scanning for USB devices : 1.751ms
+Initializing Unity extensions:
+[Licensing::Client] Successfully resolved entitlement details
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+[MODES] Loading mode Default (0) for mode-current-id-12.12
+[PhysX] Initialized MultithreadedTaskDispatcher with 24 workers.
+ProgressiveSceneManager::Cancel()
+Unloading 109 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 237 unused Assets / (7.1 MB). Loaded Objects now: 4616.
+Memory consumption went from 162.5 MB to 155.3 MB.
+Total: 5.405900 ms (FindLiveObjects: 0.170300 ms CreateObjectMapping: 0.062300 ms MarkObjects: 3.377100 ms  DeleteObjects: 1.795500 ms)
+
+Start importing ProjectSettings/ProjectSettings.asset using Guid(00000000000000004000000000000000) Importer(-1,00000000000000000000000000000000) [PhysX] Initialized MultithreadedTaskDispatcher with 24 workers.
+ -> (artifact id: 'ff9d2804664afad4a31776ef20e61794') in 0.005993 seconds
+Refreshing native plugins compatible for Editor in 20.34 ms, found 17 plugins.
+Preloading 3 native plugins for Editor in 0.15 ms.
+Asset Pipeline Refresh (id=1bd8d7c835b03c14bb9a69a7a6260b56): Total: 0.106 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Opening scene 'Assets/Scenes/SuzumePortal.unity'
+[PhysX] Initialized MultithreadedTaskDispatcher with 24 workers.
+Unloading 83 Unused Serialized files (Serialized files now loaded: 0)
+Loaded scene 'Assets/Scenes/SuzumePortal.unity'
+	Deserialize:            8.794 ms
+	Integration:            406.498 ms
+	Integration of assets:  26.965 ms
+	Thread Wait Time:       0.017 ms
+	Total Operation Time:   442.274 ms
+Unloading 412 unused Assets / (83.0 KB). Loaded Objects now: 5484.
+Memory consumption went from 218.8 MB to 218.8 MB.
+Total: 3.831100 ms (FindLiveObjects: 0.297200 ms CreateObjectMapping: 0.112700 ms MarkObjects: 3.253600 ms  DeleteObjects: 0.167100 ms)
+
+Instantiating material due to calling renderer.material during edit mode. This will leak materials into the scene. You most likely want to use renderer.sharedMaterial instead.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Renderer:get_material ()
+DoorCornerMarker:Start () (at Assets/Scripts/DoorCornerMarker.cs:120)
+System.Reflection.RuntimeMethodInfo:Invoke (object,System.Reflection.BindingFlags,System.Reflection.Binder,object[],System.Globalization.CultureInfo)
+System.Reflection.MethodBase:Invoke (object,object[])
+ModelPlacementPreviewCheck:Call (object,string) (at Assets/Editor/ModelPlacementPreviewCheck.cs:17)
+ModelPlacementPreviewCheck:Run () (at Assets/Editor/ModelPlacementPreviewCheck.cs:66)
+
+[Assets/Scripts/DoorCornerMarker.cs line 120]
+
+[DoorCorner] initialized Ready; left X enters manual placement
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+DoorCornerMarker:Start () (at Assets/Scripts/DoorCornerMarker.cs:129)
+System.Reflection.RuntimeMethodInfo:Invoke (object,System.Reflection.BindingFlags,System.Reflection.Binder,object[],System.Globalization.CultureInfo)
+System.Reflection.MethodBase:Invoke (object,object[])
+ModelPlacementPreviewCheck:Call (object,string) (at Assets/Editor/ModelPlacementPreviewCheck.cs:17)
+ModelPlacementPreviewCheck:Run () (at Assets/Editor/ModelPlacementPreviewCheck.cs:66)
+
+(Filename: Assets/Scripts/DoorCornerMarker.cs Line: 129)
+
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.06 seconds
+[DoorCorner] four-corner calibration started; two rays per corner
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+DoorCornerMarker:Begin () (at Assets/Scripts/DoorCornerMarker.cs:331)
+DoorCornerMarker:PlaceFixedFrame (UnityEngine.Ray) (at Assets/Scripts/DoorCornerMarker.cs:499)
+PortalSettingsPanel:DispatchStep (string,UnityEngine.Ray,int) (at Assets/Scripts/PortalSettingsPanel.cs:245)
+PortalSettingsPanel:Dispatch (string,UnityEngine.Ray) (at Assets/Scripts/PortalSettingsPanel.cs:216)
+ModelPlacementPreviewCheck:Run () (at Assets/Editor/ModelPlacementPreviewCheck.cs:72)
+
+(Filename: Assets/Scripts/DoorCornerMarker.cs Line: 331)
+
+[SimplePanel] action=placeFrame accepted=True
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+PortalSettingsPanel:DispatchStep (string,UnityEngine.Ray,int) (at Assets/Scripts/PortalSettingsPanel.cs:273)
+PortalSettingsPanel:Dispatch (string,UnityEngine.Ray) (at Assets/Scripts/PortalSettingsPanel.cs:216)
+ModelPlacementPreviewCheck:Run () (at Assets/Editor/ModelPlacementPreviewCheck.cs:72)
+
+(Filename: Assets/Scripts/PortalSettingsPanel.cs Line: 273)
+
+Received signal SIGSEGV
+Obtained 31 stack frames
+0x00007ff7803d8b38 (Unity) GfxDeviceClient::DrawSharedGeometryJobs
+0x00007ff77fd1bc83 (Unity) DrawUtil::DrawLineOrTrailFromNodeQueue<0>
+0x00007ff77fc0f857 (Unity) BatchRenderer::RenderBatch
+0x00007ff77fc0b7c0 (Unity) ForwardRenderLoopJob
+0x00007ff7800e1a93 (Unity) GfxDevice::ExecuteAsync
+0x00007ff7803d9f9e (Unity) GfxDeviceClient::ExecuteAsync
+0x00007ff77fc136e2 (Unity) ForwardShaderRenderLoop::StartRenderJobs
+0x00007ff77fc0e61c (Unity) ForwardShaderRenderLoop::PerformRendering
+0x00007ff77fc0a727 (Unity) DoForwardShaderRenderLoop
+0x00007ff77fbfa6bc (Unity) DoRenderLoop
+0x00007ff77fbb75df (Unity) Camera::DoRender
+0x00007ff77fbb6b07 (Unity) Camera::CustomRender
+0x00007ff77fbcd22d (Unity) Camera::StandaloneCustomRender
+0x00007ff77fbcd3db (Unity) Camera::StandaloneRender
+0x00007ff77fbc41c9 (Unity) CameraScripting::Render
+0x00007ff77f17070b (Unity) Camera_CUSTOM_Render
+0x000001db62b95311 (Mono JIT Code) (wrapper managed-to-native) UnityEngine.Camera:Render (UnityEngine.Camera)
+0x000001db62b929bb (Mono JIT Code) ModelPlacementPreviewCheck:Capture (UnityEngine.Camera,string) (at D:/suzume-picounity-1212/Assets/Editor/ModelPlacementPreviewCheck.cs:22)
+0x000001dae2ae3c1b (Mono JIT Code) ModelPlacementPreviewCheck:Run () (at D:/suzume-picounity-1212/Assets/Editor/ModelPlacementPreviewCheck.cs:78)
+0x000001da892da8e5 (Mono JIT Code) (wrapper runtime-invoke) object:runtime_invoke_void (object,intptr,intptr,intptr)
+0x00007ffab2cc4b7e (mono-2.0-bdwgc) mono_jit_runtime_invoke (at C:/build/output/Unity-Technologies/mono/mono/mini/mini-runtime.c:3445)
+0x00007ffab2bfd204 (mono-2.0-bdwgc) do_runtime_invoke (at C:/build/output/Unity-Technologies/mono/mono/metadata/object.c:3068)
+0x00007ffab2bfd37c (mono-2.0-bdwgc) mono_runtime_invoke (at C:/build/output/Unity-Technologies/mono/mono/metadata/object.c:3115)
+0x00007ff7801d2424 (Unity) scripting_method_invoke
+0x00007ff7801aed54 (Unity) ScriptingInvocation::Invoke
+0x00007ff780e12d63 (Unity) Application::ParseARGVCommands
+0x00007ff780e085b3 (Unity) Application::FinishLoadingProject
+0x00007ff781289049 (Unity) WinMain
+0x00007ff78264b3ee (Unity) __scrt_common_main_seh
+0x00007ffb7239259d (KERNEL32) BaseThreadInitThunk
+0x00007ffb73acaf38 (ntdll) RtlUserThreadStart
+
