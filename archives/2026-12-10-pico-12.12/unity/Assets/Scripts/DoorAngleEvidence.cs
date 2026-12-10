@@ -23,7 +23,7 @@ public sealed class DoorAngleEvidence
     int count,calCount,mode,revision,consistent,visualConsistent;string address="";
     bool left,toward,contextSet,pending,candidate;
     float hinge,depth,candidateOffset,candidateTime,referencePosition,referenceAngle;
-    float calibratedBias,referenceBias,lastAcceptedVisionTime=-1,disputeStartTime=-1;
+    float calibratedBias,referenceBias,lastAcceptedVisionTime=-1,disputeStartTime=-1,lastDisputeTime=-1;
     public string State {get;private set;}="not_locked";
     public int Generation {get;private set;}
     public bool HasReference {get;private set;}
@@ -37,7 +37,7 @@ public sealed class DoorAngleEvidence
     public int ConsecutiveDisputeCount {get;private set;}
     string visionGate="waiting";
     public bool HasPositionMode=>mode>=1&&mode<=4&&!string.IsNullOrEmpty(address);
-    float DegreesPerTick=>(mode<3?270f:180f)/2000f*((mode==1||mode==3)?1:-1)*-1;
+    float DegreesPerTick=>(mode<3?270f:180f)/2000f*((mode==1||mode==3)?1:-1)*(DoorMotionSettings.Clockwise?1f:-1f);
     static bool Finite(float value)=>!float.IsNaN(value)&&!float.IsInfinity(value);
     static float Clamp(float value,float min,float max)=>value<min?min:value>max?max:value;
 
@@ -53,7 +53,7 @@ public sealed class DoorAngleEvidence
     {
         Generation++;count=calCount=consistent=visualConsistent=ConsecutiveDisputeCount=0;
         HasReference=ReferenceDisputed=candidate=pending=false;
-        ReferenceTime=VisionTime=lastAcceptedVisionTime=disputeStartTime=-1;VisionAccepted=false;
+        ReferenceTime=VisionTime=lastAcceptedVisionTime=disputeStartTime=lastDisputeTime=-1;VisionAccepted=false;
         Residual=BiasDegrees=calibratedBias=referenceBias=0;State=reason;
     }
     public bool ObservePosition(float receivedAt,int position)
@@ -76,6 +76,10 @@ public sealed class DoorAngleEvidence
         if(now<receivedAt||now-receivedAt>ServoFreshSeconds)return false;
         angle=calAngles[calCount-1]+calibratedBias;
         return Finite(angle);
+    }
+    public void ResetCalibratedChannel()
+    {
+        calCount=0;calibratedBias=0f;BiasDegrees=HasReference?referenceBias:0f;
     }
     static bool TrySampleBuffer(float[] ts,float[] vals,int n,float capturedAt,float minVal,float maxVal,out float value)
     {
@@ -136,6 +140,10 @@ public sealed class DoorAngleEvidence
     public bool SubmitVision(float capturedAt,float angle,bool accepted,string gate,float now)
     {
         if(!Finite(now)||!Finite(capturedAt)||capturedAt<0||capturedAt>now||capturedAt<=VisionTime)return false;
+        if(lastAcceptedVisionTime>=0&&(capturedAt<lastAcceptedVisionTime||capturedAt-lastAcceptedVisionTime>VisionProcessFreshSeconds))
+        {
+            ConsecutiveDisputeCount=0;ReferenceDisputed=false;disputeStartTime=lastDisputeTime=-1;
+        }
         bool consecutive=VisionAccepted&&capturedAt-VisionTime<=ConsecutiveVisionGapSeconds;
         VisionTime=capturedAt;VisionAngle=angle;VisionAccepted=accepted&&Finite(angle)&&angle>=0&&angle<=120;visionGate=accepted&&!VisionAccepted?"invalid_visual_angle":gate;
         if(VisionAccepted)lastAcceptedVisionTime=capturedAt;
@@ -151,14 +159,14 @@ public sealed class DoorAngleEvidence
     public bool VisionOverride(float now,out float angle,out float capturedAt)
     {
         angle=0;capturedAt=-1;
-        if(!contextSet||revision<0||!VisionAccepted||ConsecutiveDisputeCount<OverrideDisputeFrames||disputeStartTime<0||lastAcceptedVisionTime-disputeStartTime<OverrideMinSpanSeconds||!Finite(now)||now<lastAcceptedVisionTime||now-lastAcceptedVisionTime>IndependentVisionFreshSeconds)return false;
-        angle=VisionAngle;capturedAt=lastAcceptedVisionTime;return true;
+        if(!contextSet||revision<0||!VisionAccepted||State!="vision_override"||ConsecutiveDisputeCount<OverrideDisputeFrames||disputeStartTime<0||lastDisputeTime<0||lastDisputeTime-disputeStartTime<OverrideMinSpanSeconds||!Finite(now)||now<lastDisputeTime||now-lastDisputeTime>IndependentVisionFreshSeconds)return false;
+        angle=VisionAngle;capturedAt=lastDisputeTime;return true;
     }
     public bool VisionFresh(float now,float maxAge=VisionProcessFreshSeconds)
         =>VisionAccepted&&Finite(now)&&VisionTime>=0&&now>=VisionTime&&now-VisionTime<=maxAge;
     public void InvalidateVision(string reason)
     {
-        Generation++;visualConsistent=0;VisionAccepted=false;ConsecutiveDisputeCount=0;ReferenceDisputed=false;lastAcceptedVisionTime=disputeStartTime=-1;Reject(reason);
+        Generation++;visualConsistent=0;VisionAccepted=false;ConsecutiveDisputeCount=0;ReferenceDisputed=false;lastAcceptedVisionTime=disputeStartTime=lastDisputeTime=-1;Reject(reason);
     }
     public void Reject(string reason){pending=candidate=false;consistent=0;State=reason;}
     static bool IsQuasiStationary(float[] ts,float[] vals,int n,float atTime,float scaleToDeg)
@@ -219,11 +227,11 @@ public sealed class DoorAngleEvidence
         if(!Finite(now))return;
         if(lastAcceptedVisionTime>=0&&(now<lastAcceptedVisionTime||now-lastAcceptedVisionTime>VisionProcessFreshSeconds))
         {
-            ConsecutiveDisputeCount=0;ReferenceDisputed=false;disputeStartTime=-1;
+            ConsecutiveDisputeCount=0;ReferenceDisputed=false;disputeStartTime=lastDisputeTime=-1;
         }
         if(VisionTime>=0&&(now<VisionTime||now-VisionTime>VisionProcessFreshSeconds))
         {
-            ConsecutiveDisputeCount=0;ReferenceDisputed=false;disputeStartTime=-1;
+            ConsecutiveDisputeCount=0;ReferenceDisputed=false;disputeStartTime=lastDisputeTime=-1;
             Reject("image_stale");return;
         }
         if(!pending)return;
@@ -237,12 +245,13 @@ public sealed class DoorAngleEvidence
                 {
                     ReferenceDisputed=true;
                     if(ConsecutiveDisputeCount==0)disputeStartTime=VisionTime;
+                    lastDisputeTime=VisionTime;
                     ConsecutiveDisputeCount++;pending=false;
-                    bool overrideReady=ConsecutiveDisputeCount>=OverrideDisputeFrames&&disputeStartTime>=0&&VisionTime-disputeStartTime>=OverrideMinSpanSeconds;
+                    bool overrideReady=ConsecutiveDisputeCount>=OverrideDisputeFrames&&disputeStartTime>=0&&lastDisputeTime-disputeStartTime>=OverrideMinSpanSeconds;
                     State=overrideReady?"vision_override":"disagree";
                     return;
                 }
-                ConsecutiveDisputeCount=0;ReferenceDisputed=false;disputeStartTime=-1;
+                ConsecutiveDisputeCount=0;ReferenceDisputed=false;disputeStartTime=lastDisputeTime=-1;
                 UpdateQuasiStationaryBias(VisionTime,VisionAngle);
             }
             Reject("position_unavailable");return;
@@ -262,7 +271,7 @@ public sealed class DoorAngleEvidence
             {
                 referencePosition=atCapture;referenceAngle=atCapture*DegreesPerTick+(offset+candidateOffset)*.5f;
                 ReferenceTime=VisionTime;HasReference=true;candidate=false;consistent=0;referenceBias=0f;
-                ConsecutiveDisputeCount=0;ReferenceDisputed=false;disputeStartTime=-1;State="aligned";
+                ConsecutiveDisputeCount=0;ReferenceDisputed=false;disputeStartTime=lastDisputeTime=-1;State="aligned";
             }
             else{candidate=true;candidateOffset=offset;candidateTime=VisionTime;State="aligning";}
             return;
@@ -274,15 +283,16 @@ public sealed class DoorAngleEvidence
             if(Math.Abs(Residual)>LargeDisputeThresholdDegrees)
             {
                 if(ConsecutiveDisputeCount==0)disputeStartTime=VisionTime;
+                lastDisputeTime=VisionTime;
                 ConsecutiveDisputeCount++;
-                bool overrideReady=ConsecutiveDisputeCount>=OverrideDisputeFrames&&disputeStartTime>=0&&VisionTime-disputeStartTime>=OverrideMinSpanSeconds;
+                bool overrideReady=ConsecutiveDisputeCount>=OverrideDisputeFrames&&disputeStartTime>=0&&lastDisputeTime-disputeStartTime>=OverrideMinSpanSeconds;
                 State=overrideReady?"vision_override":"disagree";
             }
-            else{ConsecutiveDisputeCount=0;disputeStartTime=-1;State="disagree";}
+            else{ConsecutiveDisputeCount=0;disputeStartTime=lastDisputeTime=-1;State="disagree";}
         }
         else
         {
-            consistent++;ConsecutiveDisputeCount=0;ReferenceDisputed=false;disputeStartTime=-1;
+            consistent++;ConsecutiveDisputeCount=0;ReferenceDisputed=false;disputeStartTime=lastDisputeTime=-1;
             UpdateQuasiStationaryBias(VisionTime,VisionAngle);
             State=consistent>=2?"verified":"checking";
         }

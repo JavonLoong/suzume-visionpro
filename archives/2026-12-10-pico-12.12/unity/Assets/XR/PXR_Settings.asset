@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   stereoRenderingModeAndroid: 0
   systemDisplayFrequency: 0
-  optimizeBufferDiscards: 1
+  optimizeBufferDiscards: 0
   enableAppSpaceWarp: 0
   systemSplashScreen: {fileID: 0}

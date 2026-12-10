@@ -131,13 +131,18 @@ public static class DoorLeafImageCheck
         float resScale=Mathf.Clamp(f.width/1280f,1f,2f);
         float probeOffset=1.6f*resScale;
         int frameShift=Mathf.Clamp(Mathf.RoundToInt(resScale),1,2);
+        int bi=left?1:0,ti=left?3:2,hi=left?0:1,ht=left?2:3;
         var frameScores=memory.frameScores;
         frameScores[0]=Edge(f,fixedPixels[0],fixedPixels[1],null,frameShift,1f,6f,probeOffset);
         frameScores[1]=Edge(f,fixedPixels[2],fixedPixels[3],null,frameShift,1f,6f,probeOffset);
         frameScores[2]=Edge(f,fixedPixels[0],fixedPixels[2],null,frameShift,1f,6f,probeOffset);
         frameScores[3]=Edge(f,fixedPixels[1],fixedPixels[3],null,frameShift,1f,6f,probeOffset);
+        float hingeSupport=left?frameScores[2]:frameScores[3];
         Array.Sort(frameScores);r.frameSupport=(frameScores[1]+frameScores[2]+frameScores[3])/3;
-        if(r.frameSupport<.40f){r.gate="frame_mismatch";return r;}
+        bool hasFullFrame=r.frameSupport>=.40f;
+        bool hasHingeOnly=!hasFullFrame&&hingeSupport>=.40f;
+        if(!hasFullFrame&&!hasHingeOnly){r.gate="frame_mismatch";return r;}
+        if(hasHingeOnly)r.frameSupport=Math.Max(r.frameSupport,hingeSupport);
         // Adapt coarse angular step and normal search reach to projected door width so
         // close-up 2048px full-scale or miniature doors never miss sharp edges between steps.
         float frameWidthPx=Mathf.Max(Vector2.Distance(fixedPixels[0],fixedPixels[1]),Vector2.Distance(fixedPixels[2],fixedPixels[3]));
@@ -151,8 +156,10 @@ public static class DoorLeafImageCheck
         float staticGuardPx=5f+(freeShift*freeShiftStep-1f)*1.5f+probeOffset-1.6f;
         var scores=memory.scores;Array.Clear(scores,0,stepCount);var freeBottom=memory.bottom;var freeTop=memory.top;
         Array.Clear(freeBottom,0,stepCount);Array.Clear(freeTop,0,stepCount);
-        int best=0,bi=left?1:0,ti=left?3:2,hi=left?0:1,ht=left?2:3;
+        int best=0;
         var p=memory.pixels;var world=memory.world;
+        var sideExclude=hasHingeOnly?null:fixedPixels;
+        float minFree=hasHingeOnly?.55f:.50f;
         for(int k=0;k<stepCount;k++)
         {
             if(!PhysicalDoorLeafGeometry.Fill(opening,k*stepDeg,left,toward,0,0,hingeOffset,depthOffset,world))continue;
@@ -164,9 +171,10 @@ public static class DoorLeafImageCheck
             var middle=(p[bi]+p[ti])*.5f;
             if(LineDistance(middle,fixedPixels[hi],fixedPixels[ht])<7)continue;
             if(Vector2.Distance(p[bi],fixedPixels[bi])<staticGuardPx&&Vector2.Distance(p[ti],fixedPixels[ti])<staticGuardPx)continue;
-            float free=Edge(f,p[bi],p[ti],null,freeShift,freeShiftStep,frameMargin,probeOffset);if(free<.50f)continue;
-            float bottom=Edge(f,p[bi],p[hi],fixedPixels,sideShift,1f,frameMargin,probeOffset),top=Edge(f,p[ti],p[ht],fixedPixels,sideShift,1f,frameMargin,probeOffset);
-            scores[k]=free>=.50f&&Mathf.Max(bottom,top)>=.30f?.60f*free+.20f*bottom+.20f*top:0;
+            float free=Edge(f,p[bi],p[ti],null,freeShift,freeShiftStep,frameMargin,probeOffset);if(free<minFree)continue;
+            float bottom=Edge(f,p[bi],p[hi],sideExclude,sideShift,1f,frameMargin,probeOffset),top=Edge(f,p[ti],p[ht],sideExclude,sideShift,1f,frameMargin,probeOffset);
+            bool sidesOk=hasHingeOnly?(bottom>=.30f&&top>=.30f):Mathf.Max(bottom,top)>=.30f;
+            scores[k]=sidesOk?.60f*free+.20f*bottom+.20f*top:0;
             freeBottom[k]=p[bi];freeTop[k]=p[ti];if(scores[k]>scores[best])best=k;
         }
         int minRunnerSteps=Mathf.Max(1,Mathf.RoundToInt(12f/stepDeg));

@@ -14,6 +14,8 @@ public static class HeadsetBootstrap
     public static Transform Origin { get; private set; }
     public static bool RefreshRateApplied { get; private set; }
 
+    public static void ResetRefreshRateState() { RefreshRateApplied = false; }
+
     const float StandDistance = 2.4f;
     const float FallbackEyeHeight = 1.6f;
 
@@ -22,6 +24,9 @@ public static class HeadsetBootstrap
     {
         if (Application.isEditor || Application.platform != RuntimePlatform.Android)
             return;
+
+        // Avoid managed stack-walk stalls on Debug.Log during 90Hz rendering while keeping Warning/Error/Exception stacktraces.
+        Application.SetStackTraceLogType(LogType.Log, StackTraceLogType.None);
 
         var cam = Camera.main;
         if (cam == null)
@@ -103,8 +108,9 @@ public static class HeadsetBootstrap
                 else
                     appliedHz = targetHz;
                 Debug.Log("[HeadsetBootstrap] display refresh rate=" + appliedHz.ToString("F1") + "Hz (requested " + targetHz.ToString("F1") + "Hz)");
-                RefreshRateApplied = true;
-                return true;
+                // Only mark applied once ~90Hz is actually active; early startup fallback (e.g. 72Hz) lets PortalWorldTracking retry.
+                RefreshRateApplied = Mathf.Abs(appliedHz - 90f) < 0.5f;
+                return RefreshRateApplied;
             }
         }
         catch (System.Exception e)

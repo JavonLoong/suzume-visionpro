@@ -10,6 +10,11 @@ public class PortalGuideView : MonoBehaviour
     PortalGapReadout _gap;
     bool _visible = true;
     float _opacity = 1f;
+    string _lastPage;
+    bool _hasPage;
+    bool _layoutApplied;
+    bool _lastTall;
+    float _appliedAlpha = -1f;
     public void Initialize(Camera camera)
     {
         if(camera==null||_card!=null)return;
@@ -22,22 +27,60 @@ public class PortalGuideView : MonoBehaviour
     public void ShowRayGap(float gap,bool visible) { if(_gap!=null)_gap.Show(gap,visible); }
     public void Show(string page, bool visible, bool mountain, Context context=Context.Browse)
     {
-        if(PortalSettingsPanel.OwnsInput) { _visible=false;_opacity=0;if(_card!=null)_card.enabled=false;if(_footer!=null)_footer.enabled=false;if(_gap!=null)_gap.Show(0,false);return; }
+        if(PortalSettingsPanel.OwnsInput)
+        {
+            _visible=false;_opacity=0f;
+            if(_card!=null&&_card.enabled)_card.enabled=false;
+            if(_footer!=null&&_footer.enabled)_footer.enabled=false;
+            if(_gap!=null)_gap.Show(0,false);
+            return;
+        }
         if(_card==null) { Initialize(Camera.main);if(_card==null)return; }
+        bool tall=!string.IsNullOrEmpty(page)&&page.StartsWith("tune_")&&page!="tune_invalid";
+        if(context==Context.Browse && PicoDoorBleLink.Active) { page=PicoDoorBleLink.Instance.GuidePage;visible=true; }
         _visible = visible;
-        _card.transform.localPosition=new Vector3(0,-.43f,1.8f);
-        _card.transform.localScale=new Vector3(.94f,page.StartsWith("tune_")&&page!="tune_invalid"?.188f:.141f,1);
-        if(context==Context.Browse && PicoDoorBleLink.Active) { page=PicoDoorBleLink.Instance.GuidePage;_visible=true;visible=true; }
-        SetTexture(_card,"slim_"+page);
-        _footer.enabled=false;
-        if (!Application.isPlaying) { _card.enabled = visible; _card.sharedMaterial.color = Color.white; }
+        if(!_layoutApplied)
+        {
+            _card.transform.localPosition=new Vector3(0,-.43f,1.8f);
+            _card.transform.localScale=new Vector3(.94f,tall?.188f:.141f,1);
+            _lastTall=tall;_layoutApplied=true;
+        }
+        else if(_lastTall!=tall)
+        {
+            _card.transform.localScale=new Vector3(.94f,tall?.188f:.141f,1);
+            _lastTall=tall;
+        }
+        if(!_hasPage||!string.Equals(page,_lastPage,System.StringComparison.Ordinal))
+        {
+            _lastPage=page;_hasPage=true;
+            SetTexture(_card,"slim_"+page);
+        }
+        if(_footer.enabled)_footer.enabled=false;
+        if (!Application.isPlaying)
+        {
+            if(_card.enabled!=visible)_card.enabled=visible;
+            if(_appliedAlpha!=1f&&_card.sharedMaterial!=null)
+            {
+                _card.sharedMaterial.color=Color.white;
+                _appliedAlpha=1f;
+            }
+        }
     }
     void Update()
     {
         if (_card == null) return;
-        _opacity = Mathf.MoveTowards(_opacity,_visible ? 1f : 0f,Time.unscaledDeltaTime*7f);
-        _card.enabled = _opacity > .005f;
-        _card.sharedMaterial.color = new Color(1,1,1,_opacity);
+        float target=_visible ? 1f : 0f;
+        if(_opacity!=target)
+        {
+            _opacity=Mathf.MoveTowards(_opacity,target,Time.unscaledDeltaTime*7f);
+        }
+        bool shouldEnable=_opacity>.005f;
+        if(_card.enabled!=shouldEnable)_card.enabled=shouldEnable;
+        if(_appliedAlpha!=_opacity&&_card.sharedMaterial!=null)
+        {
+            _appliedAlpha=_opacity;
+            _card.sharedMaterial.color=new Color(1f,1f,1f,_opacity);
+        }
     }
     Renderer CreateCard(string name,Vector3 position,Vector3 scale)
     {
@@ -55,7 +98,13 @@ public class PortalGuideView : MonoBehaviour
     }
     void OnDestroy()
     {
-        foreach(var renderer in new[]{_card,_footer})
-            if(renderer!=null&&Application.isPlaying)Destroy(renderer.sharedMaterial);
+        DestroyCardMaterial(_card);
+        DestroyCardMaterial(_footer);
+    }
+    static void DestroyCardMaterial(Renderer renderer)
+    {
+        if(renderer==null||renderer.sharedMaterial==null)return;
+        if(Application.isPlaying)Destroy(renderer.sharedMaterial);
+        else DestroyImmediate(renderer.sharedMaterial);
     }
 }

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.InputSystem.XR;
 using UnityEngine.XR;
@@ -15,18 +16,42 @@ using Unity.XR.OpenXR.Features.PICOSupport;
 [DefaultExecutionOrder(3000)]
 public sealed class PortalWorldTracking : MonoBehaviour
 {
+    const int MaxRefreshRateAttempts = 10;
+    const float RefreshRateRetryInterval = 1.0f;
+    static readonly object writeLock = new object();
+    static volatile bool writing;
+
     Camera view; TrackedPoseDriver driver; PortalManager portal;
     readonly List<XRInputSubsystem> systems=new List<XRInputSubsystem>();
     XRInputSubsystem subscribed;
-    bool originChosen,refreshRateApplied;float nextOrigin,nextRefreshAttempt,nextRecord;
+    bool originChosen;int refreshRateAttempts;float nextOrigin,nextRefreshAttempt,nextRecord;
+    string statusFilePath;
     int renderSamples,beforeRenderInputs,frameSamples;float frameTotal,maxFrame,maxPoseError,maxModelStep;
     readonly List<float> frameTimes=new List<float>(256);
     Vector3 lastModelPosition;bool modelObserved;
     public static string OriginMode {get;private set;}="waiting";
     public static bool HeadPoseValid {get;private set;}
-    public void Initialize(Camera camera,TrackedPoseDriver poseDriver){view=camera;driver=poseDriver;ChooseOrigin();refreshRateApplied=HeadsetBootstrap.RefreshRateApplied;if(!refreshRateApplied)TryEnsureRefreshRate();}
-    void TryEnsureRefreshRate(){if(!Application.isEditor&&Application.platform==RuntimePlatform.Android&&HeadsetBootstrap.TryRequest90HzRefreshRate(out _))refreshRateApplied=true;}
-    void OnApplicationPause(bool paused){if(!paused){refreshRateApplied=false;nextRefreshAttempt=0;}}
+    public void Initialize(Camera camera,TrackedPoseDriver poseDriver)
+    {
+        view=camera;
+        driver=poseDriver;
+        statusFilePath=Path.Combine(Application.persistentDataPath,"world-tracking-status.txt");
+        ChooseOrigin();
+        refreshRateAttempts=0;
+        nextRefreshAttempt=0f;
+        if(!HeadsetBootstrap.RefreshRateApplied)TryEnsureRefreshRate();
+    }
+    void TryEnsureRefreshRate()
+    {
+        if(HeadsetBootstrap.RefreshRateApplied||refreshRateAttempts>=MaxRefreshRateAttempts)return;
+        nextRefreshAttempt=Time.unscaledTime+RefreshRateRetryInterval;
+        if(Application.isEditor||Application.platform!=RuntimePlatform.Android){refreshRateAttempts=MaxRefreshRateAttempts;return;}
+        refreshRateAttempts++;
+        HeadsetBootstrap.TryRequest90HzRefreshRate(out _);
+    }
+    void ResetRefreshRateRetries(){HeadsetBootstrap.ResetRefreshRateState();refreshRateAttempts=0;nextRefreshAttempt=0f;}
+    void OnApplicationFocus(bool focus){if(focus)ResetRefreshRateRetries();}
+    void OnApplicationPause(bool pause){if(!pause)ResetRefreshRateRetries();}
     static float QueryRefreshRateHz()
     {
 #if UNITY_ANDROID && !UNITY_EDITOR && PICO_OPENXR_SDK
@@ -83,7 +108,7 @@ public sealed class PortalWorldTracking : MonoBehaviour
         int tracked=tracking!=null&&tracking.enabled?tracking.ReadValue<int>():0;
         HeadPoseValid=(tracked&3)==3;
         if(!originChosen&&Time.unscaledTime>=nextOrigin){nextOrigin=Time.unscaledTime+1;ChooseOrigin();}
-        if(!refreshRateApplied&&Time.unscaledTime>=nextRefreshAttempt){nextRefreshAttempt=Time.unscaledTime+1;TryEnsureRefreshRate();}
+        if(!HeadsetBootstrap.RefreshRateApplied&&refreshRateAttempts<MaxRefreshRateAttempts&&Time.unscaledTime>=nextRefreshAttempt)TryEnsureRefreshRate();
         if(view==null||driver==null||Time.unscaledTime<nextRecord)return;
         nextRecord=Time.unscaledTime+2;
         float frameP95Ms=0f;
@@ -121,6 +146,31 @@ public sealed class PortalWorldTracking : MonoBehaviour
             +" frameP95Ms="+frameP95Ms.ToString("F2");
         frameSamples=renderSamples=beforeRenderInputs=0;frameTotal=maxFrame=maxPoseError=maxModelStep=0;
         Debug.Log("[WorldTracking] "+line);
-        try{File.WriteAllText(Path.Combine(Application.persistentDataPath,"world-tracking-status.txt"),line);}catch(Exception){}
+        WriteStatusAsync(line);
+    }
+    void WriteStatusAsync(string payload)
+    {
+        if(writing)return;
+        if(string.IsNullOrEmpty(statusFilePath))statusFilePath=Path.Combine(Application.persistentDataPath,"world-tracking-status.txt");
+        string path=statusFilePath;
+        lock(writeLock)
+        {
+            if(writing)return;
+            writing=true;
+        }
+        try
+        {
+            Task.Run(()=>
+            {
+                try{File.WriteAllText(path,payload);}
+                catch(IOException){}
+                catch(UnauthorizedAccessException){}
+                finally{lock(writeLock){writing=false;}}
+            });
+        }
+        catch(Exception)
+        {
+            lock(writeLock){writing=false;}
+        }
     }
 }

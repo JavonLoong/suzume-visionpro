@@ -11,7 +11,7 @@ Shader "Suzume/StoryBridgeCaption"
  SubShader
  {
   Tags{"Queue"="Geometry+30" "RenderType"="Transparent"}
-  Cull Off ZWrite Off ZTest LEqual Blend SrcAlpha OneMinusSrcAlpha
+  Cull Off ZWrite Off ZTest LEqual Blend SrcAlpha OneMinusSrcAlpha, One OneMinusSrcAlpha
   Stencil{Ref 1 Comp [_StencilComp]}
   Pass
   {

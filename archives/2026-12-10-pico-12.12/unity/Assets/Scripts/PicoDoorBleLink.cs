@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Text;
+using System.Threading.Tasks;
 using UnityEngine;
 #if UNITY_ANDROID
 using UnityEngine.Android;
@@ -19,17 +21,56 @@ public sealed class PicoDoorBleLink : MonoBehaviour
     public string LastConnectionError {get;private set;}="";
     bool scanFallback,attemptedDirect;
     float nextDiagnosticSample;
+    const int MaxLogQueue=128;
+    readonly object logLock=new object();
+    readonly Queue<string> logQueue=new Queue<string>();
+    bool logWorkerRunning;
+    string controlLogPath;
     void RecordControl(string entry)
     {
-        if(Application.isEditor)return;
+        if(Application.isEditor||string.IsNullOrEmpty(controlLogPath))return;
+        string line=DateTime.UtcNow.ToString("O")+" "+entry+"\n";
+        bool startWorker;
+        lock(logLock)
+        {
+            while(logQueue.Count>=MaxLogQueue)logQueue.Dequeue();
+            logQueue.Enqueue(line);
+            startWorker=!logWorkerRunning;
+            if(startWorker)logWorkerRunning=true;
+        }
+        if(startWorker)
+        {
+            string path=controlLogPath;
+            Task.Run(()=>DrainControlLog(path));
+        }
+    }
+    void DrainControlLog(string path)
+    {
         try
         {
-            string path=Path.Combine(Application.persistentDataPath,"door-control.log");
-            if(File.Exists(path)&&new FileInfo(path).Length>1048576){File.Copy(path,path+".previous",true);File.WriteAllText(path,"");}
-            File.AppendAllText(path,DateTime.UtcNow.ToString("O")+" "+entry+"\n");
+            while(true)
+            {
+                string batch;
+                lock(logLock)
+                {
+                    if(logQueue.Count==0){logWorkerRunning=false;return;}
+                    var sb=new StringBuilder();
+                    while(logQueue.Count>0)sb.Append(logQueue.Dequeue());
+                    batch=sb.ToString();
+                }
+                try
+                {
+                    if(File.Exists(path)&&new FileInfo(path).Length>1048576){File.Copy(path,path+".previous",true);File.WriteAllText(path,"");}
+                    File.AppendAllText(path,batch);
+                }
+                catch(IOException){}
+                catch(UnauthorizedAccessException){}
+            }
         }
-        catch(IOException){}
-        catch(UnauthorizedAccessException){}
+        catch
+        {
+            lock(logLock){logWorkerRunning=false;}
+        }
     }
     public static string ConnectionProblem(string reason)
     {
@@ -109,8 +150,9 @@ public sealed class PicoDoorBleLink : MonoBehaviour
         if(!IsServo)return RequestFromPanel('O');
         if(!Servo.HasPositionFeedback){DoorActionMessage=OpenDoorProblem;return false;}
         LastDoorRequest='F';
-        if(Motor?.Testing==true)Motor.Cancel();
-        if(Servo.Busy){Servo.Stop(Time.unscaledTime);forceQueued=true;closeQueued=false;closeQueueDeadline=Time.unscaledTime+4;DoorActionMessage="停止当前动作后，从当前位置逆时针开门";return true;}
+        bool stoppedByCancel = false;
+        if (Motor?.Testing == true) { Motor.Cancel(); stoppedByCancel = true; }
+        if (Servo.Busy) { if (!stoppedByCancel) Servo.Stop(Time.unscaledTime); forceQueued = true; closeQueued = false; closeQueueDeadline = Time.unscaledTime + 4; DoorActionMessage = "停止当前动作后，从当前位置逆时针开门"; return true; }
         forceQueued=closeQueued=false;
         bool ok=Servo.StartForceOpen(Time.unscaledTime);DoorActionMessage=ok?"保底开门：从当前位置逆时针转动":"主控尚未就绪";
         Debug.Log("[DoorForce] accepted="+ok+DoorDebugState);return ok;
@@ -154,12 +196,12 @@ public sealed class PicoDoorBleLink : MonoBehaviour
         if(string.IsNullOrEmpty(board))board=PhysicalDoorOcclusion.Instance?.Settings.address??"";
         if(string.IsNullOrEmpty(board))return;
         int stored=PlayerPrefs.GetInt(ZeroPreferenceKey(board,Servo.Mode),-1);
-        if(stored>=500&&stored<=2500)Servo.RestoreSessionZero(stored,now);
+        if(stored>=500&&stored<=2500&&ServoDeskProtocol.AvailableOpenDegrees(Servo.Mode,stored,DoorMotionSettings.Clockwise)>=60f)Servo.RestoreSessionZero(stored,now);
     }
     public string GuidePage => IsServo&&Servo.Ready ? (Servo.Busy?"ble_servo_moving":!HasDoorZero?"ble_servo_uncal":Servo.Status=="range"?"ble_servo_range":"ble_servo_ready") : "ble_"+DisplayStatus(Status);
     bool panelDisconnected;
     public void DisconnectFromPanel(){panelDisconnected=true;Close();Status="disconnected";}
-    public void ReconnectFromPanel() { if(paused||!foreground)return;panelDisconnected=false;Close();LastConnectionError="";retryAt=Time.unscaledTime+0.35f;permissionRequested=false;Status="connecting"; }
+    public void ReconnectFromPanel() { if(paused||!foreground)return;panelDisconnected=false;Close();LastConnectionError="";retryAt=Time.unscaledTime+0.65f;permissionRequested=false;Status="connecting"; }
     public bool RequestFromPanel(char command)
     {
         if(!CanAct||(command!='O'&&command!='C'))return false;
@@ -197,7 +239,7 @@ public sealed class PicoDoorBleLink : MonoBehaviour
     }
     void Awake()
     {
-        Instance=this;protocol.Transmit+=Transmit;Servo.Transmit+=Transmit;
+        Instance=this;controlLogPath=Path.Combine(Application.persistentDataPath,"door-control.log");protocol.Transmit+=Transmit;Servo.Transmit+=Transmit;
         Motor=gameObject.AddComponent<DoorMotorControls>();Motor.Initialize(this);
 #if UNITY_ANDROID && !UNITY_EDITOR
         using(var unity=new AndroidJavaClass("com.unity3d.player.UnityPlayer"))
@@ -248,9 +290,10 @@ public sealed class PicoDoorBleLink : MonoBehaviour
             else if(kind=="data")
             {
                 float now=Time.unscaledTime;
-                Debug.Log("[DoorBLE] RX "+value.TrimEnd('\n'));
                 var fields=value.Trim().Split('|');
-                if(fields.Length!=3||!int.TryParse(fields[2],out _)||now>=nextDiagnosticSample)
+                bool routinePosition=fields.Length==3&&fields[1]=="OK"&&int.TryParse(fields[2],out int pos)&&pos>=500&&pos<=2500;
+                if(!routinePosition)Debug.Log("[DoorBLE] RX "+value.TrimEnd('\n'));
+                if(!routinePosition||now>=nextDiagnosticSample)
                 {RecordControl("RX "+value.Trim());nextDiagnosticSample=now+1;}
                 if(IsServo)
                 {
@@ -307,7 +350,7 @@ public sealed class PicoDoorBleLink : MonoBehaviour
         }
         writeInFlight=true;writeDeadline=Time.unscaledTime+3f;
         if(!client.Call<bool>("send",activeSessionId,command)){if(IsServo)Servo.TransportError();else protocol.TransportError("write_rejected");writeInFlight=false;}
-        else {Debug.Log("[DoorBLE] TX "+command.TrimEnd('\n'));if(!command.EndsWith("|Q\n"))RecordControl("TX "+command.Trim());}
+        else if(!command.EndsWith("|Q\n")){Debug.Log("[DoorBLE] TX "+command.TrimEnd('\n'));RecordControl("TX "+command.Trim());}
 #endif
     }
     void Fail(string reason)

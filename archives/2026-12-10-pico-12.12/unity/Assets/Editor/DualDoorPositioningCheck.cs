@@ -8,7 +8,7 @@ using UnityEngine;
 
 public static class DualDoorPositioningCheck
 {
-    const string Output="D:/Codex输出/铃芽之旅/整体模型定位_20261210/检查记录";
+    static string Output{get{string env=Environment.GetEnvironmentVariable("SUZUME_CHECK_OUTPUT");return string.IsNullOrEmpty(env)?"Builds/dual-door-positioning-check":env;}}
     const BindingFlags Hidden=BindingFlags.NonPublic|BindingFlags.Instance;
     static readonly List<string> checks=new List<string>();
     static void Check(bool passed,string description)
@@ -42,7 +42,8 @@ public static class DualDoorPositioningCheck
         Check(DoorDualReadout.Vision(evidence,true,10.8f).Contains("35.0"),"independent vision angle visible");
         Check(DoorDualReadout.Received(evidence,true,true,0,10.8f).Contains("35.0"),"aligned hardware angle uses visual reference");
         Check(DoorDualReadout.Agreement(evidence,true,10.8f).Contains("两路一致"),"agreement requires both current channels");
-        Check(!DoorDualReadout.Agreement(evidence,true,11.1f).Contains("两路一致"),"stale position cannot claim agreement");
+        Check(!DoorDualReadout.Agreement(evidence,true,12.1f).Contains("两路一致"),"stale position cannot claim agreement");
+        Check(!DoorDualReadout.Agreement(evidence,true,12.3f).Contains("两路一致")&&DoorDualReadout.Vision(evidence,true,12.3f)=="暂无新画面","expired vision clears agreement and display");
         evidence.SubmitVision(10.5f,60,true,"matched",10.8f);
         Check(DoorDualReadout.Agreement(evidence,true,10.8f).Contains("不一致"),"disagreement remains explicit");
         Check(DoorDualReadout.Received(evidence,true,true,7,10.8f).Contains("电机零位"),"disputed reference falls back to explicitly relative position");

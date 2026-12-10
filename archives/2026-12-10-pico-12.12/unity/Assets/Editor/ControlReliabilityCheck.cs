@@ -10,7 +10,7 @@ using UnityEditor.SceneManagement;
 // Offline regression with deliberately short position feedback. No hardware connection.
 public static class ControlReliabilityCheck
 {
-    const string Out="D:/Codex输出/铃芽之旅/检查记录/完整控制链修复_20261203";
+    static string Out{get{string env=Environment.GetEnvironmentVariable("SUZUME_CHECK_OUTPUT");return string.IsNullOrEmpty(env)?"Builds/control-reliability-check":env;}}
     const BindingFlags Hidden=BindingFlags.NonPublic|BindingFlags.Instance;
     static readonly List<string> checks=new List<string>();
     static void Check(bool value,string name){if(!value)throw new Exception(name);checks.Add("PASS "+name);}

@@ -41,10 +41,12 @@ public final class DoorBleClient {
     BluetoothAdapter adapter;
     BluetoothLeScanner scanner;
     ScanCallback scan;
+    BluetoothDevice currentDevice;
+    boolean gatt133Retried;
     volatile BluetoothGatt gatt;
     BluetoothGattCharacteristic request, reply;
     volatile boolean ready, writing;
-    int liveSid, scanEpoch, writeEpoch;
+    int liveSid, scanEpoch, writeEpoch, connectEpoch;
 
     public DoorBleClient(Activity activity) { this.activity = activity; }
 
@@ -82,6 +84,7 @@ public final class DoorBleClient {
         if (sid != session.get()) return;
         closeOnMain();
         liveSid = sid;
+        gatt133Retried = false;
         try {
             if (!permitted()) { fail(sid, "permission"); return; }
             BluetoothManager manager = (BluetoothManager) activity.getSystemService(Context.BLUETOOTH_SERVICE);
@@ -153,15 +156,17 @@ public final class DoorBleClient {
     void connect(BluetoothDevice device, final int sid) {
         if (sid != session.get() || sid != liveSid) return;
         try {
+            currentDevice = device;
             emit(sid, "device", device.getAddress());
             emit(sid, "state", "connecting");
             mtuPayload = 20;
             mtuRequested = false;
             servicesStarted = false;
+            final int cEpoch = ++connectEpoch;
             gatt = device.connectGatt(activity, false, createCallback(sid), BluetoothDevice.TRANSPORT_LE, BluetoothDevice.PHY_LE_1M_MASK, handler);
             if (gatt == null) { fail(sid, "connect"); return; }
             handler.postDelayed(() -> {
-                if (sid == session.get() && sid == liveSid && !ready) fail(sid, "connect_timeout");
+                if (sid == session.get() && sid == liveSid && cEpoch == connectEpoch && !ready) fail(sid, "connect_timeout");
             }, 15000);
         } catch (Exception e) {
             fail(sid, "connect_" + e.getClass().getSimpleName());
@@ -193,13 +198,19 @@ public final class DoorBleClient {
         outgoing = null;
         offset = 0;
         writeEpoch++;
+        connectEpoch++;
+        currentDevice = null;
+        gatt133Retried = false;
         stopScan();
         BluetoothGatt old = gatt;
         gatt = null;
         request = reply = null;
         if (old != null) {
             try { old.disconnect(); } catch (Exception ignored) {}
-            try { old.close(); } catch (Exception ignored) {}
+            final BluetoothGatt closing = old;
+            handler.postDelayed(() -> {
+                try { closing.close(); } catch (Exception ignored) {}
+            }, 150L);
         }
     }
 
@@ -278,6 +289,23 @@ public final class DoorBleClient {
     void handleConnectionStateChange(final int sid, final BluetoothGatt g, int status, int state) {
         if (sid != session.get() || sid != liveSid || g != gatt) return;
         if (status != BluetoothGatt.GATT_SUCCESS || state == BluetoothProfile.STATE_DISCONNECTED) {
+            if (!ready && status == 133 && !gatt133Retried && currentDevice != null) {
+                gatt133Retried = true;
+                gatt = null;
+                request = reply = null;
+                mtuRequested = false;
+                servicesStarted = false;
+                try { g.disconnect(); } catch (Exception ignored) {}
+                handler.postDelayed(() -> {
+                    try { g.close(); } catch (Exception ignored) {}
+                }, 150L);
+                emit(sid, "state", "connecting");
+                final BluetoothDevice dev = currentDevice;
+                handler.postDelayed(() -> {
+                    if (sid == session.get() && sid == liveSid && !ready && gatt == null) connect(dev, sid);
+                }, 300L);
+                return;
+            }
             fail(sid, "disconnected_" + status);
             return;
         }

@@ -77,7 +77,10 @@ public static class SpatialPlacementCheck
         Same(locked,portal.GetWorldCorners(),"cancel restores last locked world pose");
         pending.SetResult(true);
         camera.transform.SetPositionAndRotation(cameraPosition,cameraRotation);
-        File.WriteAllLines("D:/suzume-release-1212/空间固定与视线跟随检查.txt",checks);
+        string outDir=Environment.GetEnvironmentVariable("SUZUME_CHECK_OUTPUT");
+        if(string.IsNullOrEmpty(outDir))outDir="Builds/spatial-placement-check";
+        Directory.CreateDirectory(outDir);
+        File.WriteAllLines(Path.Combine(outDir,"空间固定与视线跟随检查.txt"),checks);
         Debug.Log("[SpatialPlacementCheck] PASS "+checks.Count);
     }
 }

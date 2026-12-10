@@ -12,7 +12,7 @@ Shader "Suzume/MarkLabel"
         Tags { "Queue" = "Overlay" "RenderType" = "Transparent" }
         ZWrite [_ZWrite]
         ZTest [_ZTest]
-        Blend SrcAlpha OneMinusSrcAlpha
+        Blend SrcAlpha OneMinusSrcAlpha, One OneMinusSrcAlpha
         Cull Off
 
         Pass

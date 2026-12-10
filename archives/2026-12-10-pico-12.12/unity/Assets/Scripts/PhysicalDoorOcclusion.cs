@@ -36,6 +36,7 @@ public sealed class PhysicalDoorOcclusion : MonoBehaviour
     readonly PhysicalDoorLeafMeshBuffer leafMesh=new PhysicalDoorLeafMeshBuffer();
     bool notice,maskStateSet,lastMaskClosed;float noticeUntil;
     string lastVisualState,visualStateText;
+    int lastObservedZero=-1;bool hadObservedZero;
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     static void Boot()
     {
@@ -100,6 +101,8 @@ public sealed class PhysicalDoorOcclusion : MonoBehaviour
         if(!CanCapture||!b.Servo.SetCurrentZero(Time.unscaledTime))return false;
         // The UI labels this action "current position = 0". It proves no physical closed pose.
         // Keep it exclusively in the control domain; visual registration is image-derived.
+        hadObservedZero=true;lastObservedZero=b.Servo.ZeroPosition;
+        DoorVisualVerification.Instance?.Evidence.ResetCalibratedChannel();
         DoorMotionSettings.SetDirection(clockwise);b.SaveDoorZero();return true;
     }
     public void Save(){PlayerPrefs.SetString(Key,JsonUtility.ToJson(Settings));PlayerPrefs.Save();}
@@ -145,6 +148,16 @@ public sealed class PhysicalDoorOcclusion : MonoBehaviour
         bool includeVisual=false;float visualUnionAngle=0;
         var verification=DoorVisualVerification.Instance;
         var evidence=verification?.Evidence;
+        if(b!=null&&b.IsServo&&b.Servo.HasSessionZero)
+        {
+            if(hadObservedZero&&lastObservedZero!=b.Servo.ZeroPosition)evidence?.ResetCalibratedChannel();
+            hadObservedZero=true;lastObservedZero=b.Servo.ZeroPosition;
+        }
+        else if(hadObservedZero)
+        {
+            hadObservedZero=false;lastObservedZero=-1;
+            evidence?.ResetCalibratedChannel();
+        }
         bool servoTelemetryFresh=b!=null&&b.IsServo&&b.Servo.HasPositionFeedback&&b.Servo.TelemetryFresh(now,ServoFreshSeconds);
         bool hasCalibratedServo=false;float calibratedDeg=0;
         if(servoTelemetryFresh&&b.Servo.HasSessionZero)
@@ -159,7 +172,7 @@ public sealed class PhysicalDoorOcclusion : MonoBehaviour
         bool hasServoDeg=false;float servoDeg=0,servoTime=-1;
         if(servoTelemetryFresh)
         {
-            if(Settings.TryAngle(b.DeviceAddress,b.Servo.Mode,b.Servo.Position,out float manualDeg))
+            if((Settings.hasOpen||!hasCalibratedServo)&&Settings.TryAngle(b.DeviceAddress,b.Servo.Mode,b.Servo.Position,out float manualDeg))
             {
                 hasServoDeg=true;servoDeg=manualDeg;servoTime=b.Servo.PositionTime;
             }

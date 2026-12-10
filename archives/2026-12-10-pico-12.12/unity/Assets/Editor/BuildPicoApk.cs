@@ -217,7 +217,8 @@ public static class BuildPicoApk
 
         openXr.renderMode = OpenXRSettings.RenderMode.SinglePassInstanced;
         openXr.depthSubmissionMode = OpenXRSettings.DepthSubmissionMode.Depth24Bit;
-        openXr.optimizeBufferDiscards = true;
+        // Depth24Bit submission (XR_KHR_composition_layer_depth) requires preserving the depth buffer.
+        openXr.optimizeBufferDiscards = false;
         EnablePicoFeatures(openXr);
         if(openXr.GetFeature<PortalCompositionFeature>()==null || !openXr.GetFeature<PortalCompositionFeature>().enabled)
             Fail("Final composition diagnostics feature was not enabled");
@@ -243,6 +244,12 @@ public static class BuildPicoApk
         if (settings.stereoRenderingModeAndroid != PXR_Settings.StereoRenderingModeAndroid.Multiview)
         {
             settings.stereoRenderingModeAndroid = PXR_Settings.StereoRenderingModeAndroid.Multiview;
+            EditorUtility.SetDirty(settings);
+        }
+        // Depth24Bit submission requires preserving the depth buffer on Vulkan tile GPUs.
+        if (settings.optimizeBufferDiscards)
+        {
+            settings.optimizeBufferDiscards = false;
             EditorUtility.SetDirty(settings);
         }
 

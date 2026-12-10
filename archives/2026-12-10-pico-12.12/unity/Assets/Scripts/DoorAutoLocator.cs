@@ -161,7 +161,7 @@ public class DoorAutoLocator : MonoBehaviour
             {
                 _acquireVerification=false;
                 if(fresh){DoorVisualVerification.Instance?.Observe(_frame);DoorLeafCameraBridge.Instance?.Observe(_frame,_acquireColor);}
-                else DoorVisualVerification.Instance?.CameraFailure("image_stale");
+                else if(_camera!=null&&!string.IsNullOrEmpty(_camera.Failure))DoorVisualVerification.Instance?.CameraFailure(_camera.Failure);
                 fresh=false;
             }
             if(_acquirePhoto)
@@ -231,7 +231,7 @@ public class DoorAutoLocator : MonoBehaviour
     {
         if(Camera.main==null||Time.unscaledTime<_next)return;
         _next=Time.unscaledTime+(DoorVisualVerification.Instance?.FrameInterval??.20f);
-        if(!EnsureCamera()){DoorVisualVerification.Instance?.CameraFailure("image_stale");return;}
+        if(!EnsureCamera()){if(_camera!=null&&!string.IsNullOrEmpty(_camera.Failure))DoorVisualVerification.Instance?.CameraFailure(_camera.Failure);return;}
         var h=Camera.main.transform;var sample=_camera.SamplePose(h,Time.unscaledTime);
         _acquireVerification=true;_acquireColor=DoorLeafCameraBridge.Instance?.WantsFrames==true;bool color=_acquireColor;
         _acquire=Task.Run(()=>_camera.TryAcquire(sample,_frame,color));

@@ -105,6 +105,11 @@ public static class DoorAngleEvidenceCheck
         Check(stat.BiasDegrees>2.5f&&stat.BiasDegrees<=4.1f,"quasi-stationary calibrated door learns positive bias toward +4 deg");
         Check(stat.TryCalibratedServoAngle(22.6f,out var fusedCal,out var fusedTime)&&Math.Abs(fusedTime-21.5f)<.001f&&Math.Abs(fusedCal-(40f+stat.BiasDegrees))<.01f,"calibrated servo angle applies learned bias within 1.2s window");
         Check(!stat.TryCalibratedServoAngle(22.8f,out _,out _),"calibrated servo angle expires after 1.2s");
+        Check(stat.HasReference&&stat.BiasDegrees>2f,"aligned calibrated channel holds positive bias before reset");
+        stat.ResetCalibratedChannel();
+        Check(stat.HasReference&&Math.Abs(stat.BiasDegrees)<1e-4f&&!stat.TryCalibratedServoAngle(21.6f,out _,out _),"ResetCalibratedChannel clears BiasDegrees and calibrated history while preserving visual reference");
+        stat.ObserveCalibratedAngle(21.7f,0f);
+        Check(stat.TryCalibratedServoAngle(21.75f,out var postResetCal,out _)&&Math.Abs(postResetCal)<1e-4f,"post-reset calibrated servo angle carries zero stale bias");
 
         // Moderate dispute (10 deg) vs sustained large dispute (>=3x >15 deg spanning >=0.45s) -> VisionOverride + decay on agreement, occlusion staleness, Process staleness, and InvalidateVision.
         var ov=Aligned();
@@ -151,6 +156,21 @@ public static class DoorAngleEvidenceCheck
         Check(ov.ConsecutiveDisputeCount==1&&ov.ReferenceDisputed,"large dispute sets dispute count and ReferenceDisputed before invalidation");
         ov.InvalidateVision("tracking_lost");
         Check(ov.State=="tracking_lost"&&ov.ConsecutiveDisputeCount==0&&!ov.ReferenceDisputed&&!ov.VisionOverride(16.05f,out _,out _),"InvalidateVision clears ConsecutiveDisputeCount and ReferenceDisputed");
+
+        // angle_history guard: 3 rapid disputes (<0.45s span) followed by an unbracketed later frame (>=0.45s later) must NOT trigger VisionOverride.
+        var histOv=Aligned();
+        Image(histOv,10.2f,72f);Image(histOv,10.3f,72f);Image(histOv,10.4f,72f);
+        Check(histOv.ConsecutiveDisputeCount==3&&histOv.State=="disagree"&&!histOv.VisionOverride(10.45f,out _,out _),"3 rapid large disputes (<0.45s) stay disagree before unbracketed frame");
+        Image(histOv,10.9f,72f);
+        Check(histOv.State=="angle_history"&&histOv.ConsecutiveDisputeCount==3&&!histOv.VisionOverride(10.95f,out _,out _),"unbracketed angle_history frame >=0.45s later cannot trigger VisionOverride");
+
+        // Silent-gap decay inside SubmitVision: >1.8s gap after 2 large disputes without intervening Process(...) resets count to 1 (not 3) and avoids VisionOverride.
+        var gapOv=Aligned();
+        Image(gapOv,10.2f,72f);Image(gapOv,10.5f,72f);
+        Check(gapOv.ConsecutiveDisputeCount==2&&gapOv.State=="disagree"&&!gapOv.VisionOverride(10.55f,out _,out _),"2 large disputes recorded before >1.8s silent gap");
+        gapOv.ObservePosition(12.5f,1500);
+        Image(gapOv,12.5f,72f);
+        Check(gapOv.ConsecutiveDisputeCount==1&&gapOv.State=="disagree"&&!gapOv.VisionOverride(12.55f,out _,out _),"silent gap >1.8s inside SubmitVision resets ConsecutiveDisputeCount to 1 without VisionOverride");
 
         foreach(int mode in new[]{1,2,3,4})
         {

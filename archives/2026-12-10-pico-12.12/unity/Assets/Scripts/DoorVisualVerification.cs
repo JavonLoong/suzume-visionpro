@@ -68,7 +68,7 @@ public sealed class DoorVisualVerification : MonoBehaviour
             {
                 budget.ObserveAnalysis(done.Result.milliseconds);AcceptObservation(done.Result,now);
             }
-            else if(!focusGrace)ResetVerification("placement_changed");
+            else if(placed||focusGrace)ResetVerification("placement_changed");
         }
         Evidence.Process(now);
         if(marker?.IsBrowsing==true&&now>=nextLog)

@@ -140,7 +140,7 @@ MonoBehaviour:
   - {fileID: -7848677536987431616}
   m_renderMode: 1
   m_depthSubmissionMode: 2
-  m_optimizeBufferDiscards: 1
+  m_optimizeBufferDiscards: 0
   m_symmetricProjection: 0
 --- !u!114 &-8094029133212304689
 MonoBehaviour:

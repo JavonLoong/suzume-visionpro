@@ -149,6 +149,11 @@ public class PortalManager : MonoBehaviour
     Transform _doorKnobTarget;
     GameObject _outsideFloorGo;
     GameObject _printedLandscapeGo;
+    readonly HashSet<Material> _ownedMaterials = new HashSet<Material>();
+    readonly HashSet<Mesh> _ownedMeshes = new HashSet<Mesh>();
+    PortalDoorMaterialParameters _doorMatParams;
+    PortalDoorMaterialParameters _dayDoorMatParams;
+    PortalDoorMaterialParameters _nightDoorMatParams;
 
     public SuzumeRigController RigController => _rigController;
     public bool PlacementPreview => DoorCornerMarker.Instance != null && DoorCornerMarker.Instance.PreviewsModel(this);
@@ -281,13 +286,17 @@ public class PortalManager : MonoBehaviour
             _doorGo.transform.localRotation = Quaternion.identity;
             _doorGo.transform.localScale = Vector3.one;
             OpenUpDoorway(_doorGo);
-            MaterialMapper.ApplyDoorMaterials(_doorGo, frameMode);
+            ApplyAndTrackDoorMaterials(_doorGo, ref _doorMatParams, frameMode, false, Vector4.zero, false, false);
             MarkDontSave(_doorGo);
         }
         else if (buildVirtualDoor)
         {
             _doorGo = DoorOcclusion.Build(transform);
-            if (_doorGo != null) MarkDontSave(_doorGo);
+            if (_doorGo != null)
+            {
+                TrackAllRendererMaterials(_doorGo);
+                MarkDontSave(_doorGo);
+            }
         }
 
         // 3) v32/v56 三层刚性门扇铰链体系：
@@ -374,13 +383,16 @@ public class PortalManager : MonoBehaviour
 
         MaterialMapper.ApplyPortalTarget(_dreamGo, portalTargetMaterial, useStencil, clipPlane, useClip, lightMultiplier, atmosphereIntensity, windStrength, portalPosition);
         PortalWorldResources.Track(_dreamGo);
+        TrackUntrackedDreamResources(_dreamGo);
         if (_characterGo != null)
         {
             MaterialMapper.ApplyPortalTarget(_characterGo, portalTargetMaterial, useStencil, clipPlane, useClip, lightMultiplier, atmosphereIntensity, windStrength, portalPosition);
+            TrackDynamicMaterials(_characterGo);
         }
         if (_outsideFloorGo != null)
         {
             MaterialMapper.ApplyPortalTarget(_outsideFloorGo, portalTargetMaterial, false, Vector4.zero, false, lightMultiplier * 0.92f, atmosphereIntensity * 0.85f, windStrength, portalPosition);
+            TrackDynamicMaterials(_outsideFloorGo);
         }
 
         UpdatePortalState();
@@ -457,7 +469,7 @@ public class PortalManager : MonoBehaviour
             _doorGo.SetActive(!calibrationHidden && (landscape || preview || (!physicalOpeningOnly && !fullMeadowView && frameMode != PortalConfig.FrameMode.Hidden)));
             if (_doorGo.activeSelf)
             {
-                MaterialMapper.ApplyDoorMaterials(_doorGo, visibleFrameMode);
+                ApplyAndTrackDoorMaterials(_doorGo, ref _doorMatParams, visibleFrameMode, false, Vector4.zero, false, false);
             }
         }
 
@@ -480,13 +492,13 @@ public class PortalManager : MonoBehaviour
                 {
                     _dayDoorHingeGo.transform.localPosition = new Vector3(PortalConfig.DoorHingeX / ratioX, 0f, PortalConfig.DoorHingeZ);
                     _dayDoorHingeGo.transform.localRotation = hingeRot;
-                    MaterialMapper.ApplyDoorSpatialMaterials(_dayDoorHingeGo, visibleFrameMode, isNightRealmHalf: false, courtyardClipPlane, useClip && !landscape, useStencil && !landscape);
+                    ApplyAndTrackDoorMaterials(_dayDoorHingeGo, ref _dayDoorMatParams, visibleFrameMode, isNightRealmHalf: false, courtyardClipPlane, useClip && !landscape, useStencil && !landscape);
                 }
                 if (_nightDoorHingeGo != null)
                 {
                     _nightDoorHingeGo.transform.localPosition = new Vector3(PortalConfig.DoorHingeX / ratioX, 0f, PortalConfig.DoorHingeZ);
                     _nightDoorHingeGo.transform.localRotation = hingeRot;
-                    MaterialMapper.ApplyDoorSpatialMaterials(_nightDoorHingeGo, frameMode, isNightRealmHalf: true, otherworldClipPlane, useClip, useStencil);
+                    ApplyAndTrackDoorMaterials(_nightDoorHingeGo, ref _nightDoorMatParams, frameMode, isNightRealmHalf: true, otherworldClipPlane, useClip, useStencil);
                 }
             }
         }
@@ -495,7 +507,7 @@ public class PortalManager : MonoBehaviour
         {
             _characterGo.SetActive(showCharacter && !preview && !calibrationHidden);
             _characterGo.transform.localScale = new Vector3(uniformScale / widthScale, 1f, 1f);
-            if (showCharacter)
+            if (showCharacter && _characterGo != null && _characterGo.activeSelf)
             {
                 if (characterPoseMode == SuzumeRigController.PoseMode.MovieDoorOpening)
                 {
@@ -588,12 +600,22 @@ public class PortalManager : MonoBehaviour
         mountainLandscape = mountain;
         if (_dreamGo != null)
         {
-            var old = _dreamGo; old.SetActive(false); old.transform.SetParent(null);
+            var old = _dreamGo;
+            bool releaseOldResources = old.GetComponent<PortalWorldResources>() == null;
+            HashSet<Material> oldMats = null;
+            HashSet<Mesh> oldMeshes = null;
+            if (releaseOldResources) CollectDreamResources(old, out oldMats, out oldMeshes);
+            old.SetActive(false); old.transform.SetParent(null);
             if (Application.isPlaying) Destroy(old); else DestroyImmediate(old);
+            if (oldMats != null)
+                foreach (var mat in oldMats) { _ownedMaterials.Remove(mat); DestroyObject(mat); }
+            if (oldMeshes != null)
+                foreach (var mesh in oldMeshes) { _ownedMeshes.Remove(mesh); DestroyObject(mesh); }
         }
         BuildDreamWorld();
         MaterialMapper.ApplyPortalTarget(_dreamGo, portalTargetMaterial, !fullMeadowView, ComputeWorldClipPlane(), !fullMeadowView, lightMultiplier, atmosphereIntensity, windStrength, transform.position);
         PortalWorldResources.Track(_dreamGo);
+        TrackUntrackedDreamResources(_dreamGo);
         UpdatePortalState();
         if (Application.isPlaying) { PlayerPrefs.SetInt("SuzumePortal.Landscape", mountain ? 1 : 0); PlayerPrefs.Save(); }
         Debug.Log("[PortalWorld] landscape=" + (mountain ? "mountain" : "flat"));
@@ -723,7 +745,16 @@ public class PortalManager : MonoBehaviour
         mask.transform.localRotation = Quaternion.identity;
 
         var mr = mask.GetComponent<MeshRenderer>();
-        mr.sharedMaterial = portalMaskMaterial != null ? portalMaskMaterial : MakeFallback("Suzume/PortalMask");
+        if (portalMaskMaterial != null)
+        {
+            mr.sharedMaterial = portalMaskMaterial;
+        }
+        else
+        {
+            var fallback = MakeFallback("Suzume/PortalMask");
+            _ownedMaterials.Add(fallback);
+            mr.sharedMaterial = fallback;
+        }
         mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
         mr.receiveShadows = false;
         StripCollider(mask);
@@ -745,19 +776,29 @@ public class PortalManager : MonoBehaviour
         StripCollider(floor);
 
         // 在门框四周庭院生成 12,000 株随风摆动的三维青草草叶，彻底告别方格网
-        DreamWorldAtmosphere.BuildCourtyardGrassPatch(root.transform, 12000);
+        var courtyardGrass = DreamWorldAtmosphere.BuildCourtyardGrassPatch(root.transform, 12000);
+        if (courtyardGrass != null)
+        {
+            var grassFilter = courtyardGrass.GetComponent<MeshFilter>();
+            if (grassFilter != null && grassFilter.sharedMesh != null)
+            {
+                _ownedMeshes.Add(grassFilter.sharedMesh);
+            }
+        }
 
         return root;
     }
 
     void Clear()
     {
+        CollectRemainingOwnedResources();
         for (int i = transform.childCount - 1; i >= 0; i--)
         {
             var c = transform.GetChild(i).gameObject;
             if (Application.isPlaying) { c.SetActive(false); c.transform.SetParent(null); Destroy(c); }
             else DestroyImmediate(c);
         }
+        ReleaseOwnedResources();
         _maskGo = null;
         _dreamGo = null;
         _characterGo = null;
@@ -769,6 +810,179 @@ public class PortalManager : MonoBehaviour
         _doorKnobTarget = null;
         _outsideFloorGo = null;
         _printedLandscapeGo = null;
+        _doorMatParams = null;
+        _dayDoorMatParams = null;
+        _nightDoorMatParams = null;
+    }
+
+    void OnDestroy()
+    {
+        CollectRemainingOwnedResources();
+        ReleaseOwnedResources();
+        _doorMatParams = null;
+        _dayDoorMatParams = null;
+        _nightDoorMatParams = null;
+    }
+
+    void CollectRemainingOwnedResources()
+    {
+        for (int i = 0; i < transform.childCount; i++)
+        {
+            var child = transform.GetChild(i).gameObject;
+            if (child == null || child == _printedLandscapeGo || child.name == "PrintedLandscape") continue;
+            if (child.GetComponent<PortalWorldResources>() != null) continue;
+            TrackDynamicMaterials(child);
+            TrackDynamicMeshes(child);
+        }
+    }
+
+    void ReleaseOwnedResources()
+    {
+        foreach (var mat in _ownedMaterials)
+        {
+            DestroyObject(mat);
+        }
+        _ownedMaterials.Clear();
+        foreach (var mesh in _ownedMeshes)
+        {
+            DestroyObject(mesh);
+        }
+        _ownedMeshes.Clear();
+    }
+
+    void ApplyAndTrackDoorMaterials(
+        GameObject doorRoot,
+        ref PortalDoorMaterialParameters cachedParams,
+        PortalConfig.FrameMode mode,
+        bool isNightRealmHalf,
+        Vector4 clipPlane,
+        bool useClipPlane,
+        bool useStencil)
+    {
+        if (doorRoot == null) return;
+        if (cachedParams == null || cachedParams.gameObject != doorRoot)
+        {
+            cachedParams = doorRoot.GetComponent<PortalDoorMaterialParameters>();
+        }
+        int before = cachedParams != null ? cachedParams.UpdateCount : -1;
+        MaterialMapper.ApplyDoorSpatialMaterials(doorRoot, mode, isNightRealmHalf, clipPlane, useClipPlane, useStencil);
+        if (cachedParams == null || cachedParams.gameObject != doorRoot)
+        {
+            cachedParams = doorRoot.GetComponent<PortalDoorMaterialParameters>();
+        }
+        if (cachedParams != null && cachedParams.UpdateCount != before)
+        {
+            TrackDynamicMaterials(doorRoot);
+        }
+    }
+
+    void TrackDynamicMaterials(GameObject root)
+    {
+        if (root == null) return;
+        foreach (var r in root.GetComponentsInChildren<Renderer>(true))
+        {
+            foreach (var m in r.sharedMaterials)
+            {
+                if (IsOwnedDynamicMaterial(m))
+                {
+                    _ownedMaterials.Add(m);
+                }
+            }
+        }
+    }
+
+    void TrackAllRendererMaterials(GameObject root)
+    {
+        if (root == null) return;
+        foreach (var r in root.GetComponentsInChildren<Renderer>(true))
+        {
+            foreach (var m in r.sharedMaterials)
+            {
+                if (m != null && m != portalMaskMaterial && m != portalTargetMaterial)
+                {
+                    _ownedMaterials.Add(m);
+                }
+            }
+        }
+    }
+
+    void TrackDynamicMeshes(GameObject root)
+    {
+        if (root == null) return;
+        var courtyardGrass = root.transform.Find("CourtyardLushGrassBlades");
+        if (courtyardGrass != null)
+        {
+            var grassFilter = courtyardGrass.GetComponent<MeshFilter>();
+            if (grassFilter != null && IsOwnedDynamicMesh(grassFilter.sharedMesh))
+            {
+                _ownedMeshes.Add(grassFilter.sharedMesh);
+            }
+        }
+        var atmosphere = root.transform.Find(DreamWorldAtmosphere.RootName);
+        if (atmosphere != null)
+        {
+            foreach (var filter in atmosphere.GetComponentsInChildren<MeshFilter>(true))
+            {
+                if (IsOwnedDynamicMesh(filter.sharedMesh))
+                {
+                    _ownedMeshes.Add(filter.sharedMesh);
+                }
+            }
+        }
+    }
+
+    void TrackUntrackedDreamResources(GameObject dreamRoot)
+    {
+        if (dreamRoot == null || dreamRoot.GetComponent<PortalWorldResources>() != null) return;
+        TrackDynamicMaterials(dreamRoot);
+        TrackDynamicMeshes(dreamRoot);
+    }
+
+    static void CollectDreamResources(GameObject dreamRoot, out HashSet<Material> mats, out HashSet<Mesh> meshes)
+    {
+        mats = new HashSet<Material>();
+        meshes = new HashSet<Mesh>();
+        if (dreamRoot == null) return;
+        foreach (var r in dreamRoot.GetComponentsInChildren<Renderer>(true))
+        {
+            foreach (var m in r.sharedMaterials)
+            {
+                if (IsOwnedDynamicMaterial(m)) mats.Add(m);
+            }
+        }
+        var atmosphere = dreamRoot.transform.Find(DreamWorldAtmosphere.RootName);
+        if (atmosphere != null)
+        {
+            foreach (var filter in atmosphere.GetComponentsInChildren<MeshFilter>(true))
+            {
+                if (IsOwnedDynamicMesh(filter.sharedMesh)) meshes.Add(filter.sharedMesh);
+            }
+        }
+    }
+
+    static bool IsOwnedDynamicMaterial(Material mat)
+    {
+        if (mat == null || (mat.hideFlags & HideFlags.DontSave) == 0) return false;
+        string name = mat.name;
+        if (string.IsNullOrEmpty(name)) return false;
+        return name.StartsWith("PortalTarget_", System.StringComparison.Ordinal)
+            || name.StartsWith("DoorRef_", System.StringComparison.Ordinal);
+    }
+
+    static bool IsOwnedDynamicMesh(Mesh mesh)
+    {
+        if (mesh == null || (mesh.hideFlags & HideFlags.DontSave) == 0) return false;
+        string name = mesh.name;
+        if (string.IsNullOrEmpty(name)) return false;
+        return name == "CourtyardLushGrass_Mesh"
+            || name.EndsWith("_Mesh", System.StringComparison.Ordinal);
+    }
+
+    static void DestroyObject(UnityEngine.Object obj)
+    {
+        if (obj == null) return;
+        if (Application.isPlaying) Destroy(obj);
+        else DestroyImmediate(obj);
     }
 
     void MarkDontSave(GameObject go)
